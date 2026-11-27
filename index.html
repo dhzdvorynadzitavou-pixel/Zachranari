@@ -968,17 +968,57 @@
 
   }
 
+    /* TLAČOVÝ DIZAJN (OPRAVENÝ PRE MOBIL AJ PC) */
   @media print {
-
-    body { background: #ffffff; color: #000000; padding: 0; }
-
-    header, .container, #code-modal, #fact-modal, #msg-modal, .no-print { display: none !important; }
-
-    #dip-modal { position: static; display: block !important; background: none; padding: 0; }
-
-    .diploma-box { max-width: 100%; border: 6px double #b45309; box-shadow: none; margin: 0 auto; }
-
+    @page {
+      size: A4 landscape;
+      margin: 8mm;
+    }
+    * {
+      box-sizing: border-box !important;
+    }
+    html, body {
+      width: 100% !important;
+      height: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #ffffff !important;
+    }
+    /* Skryje úplne všetko na stránke vrátane chatbota a plávajúcich tlačidiel */
+    body > *:not(#dip-modal),
+    .no-print,
+    button {
+      display: none !important;
+    }
+    #dip-modal {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      background: #ffffff !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    .diploma-box {
+      width: 100% !important;
+      height: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 20px 30px !important;
+      border: 6px double #b45309 !important;
+      border-radius: 16px !important;
+      box-shadow: none !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      page-break-inside: avoid !important;
+    }
   }
+
 
 </style>
 

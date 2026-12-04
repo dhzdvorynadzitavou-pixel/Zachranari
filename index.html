@@ -685,10 +685,10 @@
   }
 
   /* TLAČOVÝ DIZAJN (A4 NA VÝŠKU) */
-  @media print {
+ @media print {
     @page {
       size: A4 portrait;
-      margin: 8mm;
+      margin: 10mm;
     }
     * {
       box-sizing: border-box !important;
@@ -697,8 +697,7 @@
     }
     html, body {
       width: 100% !important;
-      height: auto !important;
-      min-height: 100% !important;
+      height: 277mm !important;
       margin: 0 !important;
       padding: 0 !important;
       background: #ffffff !important;
@@ -708,31 +707,46 @@
     }
     #dip-modal {
       position: static !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
+      display: block !important;
       background: #ffffff !important;
       padding: 0 !important;
       margin: 0 !important;
       width: 100% !important;
-      height: auto !important;
+      height: 277mm !important;
     }
     .diploma-box {
       max-width: 100% !important;
       width: 100% !important;
-      min-height: auto !important;
-      margin: 0 auto !important;
-      padding: 20px 24px !important;
-      gap: 14px !important;
+      height: 277mm !important;
+      min-height: 277mm !important;
+      margin: 0 !important;
+      padding: 28px 32px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      gap: 16px !important;
       box-shadow: none !important;
       page-break-inside: avoid !important;
       break-inside: avoid !important;
     }
-    .dip-kid-name {
+    .dip-title {
       font-size: 26px !important;
     }
-    .dip-heroes-row {
-      margin-top: 8px !important;
+    .dip-kid-name {
+      font-size: 32px !important;
+      padding: 8px 32px !important;
+    }
+    .dip-secret {
+      font-size: 24px !important;
+      padding: 8px 24px !important;
+    }
+    .dip-hero-card img {
+      width: 78px !important;
+      height: 92px !important;
+    }
+    .dip-emblem {
+      width: 84px !important;
+      height: 84px !important;
     }
   }
 </style>

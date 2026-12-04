@@ -1122,6 +1122,10 @@
 
   </div>
 
+  <a id="rediChatBtn" href="chat.html?lang=sk" target="_blank" rel="noopener noreferrer" class="no-print" style="display: block; max-width: 280px; margin: 20px auto; padding: 14px 18px; background-color: #e63946; color: #ffffff; text-align: center; text-decoration: none; border-radius: 15px; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.3); border: 2px solid #f59e0b;">
+    💬 Porozprávaj sa s Redim
+  </a>
+
   <div class="site-footer no-print">
     <div id="footer-creator">Creator: Roman · DHZ Dvory nad Žitavou</div>
     <div class="footer-links">
@@ -1216,6 +1220,9 @@
 </div>
 
 <script>
+var REDI_GAS_ENDPOINT = "https://script.google.com/macros/s/AKfycbxhH0KCJAnmfmSViWzrWXLPzl7TmMQ4nTjF1I4oINfjwGdZaHJh0jereAwhSFqy7hlc/exec";
+var REDI_CHAT_PAGE = "chat.html";
+
 var audioCtx = null;
 function playSound(type) {
   try {
@@ -1383,7 +1390,7 @@ var DATA = {
     linkFbDhz: "📘 DHZ Facebook",
     linkWebObec: "🌐 Község honlapja",
     mainTitle: "IFJÚ MEGMENTŐ ÚTLEVÉL",
-    mainSub: "Keresőakció a faluban",
+    mainSub: "Községi nyomozós kaland",
     tabPass: "🗺️ Kereső útlevél",
     tabGames: "🎮 Mentőjátékok",
     trackerLbl: "Nyisd meg az összes állomást és fejtsd meg a titkos szót!",
@@ -1685,10 +1692,7 @@ function switchLang(newLang) {
   selectIdStyle(selectedIdStyle);
   updateManualToggleBtn();
   renderPassState();
-
-  if (typeof updateRediBtnLang === "function") {
-    updateRediBtnLang();
-  }
+  updateRediBtnLang();
 
   var callGame = document.getElementById("game-call");
   if (callGame && callGame.style.display === "block") initCallGame();
@@ -2700,6 +2704,14 @@ if (pinFieldEl) {
   });
 }
 
+function updateRediBtnLang() {
+  var btn = document.getElementById("rediChatBtn");
+  if (!btn) return;
+  var isHu = (lang === "hu");
+  btn.textContent = isHu ? "💬 Beszélgess Redivel" : "💬 Porozprávaj sa s Redim";
+  btn.href = REDI_CHAT_PAGE + "?lang=" + (isHu ? "hu" : "sk") + "&api=" + encodeURIComponent(REDI_GAS_ENDPOINT);
+}
+
 /* ŠTART APLIKÁCIE + AUTOMATICKÉ PREDVYPLNENIE Z QR (?station=1..6) */
 switchLang(lang);
 
@@ -2716,40 +2728,6 @@ switchLang(lang);
     }, 300);
   }
 })();
-</script>
-
-<a id="rediChatBtn" href="https://share.gemini.google/DRe2u3wriHWq" target="_blank" rel="noopener noreferrer" class="no-print" style="display: block; max-width: 280px; margin: 20px auto; padding: 14px 18px; background-color: #e63946; color: #ffffff; text-align: center; text-decoration: none; border-radius: 15px; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.3); border: 2px solid #f59e0b;">
-  💬 Porozprávaj sa s Redim
-</a>
-
-<script>
-  var REDI_CHAT_URL = "https://share.gemini.google/DRe2u3wriHWq";
-
-  function updateRediBtnLang() {
-    var btn = document.getElementById("rediChatBtn");
-    if (!btn) return;
-
-    btn.href = REDI_CHAT_URL;
-    var isHu = (typeof lang !== "undefined" && lang === "hu") ||
-               document.documentElement.lang === "hu";
-
-    if (isHu) {
-      btn.innerHTML = "💬 Beszélgess Redivel";
-    } else {
-      btn.innerHTML = "💬 Porozprávaj sa s Redim";
-    }
-  }
-
-  document.addEventListener("click", function(e) {
-    var clickedText = (e.target && e.target.textContent ? e.target.textContent : "").toUpperCase();
-    if (clickedText.indexOf("HU") !== -1 || clickedText.indexOf("MAGYAR") !== -1 || clickedText.indexOf("🇭🇺") !== -1) {
-      setTimeout(updateRediBtnLang, 50);
-    } else if (clickedText.indexOf("SK") !== -1 || clickedText.indexOf("SLOVEN") !== -1 || clickedText.indexOf("🇸🇰") !== -1) {
-      setTimeout(updateRediBtnLang, 50);
-    }
-  });
-
-  updateRediBtnLang();
 </script>
 
 </body>

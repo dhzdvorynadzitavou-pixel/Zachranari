@@ -1582,9 +1582,49 @@ function closeFactModal() {
 }
 
 function resetProgress() {
-  unlocked = [];
-  saveProgress();
-  renderPassState();
+ var resetPending = false;
+var origCloseMsgModal = closeMsgModal;
+
+closeMsgModal = function() {
+  origCloseMsgModal();
+  resetPending = false;
+};
+
+function resetProgress() {
+  resetPending = true;
+  var isHu = (lang === "hu");
+  showMsg(
+    isHu ? "Útlevél alaphelyzetbe?" : "Resetovať pas?",
+    isHu
+      ? "Biztosan törölni akarod az összes összegyűjtött betűt és az eddigi haladást?"
+      : "Naozaj chceš zmazať všetky nazbierané písmená a celý doterajší postup?",
+    "⚠️",
+    "err-theme"
+  );
+
+  var btnEl = document.getElementById("msg-btn");
+  if (btnEl) {
+    btnEl.textContent = isHu ? "Igen, törlés" : "Áno, resetovať";
+    btnEl.onclick = function() {
+      btnEl.onclick = closeMsgModal;
+      if (!resetPending) {
+        closeMsgModal();
+        return;
+      }
+      resetPending = false;
+      unlocked = [];
+      saveProgress();
+      renderPassState();
+      closeMsgModal();
+      showMsg(
+        isHu ? "Alaphelyzetben" : "Resetované",
+        isHu ? "Az útlevél újra üres." : "Pas je opäť prázdny.",
+        "🔄",
+        "ok-theme"
+      );
+    };
+  }
+}
 }
 
 function openDiploma() {

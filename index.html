@@ -2232,6 +2232,15 @@ function moveCar(dir) {
 
 /* ŠTART APLIKÁCIE */
 switchLang(lang);
+ (function() {
+  var params = new URLSearchParams(window.location.search);
+  var st = parseInt(params.get("station"), 10);
+  if (st >= 1 && st <= 6 && unlocked.indexOf(st) === -1) {
+    setTimeout(function() {
+      askCode(st);
+    }, 300);
+  }
+})();
 </script>
 
 </body>

@@ -2811,254 +2811,328 @@ function flipCard(el) {
 
 /* 3. ČO PATRÍ DO VOZIDLA (5 ÚROVNÍ) */
 
-var GEAR_LEVELS = [
-
-  { vehicleSK: "🚒 Hasičské auto", vehicleHU: "🚒 Tűzoltóautó", descSK: "Vyber 3 veci, ktoré patria do hasičského auta!", descHU: "Válassz 3 tárgyat, ami a tűzoltóautóba való!", items: [ {sk:"🧯 Hasiaci prístroj", hu:"🧯 Poroltó", ok:true}, {sk:"🚿 Prúdnica a hadica", hu:"🚿 Tömlő", ok:true}, {sk:"🪓 Hasičská sekera", hu:"🪓 Fejsze", ok:true}, {sk:"🩺 Fonendoskop", hu:"🩺 Sztetoszkóp", ok:false}, {sk:"🔗 Putá", hu:"🔗 Bilincs", ok:false}, {sk:"🍦 Zmrzlina", hu:"🍦 Fagylalt", ok:false} ] },
-
-  { vehicleSK: "🚑 Sanitka", vehicleHU: "🚑 Mentőautó", descSK: "Vyber 3 veci, ktoré patria do sanitky záchranárov!", descHU: "Válassz 3 tárgyat, ami a mentőautóba való!", items: [ {sk:"🩹 Obväz a náplasť", hu:"🩹 Kötszer", ok:true}, {sk:"🩺 Fonendoskop", hu:"🩺 Sztetoszkóp", ok:true}, {sk:"💊 Lieky", hu:"💊 Gyógyszer", ok:true}, {sk:"🧯 Hasiaci prístroj", hu:"🧯 Poroltó", ok:false}, {sk:"🔗 Putá", hu:"🔗 Bilincs", ok:false}, {sk:"⚽ Lopta", hu:"⚽ Labda", ok:false} ] },
-
-  { vehicleSK: "🚓 Policajné auto", vehicleHU: "🚓 Rendőrautó", descSK: "Vyber 3 veci, ktoré patria do policajného auta!", descHU: "Válassz 3 tárgyat, ami a rendőrautóba való!", items: [ {sk:"🔗 Putá", hu:"🔗 Bilincs", ok:true}, {sk:"🛑 Zastavovací terčík", hu:"🛑 Rendőrtárcsa", ok:true}, {sk:"📻 Vysielačka", hu:"📻 Adóvevő", ok:true}, {sk:"🩹 Náplasť", hu:"🩹 Sebtapasz", ok:false}, {sk:"🪓 Sekera", hu:"🪓 Fejsze", ok:false}, {sk:"🍌 Banán", hu:"🍌 Banán", ok:false} ] },
-
-  { vehicleSK: "🚒 Hasičské auto (Výjazd)", vehicleHU: "🚒 Tűzoltóautó (Bevetés)", descSK: "Vyber ďalšie 3 dôležité veci pre hasičov!", descHU: "Válassz még 3 fontos tűzoltó felszerelést!", items: [ {sk:"🪖 Hasičská prilba", hu:"🪖 Sisak", ok:true}, {sk:"🪜 Výsuvný rebrík", hu:"🪜 Létra", ok:true}, {sk:"💧 Nádrž s vodou", hu:"💧 Víztartály", ok:true}, {sk:"🌡️ Teplomer", hu:"🌡️ Lázmérő", ok:false}, {sk:"🔗 Putá", hu:"🔗 Bilincs", ok:false}, {sk:"🎈 Balón", hu:"🎈 Léggömb", ok:false} ] },
-
-  { vehicleSK: "🚑 Sanitka (Prvá pomoc)", vehicleHU: "🚑 Mentőautó (Elsősegély)", descSK: "Vyber posledné 3 pomôcky pre záchranárku Eli!", descHU: "Válassz utolsó 3 mentős felszerelést Eli számára!", items: [ {sk:"📦 Lekárnička", hu:"📦 Mentődoboz", ok:true}, {sk:"🛏️ Záchranárske nosidlá", hu:"🛏️ Hordágy", ok:true}, {sk:"❤️ Defibrilátor", hu:"❤️ Defibrillátor", ok:true}, {sk:"🪓 Sekera", hu:"🪓 Fejsze", ok:false}, {sk:"🛑 Terčík", hu:"🛑 Tárcsa", ok:false}, {sk:"🍕 Pizza", hu:"🍕 Pizza", ok:false} ] }
-
+/* 3. ČO PATRÍ DO VOZIDLA (ZÁSOBA 12 VARIÁCIÍ -> NÁHODNE 5 KÔL) */
+var GEAR_POOL = [
+  {
+    vehicleSK: "🚒 Hasičské auto (Základ)",
+    vehicleHU: "🚒 Tűzoltóautó (Alap)",
+    descSK: "Vyber 3 veci, ktoré patria do hasičského auta!",
+    descHU: "Válassz 3 tárgyat, ami a tűzoltóautóba való!",
+    items: [
+      { sk: "🧯 Hasiaci prístroj", hu: "🧯 Poroltó", ok: true },
+      { sk: "🚿 Prúdnica a hadica", hu: "🚿 Tömlő és sugárcső", ok: true },
+      { sk: "🪓 Hasičská sekera", hu: "🪓 Tűzoltó fejsze", ok: true },
+      { sk: "🩺 Fonendoskop", hu: "🩺 Sztetoszkóp", ok: false },
+      { sk: "🔗 Putá", hu: "🔗 Bilincs", ok: false },
+      { sk: "🍦 Zmrzlina", hu: "🍦 Fagylalt", ok: false }
+    ]
+  },
+  {
+    vehicleSK: "🚑 Sanitka (Prvá pomoc)",
+    vehicleHU: "🚑 Mentőautó (Elsősegély)",
+    descSK: "Vyber 3 veci, ktoré patria do sanitky záchranárov!",
+    descHU: "Válassz 3 tárgyat, ami a mentőautóba való!",
+    items: [
+      { sk: "🩹 Obväz a náplasť", hu: "🩹 Kötszer és tapasz", ok: true },
+      { sk: "🩺 Fonendoskop", hu: "🩺 Sztetoszkóp", ok: true },
+      { sk: "💊 Lieky", hu: "💊 Gyógyszerek", ok: true },
+      { sk: "🧯 Hasiaci prístroj", hu: "🧯 Poroltó", ok: false },
+      { sk: "🔗 Putá", hu: "🔗 Bilincs", ok: false },
+      { sk: "⚽ Lopta", hu: "⚽ Labda", ok: false }
+    ]
+  },
+  {
+    vehicleSK: "🚓 Policajné auto (Hliadka)",
+    vehicleHU: "🚓 Rendőrautó (Járőr)",
+    descSK: "Vyber 3 veci, ktoré patria do policajného auta!",
+    descHU: "Válassz 3 tárgyat, ami a rendőrautóba való!",
+    items: [
+      { sk: "🔗 Putá", hu: "🔗 Bilincs", ok: true },
+      { sk: "🛑 Zastavovací terčík", hu: "🛑 Rendőrtárcsa", ok: true },
+      { sk: "📻 Vysielačka", hu: "📻 Adóvevő", ok: true },
+      { sk: "🩹 Náplasť", hu: "🩹 Sebtapasz", ok: false },
+      { sk: "🪓 Sekera", hu: "🪓 Fejsze", ok: false },
+      { sk: "🍌 Banán", hu: "🍌 Banán", ok: false }
+    ]
+  },
+  {
+    vehicleSK: "🚒 Hasičské auto (Výjazd)",
+    vehicleHU: "🚒 Tűzoltóautó (Bevetés)",
+    descSK: "Vyber 3 dôležité pomôcky pre hasiča Rediho!",
+    descHU: "Válassz 3 fontos felszerelést Redi tűzoltónak!",
+    items: [
+      { sk: "🪖 Hasičská prilba", hu: "🪖 Tűzoltó sisak", ok: true },
+      { sk: "🪜 Výsuvný rebrík", hu: "🪜 Mentőlétra", ok: true },
+      { sk: "💧 Nádrž s vodou", hu: "💧 Víztartály", ok: true },
+      { sk: "🌡️ Teplomer", hu: "🌡️ Lázmérő", ok: false },
+      { sk: "🔗 Putá", hu: "🔗 Bilincs", ok: false },
+      { sk: "🎈 Balón", hu: "🎈 Léggömb", ok: false }
+    ]
+  },
+  {
+    vehicleSK: "🚑 Sanitka (Záchrana života)",
+    vehicleHU: "🚑 Mentőautó (Életmentés)",
+    descSK: "Vyber 3 pomôcky pre záchranárku Eli!",
+    descHU: "Válassz 3 felszerelést Eli mentősnek!",
+    items: [
+      { sk: "📦 Lekárnička", hu: "📦 Mentődoboz", ok: true },
+      { sk: "🛏️ Záchranárske nosidlá", hu: "🛏️ Hordágy", ok: true },
+      { sk: "❤️ Defibrilátor", hu: "❤️ Defibrillátor", ok: true },
+      { sk: "🪓 Sekera", hu: "🪓 Fejsze", ok: false },
+      { sk: "🛑 Terčík", hu: "🛑 Tárcsa", ok: false },
+      { sk: "🍕 Pizza", hu: "🍕 Pizza", ok: false }
+    ]
+  },
+  {
+    vehicleSK: "🚓 Policajné auto (Bezpečná cesta)",
+    vehicleHU: "🚓 Rendőrautó (Biztonságos út)",
+    descSK: "Vyber 3 veci pre policajta Rockyho!",
+    descHU: "Válassz 3 felszerelést Rocky rendőrnek!",
+    items: [
+      { sk: "🦺 Reflexná vesta", hu: "🦺 Láthatósági mellény", ok: true },
+      { sk: "🔦 Ručné svetlo", hu: "🔦 Zseblámpa", ok: true },
+      { sk: "🚧 Výstražný kužeľ", hu: "🚧 Terelőkúp", ok: true },
+      { sk: "🩺 Fonendoskop", hu: "🩺 Sztetoszkóp", ok: false },
+      { sk: "🚿 Prúdnica", hu: "🚿 Sugárcső", ok: false },
+      { sk: "🧸 Plyšák", hu: "🧸 Plüssmaci", ok: false }
+    ]
+  },
+  {
+    vehicleSK: "🚒 Hasičské auto (Les a oheň)",
+    vehicleHU: "🚒 Tűzoltóautó (Erdőtűz)",
+    descSK: "Vyber 3 veci na hasenie požiaru v prírode!",
+    descHU: "Válassz 3 eszközt a szabadtéri tűz oltásához!",
+    items: [
+      { sk: "🪣 Vedro na vodu", hu: "🪣 Vizes vödör", ok: true },
+      { sk: "🧤 Ochranné rukavice", hu: "🧤 Védőkesztyű", ok: true },
+      { sk: "🔦 Baterka do dymu", hu: "🔦 Kézi lámpa", ok: true },
+      { sk: "💉 Injekčná striekačka", hu: "💉 Fecskendő", ok: false },
+      { sk: "🔗 Putá", hu: "🔗 Bilincs", ok: false },
+      { sk: "🎧 Slúchadlá", hu: "🎧 Fejhallgató", ok: false }
+    ]
+  },
+  {
+    vehicleSK: "🚑 Sanitka (Úraz na ihrisku)",
+    vehicleHU: "🚑 Mentőautó (Játszótéri baleset)",
+    descSK: "Vyber 3 veci na ošetrenie zranenia!",
+    descHU: "Válassz 3 eszközt a sérülés ellátásához!",
+    items: [
+      { sk: "🧊 Chladiaci vankúš", hu: "🧊 Hűtőpárna", ok: true },
+      { sk: "🧤 Jednorazové rukavice", hu: "🧤 Eldobható kesztyű", ok: true },
+      { sk: "🩹 Sterilná gáza", hu: "🩹 Steril géz", ok: true },
+      { sk: "🪜 Rebrík", hu: "🪜 Létra", ok: false },
+      { sk: "🛑 Terčík", hu: "🛑 Tárcsa", ok: false },
+      { sk: "🎮 Ovládač", hu: "🎮 Kontroller", ok: false }
+    ]
+  },
+  {
+    vehicleSK: "🚓 Policajné auto (Dopravná nehoda)",
+    vehicleHU: "🚓 Rendőrautó (Közlekedési baleset)",
+    descSK: "Vyber 3 veci na zabezpečenie miesta nehody!",
+    descHU: "Válassz 3 eszközt a baleseti helyszín biztosításához!",
+    items: [
+      { sk: "🚨 Maják / výstraha", hu: "🚨 Villogó / jelzés", ok: true },
+      { sk: "📝 Záznamník / bloček", hu: "📝 Jegyzettömb", ok: true },
+      { sk: "🦺 Reflexný odev", hu: "🦺 Fényvisszaverő ruha", ok: true },
+      { sk: "🧯 Hasiaci prístroj", hu: "🧯 Poroltó", ok: false },
+      { sk: "💊 Lieky", hu: "💊 Gyógyszer", ok: false },
+      { sk: "🍰 Koláč", hu: "🍰 Sütemény", ok: false }
+    ]
+  },
+  {
+    vehicleSK: "🚒 Hasičské auto (Povodne)",
+    vehicleHU: "🚒 Tűzoltóautó (Árvíz)",
+    descSK: "Vyber 3 veci, ktoré hasiči využijú pri vode!",
+    descHU: "Válassz 3 eszközt, amit a tűzoltók víznél használnak!",
+    items: [
+      { sk: "🦺 Záchranná vesta", hu: "🦺 Mentőmellény", ok: true },
+      { sk: "🪢 Lano na istenie / záchranu", hu: "🪢 Mentőkötél", ok: true },
+      { sk: "🥾 Nepremokavé čižmy", hu: "🥾 Vízálló csizma", ok: true },
+      { sk: "🩺 Fonendoskop", hu: "🩺 Sztetoszkóp", ok: false },
+      { sk: "🔗 Putá", hu: "🔗 Bilincs", ok: false },
+      { sk: "📚 Učebnica", hu: "📚 Tankönyv", ok: false }
+    ]
+  },
+  {
+    vehicleSK: "🚑 Sanitka (Rýchla pomoc)",
+    vehicleHU: "🚑 Mentőautó (Gyors segítség)",
+    descSK: "Vyber 3 veci, ktoré má záchranár vždy po ruke!",
+    descHU: "Válassz 3 eszközt, ami mindig kéznél van a mentősnél!",
+    items: [
+      { sk: "🩺 Meranie pulzu / tlaku", hu: "🩺 Vérnyomás / pulzus", ok: true },
+      { sk: "🧴 Dezinfekcia", hu: "🧴 Fertőtlenítő", ok: true },
+      { sk: "🩹 Trojrohá šatka", hu: "🩹 Háromszögletű kendő", ok: true },
+      { sk: "🪓 Sekera", hu: "🪓 Fejsze", ok: false },
+      { sk: "🚧 Kužeľ", hu: "🚧 Kúp", ok: false },
+      { sk: "🔑 Kľúče od bytu", hu: "🔑 Lakáskulcs", ok: false }
+    ]
+  },
+  {
+    vehicleSK: "🚓 Policajné auto (Pátranie)",
+    vehicleHU: "🚓 Rendőrautó (Keresés)",
+    descSK: "Vyber 3 veci, ktoré pomôžu pri pátraní!",
+    descHU: "Válassz 3 eszközt, ami segít a keresésben!",
+    items: [
+      { sk: "🔦 Silné svetlo", hu: "🔦 Erős lámpa", ok: true },
+      { sk: "📻 Spojenie s centrálou", hu: "📻 Kapcsolat a központtal", ok: true },
+      { sk: "🦺 Reflexné prvky", hu: "🦺 Fényvisszaverő elemek", ok: true },
+      { sk: "🚿 Prúdnica", hu: "🚿 Sugárcső", ok: false },
+      { sk: "🛏️ Nosidlá", hu: "🛏️ Hordágy", ok: false },
+      { sk: "🍿 Pukance", hu: "🍿 Pattogatott kukorica", ok: false }
+    ]
+  }
 ];
 
+var GEAR_ROUNDS_COUNT = 5;
+var gearSessionLevels = [];
 var gearCurrLvl = 0, gearFound = 0, gearTargetCount = 3;
 
-
-
 function initGearGame() {
-
+  var shuffled = GEAR_POOL.slice().sort(function() { return 0.5 - Math.random(); });
+  gearSessionLevels = shuffled.slice(0, Math.min(GEAR_ROUNDS_COUNT, shuffled.length));
   gearCurrLvl = 0;
-
   loadGearLevel();
-
 }
 
 function loadGearLevel() {
-
   gearFound = 0;
-
-  var lvl = GEAR_LEVELS[gearCurrLvl];
-
-  document.getElementById("gear-level-lbl").textContent = (lang === "hu" ? "Szint " : "Úroveň ") + (gearCurrLvl + 1) + " / " + GEAR_LEVELS.length;
-
+  var lvl = gearSessionLevels[gearCurrLvl];
+  var totalRounds = gearSessionLevels.length;
+  document.getElementById("gear-level-lbl").textContent =
+    (lang === "hu" ? "Szint " : "Úroveň ") + (gearCurrLvl + 1) + " / " + totalRounds;
   var vName = (lang === "hu") ? lvl.vehicleHU : lvl.vehicleSK;
-
   var vDesc = (lang === "hu") ? lvl.descHU : lvl.descSK;
-
   document.getElementById("gear-target-desc").textContent = vName + " – " + vDesc;
-
   document.getElementById("gear-next-wrap").style.display = "none";
 
-
-
   var arr = lvl.items.slice().sort(function() { return 0.5 - Math.random(); });
-
   var grid = document.getElementById("gear-grid");
-
   grid.innerHTML = "";
 
-
-
   for (var i = 0; i < arr.length; i++) {
-
     var item = arr[i];
-
     var cell = document.createElement("div");
-
     cell.className = "p-card";
-
     cell.style.fontSize = "13px";
-
     cell.style.background = "#0b1329";
-
     cell.innerHTML = (lang === "hu") ? item.hu : item.sk;
-
     cell.onclick = (function(isOk, el) {
-
       return function() {
-
         if (el.style.opacity === "0.4") return;
-
         if (isOk) {
-
           el.style.background = "#064e3b";
-
           el.style.borderColor = "#10b981";
-
           el.style.opacity = "0.4";
-
           gearFound++;
-
-          playSound('ok');
-
           if (gearFound === gearTargetCount) {
-
-            if (gearCurrLvl < GEAR_LEVELS.length - 1) {
-
+            if (gearCurrLvl < totalRounds - 1) {
               document.getElementById("gear-next-wrap").style.display = "block";
-
               document.getElementById("gear-next-btn").textContent = DATA[lang].gearNext;
-
-              showMsg(lang === "hu" ? "Szép munka!" : "Výborne!", lang === "hu" ? "Sikeresen bepakoltad a járművet!" : "Úspešne si naložil záchranárske vozidlo!", "🎉", "ok-theme");
-
+              showMsg(
+                lang === "hu" ? "Szép munka!" : "Výborne!",
+                lang === "hu" ? "Sikeresen bepakoltad a járművet!" : "Úspešne si naložil záchranárske vozidlo!",
+                "🎉",
+                "ok-theme"
+              );
             } else {
-
-              showMsg(lang === "hu" ? "Gratulálok!" : "Gratulujem!", lang === "hu" ? "Minden szintet sikeresen teljesítettél!" : "Dokončil si všetkých 5 úrovní!", "🏆", "ok-theme");
-
+              showMsg(
+                lang === "hu" ? "Gratulálok!" : "Gratulujem!",
+                lang === "hu" ? "Mind az 5 véletlenszerű szintet teljesítetted!" : "Dokončil si všetkých 5 náhodných kôl!",
+                "🏆",
+                "ok-theme"
+              );
               document.getElementById("gear-next-wrap").style.display = "block";
-
-              document.getElementById("gear-next-btn").textContent = (lang === "hu" ? "🔄 Újra kezdem" : "🔄 Hrať od znova");
-
+              document.getElementById("gear-next-btn").textContent =
+                (lang === "hu" ? "🔄 Újra kezdem" : "🔄 Hrať od znova");
             }
-
           }
-
         } else {
-
           el.style.background = "#7f1d1d";
-
           el.style.borderColor = "#ef4444";
-
-          playSound('err');
-
-          showMsg(lang === "hu" ? "Hoppá!" : "Pozor!", lang === "hu" ? "Ez a tárgy nem tartozik ehhez a járműhöz!" : "Tento predmet do tohto vozidla nepatrí!", "❌", "err-theme");
-
+          showMsg(
+            lang === "hu" ? "Hoppá!" : "Pozor!",
+            lang === "hu" ? "Ez a tárgy nem tartozik ehhez a járműhöz!" : "Tento predmet do tohto vozidla nepatrí!",
+            "❌",
+            "err-theme"
+          );
         }
-
       };
-
     })(item.ok, cell);
-
     grid.appendChild(cell);
-
   }
-
 }
-
-
 
 function nextGearLevel() {
-
   gearCurrLvl++;
-
-  if (gearCurrLvl >= GEAR_LEVELS.length) {
-
-    gearCurrLvl = 0;
-
+  if (gearCurrLvl >= gearSessionLevels.length) {
+    initGearGame();
+    return;
   }
-
   loadGearLevel();
-
 }
 
 
-
-/* 4. UHAS POŽIAR */
-
+/* 4. UHAS POŽIAR (VŽDY LEN 1 PLAMEŇ NARAZ) */
 var fireSeconds = 15, fireScoreCount = 0;
 
 function initFireGame() {
-
   if (fireTimer) clearInterval(fireTimer);
-
-  fireSeconds = 15; fireScoreCount = 0;
-
+  fireSeconds = 15;
+  fireScoreCount = 0;
   document.getElementById("fire-time").textContent = fireSeconds;
-
   document.getElementById("fire-score").textContent = fireScoreCount;
-
   document.getElementById("fire-start-btn").style.display = "none";
 
-
-
   renderFireGrid();
-
   fireTimer = setInterval(function() {
-
     fireSeconds--;
-
     document.getElementById("fire-time").textContent = fireSeconds;
-
     if (fireSeconds <= 0) {
-
       clearInterval(fireTimer);
-
-      showMsg(lang === "hu" ? "Idő lejárt!" : "Čas vypršal!", (lang === "hu" ? "Eloltott lángok száma: " : "Počet uhasených plamienkov: ") + fireScoreCount, "🧯", "ok-theme");
-
+      clearFireGrid();
+      showMsg(
+        lang === "hu" ? "Idő lejárt!" : "Čas vypršal!",
+        (lang === "hu" ? "Eloltott lángok száma: " : "Počet uhasených plamienkov: ") + fireScoreCount,
+        "🧯",
+        "ok-theme"
+      );
       document.getElementById("fire-start-btn").style.display = "inline-block";
-
     }
-
   }, 1000);
-
 }
 
-
+function clearFireGrid() {
+  var grid = document.getElementById("fire-grid");
+  grid.innerHTML = "";
+}
 
 function renderFireGrid() {
-
   var grid = document.getElementById("fire-grid");
-
   grid.innerHTML = "";
-
-  var fireIndices = [];
-
-  while(fireIndices.length < 3) {
-
-    var r = Math.floor(Math.random() * 9);
-
-    if (fireIndices.indexOf(r) === -1) fireIndices.push(r);
-
-  }
-
-
+  var fireIndex = Math.floor(Math.random() * 9);
 
   for (var i = 0; i < 9; i++) {
-
     var cell = document.createElement("div");
-
     cell.className = "fire-cell";
-
-    if (fireIndices.indexOf(i) !== -1) {
-
+    if (i === fireIndex) {
       cell.innerHTML = "🔥";
-
       cell.onclick = (function(c) {
-
         return function() {
-
           if (fireSeconds > 0 && c.innerHTML === "🔥") {
-
             c.innerHTML = "💧";
-
             fireScoreCount++;
-
-            playSound('ok');
-
             document.getElementById("fire-score").textContent = fireScoreCount;
-
-            setTimeout(function() { renderFireGrid(); }, 250);
-
+            setTimeout(function() {
+              if (fireSeconds > 0) renderFireGrid();
+            }, 180);
           }
-
         };
-
       })(cell);
-
     } else {
-
       cell.innerHTML = "🌳";
-
     }
-
     grid.appendChild(cell);
-
   }
-
 }
 
 

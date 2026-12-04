@@ -509,6 +509,11 @@
     background: #0b1329;
     color: #ffffff;
   }
+  .popup input.pin-input {
+    font-size: 18px;
+    letter-spacing: 3px;
+    width: 75%;
+  }
 
   /* PESTREJŠÍ A VYVÁŽENÝ DIPLOM */
   .diploma-box {
@@ -670,9 +675,34 @@
     flex: 1;
   }
 
+  .manual-override-wrap {
+    text-align: center;
+    margin-top: 14px;
+    margin-bottom: 10px;
+  }
+  .btn-manual-toggle {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #3b82f6;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .btn-manual-toggle:hover {
+    border-color: #f59e0b;
+    color: #ffffff;
+  }
+  .btn-manual-toggle.unlocked-mode {
+    background: #064e3b;
+    border-color: #10b981;
+    color: #a7f3d0;
+  }
+
   .reset-wrap {
     text-align: center;
-    margin-top: 30px;
+    margin-top: 18px;
   }
   .reset-btn {
     background: transparent;
@@ -684,8 +714,8 @@
     cursor: pointer;
   }
 
-  /* TLAČOVÝ DIZAJN (A4 NA VÝŠKU) */
- @media print {
+  /* TLAČOVÝ DIZAJN (A4 NA VÝŠKU — CEZ CELÚ STRANU) */
+  @media print {
     @page {
       size: A4 portrait;
       margin: 10mm;
@@ -702,7 +732,7 @@
       padding: 0 !important;
       background: #ffffff !important;
     }
-    header, .container, #code-modal, #fact-modal, #msg-modal, .no-print, button {
+    header, .container, #code-modal, #fact-modal, #msg-modal, #pin-modal, .no-print, button {
       display: none !important;
     }
     #dip-modal {
@@ -804,9 +834,7 @@
         <div class="card-title" id="title-1">Hasičské stanovište #1</div>
         <div class="card-hint" id="hint-1">Hľadaj pri hasičskej zbrojnici alebo v parku.</div>
         <div class="img-wrap"><img src="Redi.png" alt="Redi" loading="lazy" decoding="async"></div>
-        <div class="btn-row" id="actions-1">
-          <button type="button" class="btn-unlock" onclick="askCode(1)">Zadať kód z krabičky</button>
-        </div>
+        <div class="btn-row" id="actions-1"></div>
       </div>
 
       <div class="card fire" id="card-2">
@@ -814,9 +842,7 @@
         <div class="card-title" id="title-2">Hasičské stanovište #2</div>
         <div class="card-hint" id="hint-2">Hľadaj na tichom mieste kalvárie, kde oddychujú pútnici.</div>
         <div class="img-wrap"><img src="Redi.png" alt="Redi" loading="lazy" decoding="async"></div>
-        <div class="btn-row" id="actions-2">
-          <button type="button" class="btn-unlock" onclick="askCode(2)">Zadať kód z krabičky</button>
-        </div>
+        <div class="btn-row" id="actions-2"></div>
       </div>
 
       <div class="card med" id="card-3">
@@ -824,9 +850,7 @@
         <div class="card-title" id="title-3">Záchranárske stanovište #1</div>
         <div class="card-hint" id="hint-3">Hľadaj pri zdravotnom stredisku alebo lekárni.</div>
         <div class="img-wrap"><img src="ELI.png" alt="Eli" loading="lazy" decoding="async"></div>
-        <div class="btn-row" id="actions-3">
-          <button type="button" class="btn-unlock" onclick="askCode(3)">Zadať kód z krabičky</button>
-        </div>
+        <div class="btn-row" id="actions-3"></div>
       </div>
 
       <div class="card med" id="card-4">
@@ -834,9 +858,7 @@
         <div class="card-title" id="title-4">Záchranárske stanovište #2</div>
         <div class="card-hint" id="hint-4">Hľadaj pri športovom areáli alebo detskom ihrisku.</div>
         <div class="img-wrap"><img src="ELI.png" alt="ELI" loading="lazy" decoding="async"></div>
-        <div class="btn-row" id="actions-4">
-          <button type="button" class="btn-unlock" onclick="askCode(4)">Zadať kód z krabičky</button>
-        </div>
+        <div class="btn-row" id="actions-4"></div>
       </div>
 
       <div class="card pol" id="card-5">
@@ -844,9 +866,7 @@
         <div class="card-title" id="title-5">Policajné stanovište #1</div>
         <div class="card-hint" id="hint-5">Hľadaj pri bezpečnom priechode pre chodcov.</div>
         <div class="img-wrap"><img src="Rocky.png" alt="Rocky" loading="lazy" decoding="async"></div>
-        <div class="btn-row" id="actions-5">
-          <button type="button" class="btn-unlock" onclick="askCode(5)">Zadať kód z krabičky</button>
-        </div>
+        <div class="btn-row" id="actions-5"></div>
       </div>
 
       <div class="card pol" id="card-6">
@@ -854,14 +874,18 @@
         <div class="card-title" id="title-6">Policajné stanovište #2</div>
         <div class="card-hint" id="hint-6">Hľadaj pri obecnom úrade alebo kultúrnom dome.</div>
         <div class="img-wrap"><img src="Rocky.png" alt="Rocky" loading="lazy" decoding="async"></div>
-        <div class="btn-row" id="actions-6">
-          <button type="button" class="btn-unlock" onclick="askCode(6)">Zadať kód z krabičky</button>
-        </div>
+        <div class="btn-row" id="actions-6"></div>
       </div>
     </div>
 
+    <div class="manual-override-wrap no-print">
+      <button type="button" class="btn-manual-toggle" id="btn-manual-toggle" onclick="handleManualToggle()">
+        🔒 Ručné zadávanie kódov (Organizátor)
+      </button>
+    </div>
+
     <div class="reset-wrap">
-      <button type="button" class="reset-btn" onclick="resetProgress()" id="btn-reset">Resetovať pas / Újrakezdés</button>
+      <button type="button" class="reset-btn" onclick="resetProgress()" id="btn-reset">Resetovať pas</button>
     </div>
   </div>
 
@@ -1013,6 +1037,18 @@
     <div style="display:flex; gap:10px; justify-content:center;">
       <button type="button" class="btn-unlock" style="background:#475569;" onclick="closeCodeModal()" id="btn-cancel">Zrušiť</button>
       <button type="button" class="btn-fact" onclick="checkCode()" id="btn-ok">Potvrdiť</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="pin-modal">
+  <div class="popup">
+    <h3 id="pin-hdr">Heslo organizátora</h3>
+    <p style="font-size:13px; color:#cbd5e1; margin:6px 0 0 0;" id="pin-desc">Zadaj heslo na zapnutie ručného zadávania kódov.</p>
+    <input type="password" id="pin-field" class="pin-input" maxlength="12" placeholder="HESLO">
+    <div style="display:flex; gap:10px; justify-content:center;">
+      <button type="button" class="btn-unlock" style="background:#475569;" onclick="closePinModal()" id="pin-cancel">Zrušiť</button>
+      <button type="button" class="btn-fact" onclick="verifyManualPin()" id="pin-ok">Potvrdiť</button>
     </div>
   </div>
 </div>
@@ -1171,6 +1207,12 @@ var DATA = {
     dHdr: "DIPLOM MLADÉHO ZÁCHRANÁRA",
     dSub: "Týmto sa udeľuje titul MLADÝ ZÁCHRANÁR",
     dText: "za úspešné zvládnutie celej záchranárskej trasy a vylúštenie tajničky:",
+    manualLockedBtn: "🔒 Ručné zadávanie kódov (Organizátor)",
+    manualUnlockedBtn: "🔓 Ručné zadávanie zapnuté (Skryť)",
+    pinHdr: "Heslo organizátora",
+    pinDesc: "Zadaj heslo na zapnutie ručného zadávania kódov.",
+    pinCancel: "Zrušiť",
+    pinOk: "Potvrdiť",
     mPxTitle: "Záchranárske Pexeso",
     mPxDesc: "Nájdi všetky páry hrdinov a symbolov na čas.",
     mCallTitle: "Kto príde na pomoc?",
@@ -1226,6 +1268,12 @@ var DATA = {
     dHdr: "IFJÚ MEGMENTŐ OKLEVÉL",
     dSub: "Ezzel az IFJÚ MEGMENTŐ címet adományozzuk",
     dText: "a teljes mentőútvonal sikeres teljesítéséért és a titkos szó megfejtéséért:",
+    manualLockedBtn: "🔒 Kézi kódbevitel (Szervező)",
+    manualUnlockedBtn: "🔓 Kézi kódbevitel bekapcsolva (Elrejtés)",
+    pinHdr: "Szervezői jelszó",
+    pinDesc: "Add meg a jelszót a kézi kódbevitel engedélyezéséhez.",
+    pinCancel: "Mégse",
+    pinOk: "Megerősít",
     mPxTitle: "Mentő Memóriajáték",
     mPxDesc: "Találd meg a hősök és szimbólumok párjait időre.",
     mCallTitle: "Ki jön segítségre?",
@@ -1262,8 +1310,73 @@ var lang = localStorage.getItem("zachranari_lang") || "sk";
 var unlocked = JSON.parse(localStorage.getItem("zachranari_unlocked") || "[]");
 var currentStation = null;
 
+var ORGANIZER_PIN = "DHZ2015";
+var manualCodeEnabled = (sessionStorage.getItem("zachranari_manual_code") === "1");
+
 function saveProgress() {
   localStorage.setItem("zachranari_unlocked", JSON.stringify(unlocked));
+}
+
+function updateManualToggleBtn() {
+  var btn = document.getElementById("btn-manual-toggle");
+  if (!btn) return;
+  var d = DATA[lang];
+  if (manualCodeEnabled) {
+    btn.textContent = d.manualUnlockedBtn;
+    btn.classList.add("unlocked-mode");
+  } else {
+    btn.textContent = d.manualLockedBtn;
+    btn.classList.remove("unlocked-mode");
+  }
+}
+
+function handleManualToggle() {
+  if (manualCodeEnabled) {
+    manualCodeEnabled = false;
+    sessionStorage.removeItem("zachranari_manual_code");
+    updateManualToggleBtn();
+    renderPassState();
+    return;
+  }
+  var inp = document.getElementById("pin-field");
+  if (inp) inp.value = "";
+  var modal = document.getElementById("pin-modal");
+  if (modal) modal.classList.add("show");
+  setTimeout(function() {
+    if (inp) inp.focus();
+  }, 50);
+}
+
+function closePinModal() {
+  var modal = document.getElementById("pin-modal");
+  if (modal) modal.classList.remove("show");
+}
+
+function verifyManualPin() {
+  var inp = document.getElementById("pin-field");
+  var entered = (inp ? inp.value : "").trim().toUpperCase();
+  if (entered === ORGANIZER_PIN.toUpperCase()) {
+    manualCodeEnabled = true;
+    sessionStorage.setItem("zachranari_manual_code", "1");
+    closePinModal();
+    updateManualToggleBtn();
+    renderPassState();
+    showMsg(
+      lang === "hu" ? "Engedélyezve!" : "Povolené!",
+      lang === "hu"
+        ? "A kézi kódbevitel mostantól látható az állomásokon."
+        : "Ručné zadávanie kódov je teraz zobrazené pri stanovištiach.",
+      "🔓",
+      "ok-theme"
+    );
+  } else {
+    showMsg(
+      lang === "hu" ? "Hibás jelszó!" : "Nesprávne heslo!",
+      lang === "hu" ? "Próbáld újra a szervezői jelszót." : "Zadaj správne heslo organizátora.",
+      "❌",
+      "err-theme"
+    );
+  }
 }
 
 function switchLang(newLang) {
@@ -1301,6 +1414,10 @@ function switchLang(newLang) {
   setText("d-hdr", d.dHdr);
   setText("d-sub", d.dSub);
   setText("d-text", d.dText);
+  setText("pin-hdr", d.pinHdr);
+  setText("pin-desc", d.pinDesc);
+  setText("pin-cancel", d.pinCancel);
+  setText("pin-ok", d.pinOk);
 
   setText("m-px-title", d.mPxTitle);
   setText("m-px-desc", d.mPxDesc);
@@ -1339,6 +1456,7 @@ function switchLang(newLang) {
     setText("hint-" + i, stData.hint);
   }
 
+  updateManualToggleBtn();
   renderPassState();
 
   var callGame = document.getElementById("game-call");
@@ -1373,8 +1491,11 @@ function renderPassState() {
           '<span class="unlocked-label">✓ ' + d.unlockedText + ' ' + STATIONS[stNum].code + '</span>' +
           '<button type="button" class="btn-fact" onclick="showFact(' + stNum + ')">💡 ' + d.factBtn + '</button>';
       } else {
+        var unlockHtml = manualCodeEnabled
+          ? '<button type="button" class="btn-unlock" onclick="askCode(' + stNum + ')">' + d.unlockBtn + '</button>'
+          : '';
         actions.innerHTML =
-          '<button type="button" class="btn-unlock" onclick="askCode(' + stNum + ')">' + d.unlockBtn + '</button>' +
+          unlockHtml +
           '<button type="button" class="btn-fact" onclick="showFact(' + stNum + ')">💡 ' + d.factBtn + '</button>';
       }
     }
@@ -2230,8 +2351,9 @@ function moveCar(dir) {
   }
 }
 
-/* ŠTART APLIKÁCIE */
+/* ŠTART APLIKÁCIE + AUTOMATICKÉ PREDVYPLNENIE Z QR (?station=1..6) */
 switchLang(lang);
+
 (function() {
   var params = new URLSearchParams(window.location.search);
   var st = parseInt(params.get("station"), 10);

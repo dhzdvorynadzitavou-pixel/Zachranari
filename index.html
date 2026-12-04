@@ -15,15 +15,44 @@
     background-color: #0b1329;
     color: #ffffff;
   }
-  header {
-    background-color: #111c38;
-    padding: 16px 16px 12px 16px;
-    text-align: center;
-    border-bottom: 1px solid #263868;
-    position: sticky;
-    top: 0;
-    z-index: 20;
-  }
+ header {
+  background-color: #111c38;
+  padding: 16px 16px 12px 16px;
+  text-align: center;
+  border-bottom: 1px solid #263868;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.org-banner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #0b1329;
+  border: 1px solid #2e4782;
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #e2e8f0;
+}
+
+.org-banner img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.site-footer {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 12px;
+  color: #94a3b8;
+  line-height: 1.5;
+}
   .lang-bar {
     display: inline-flex;
     background: #0b1329;
@@ -781,6 +810,16 @@
       <button type="button" class="reset-btn" onclick="resetProgress()" id="btn-reset">Resetovať pas / Újrakezdés</button>
     </div>
   </div>
+
+ <div class="site-footer no-print">
+    <div id="footer-creator">Creator: Roman · DHZ Dvory nad Žitavou</div>
+    <div class="footer-links">
+      <a href="SEM_VLOZTE_FB_LINK_DHZ" target="_blank" rel="noopener noreferrer" id="link-fb-dhz">📘 https://www.facebook.com/share/1FMbaSDcVT/</a>
+      <span>·</span>
+      <a href="SEM_VLOZTE_WEB_OBCE" target="_blank" rel="noopener noreferrer" id="link-web-obec">🌐 https://www.dvory.sk/</a>
+    </div>
+  </div>
+</div>
 
   <!-- KARTA 2: ZÁCHRANÁRSKE HRY -->
   <div id="view-games" style="display: none;">

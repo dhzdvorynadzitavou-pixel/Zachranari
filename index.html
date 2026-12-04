@@ -1598,6 +1598,7 @@ function verifyManualPin() {
 function switchLang(newLang) {
   lang = newLang;
   localStorage.setItem("zachranari_lang", lang);
+  document.documentElement.lang = lang;
 
   var btnSk = document.getElementById("btn-sk");
   var btnHu = document.getElementById("btn-hu");
@@ -1684,6 +1685,10 @@ function switchLang(newLang) {
   selectIdStyle(selectedIdStyle);
   updateManualToggleBtn();
   renderPassState();
+
+  if (typeof updateRediBtnLang === "function") {
+    updateRediBtnLang();
+  }
 
   var callGame = document.getElementById("game-call");
   if (callGame && callGame.style.display === "block") initCallGame();
@@ -2711,6 +2716,40 @@ switchLang(lang);
     }, 300);
   }
 })();
+</script>
+
+<a id="rediChatBtn" href="https://share.gemini.google/DRe2u3wriHWq" target="_blank" rel="noopener noreferrer" class="no-print" style="display: block; max-width: 280px; margin: 20px auto; padding: 14px 18px; background-color: #e63946; color: #ffffff; text-align: center; text-decoration: none; border-radius: 15px; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.3); border: 2px solid #f59e0b;">
+  💬 Porozprávaj sa s Redim
+</a>
+
+<script>
+  var REDI_CHAT_URL = "https://share.gemini.google/DRe2u3wriHWq";
+
+  function updateRediBtnLang() {
+    var btn = document.getElementById("rediChatBtn");
+    if (!btn) return;
+
+    btn.href = REDI_CHAT_URL;
+    var isHu = (typeof lang !== "undefined" && lang === "hu") ||
+               document.documentElement.lang === "hu";
+
+    if (isHu) {
+      btn.innerHTML = "💬 Beszélgess Redivel";
+    } else {
+      btn.innerHTML = "💬 Porozprávaj sa s Redim";
+    }
+  }
+
+  document.addEventListener("click", function(e) {
+    var clickedText = (e.target && e.target.textContent ? e.target.textContent : "").toUpperCase();
+    if (clickedText.indexOf("HU") !== -1 || clickedText.indexOf("MAGYAR") !== -1 || clickedText.indexOf("🇭🇺") !== -1) {
+      setTimeout(updateRediBtnLang, 50);
+    } else if (clickedText.indexOf("SK") !== -1 || clickedText.indexOf("SLOVEN") !== -1 || clickedText.indexOf("🇸🇰") !== -1) {
+      setTimeout(updateRediBtnLang, 50);
+    }
+  });
+
+  updateRediBtnLang();
 </script>
 
 </body>

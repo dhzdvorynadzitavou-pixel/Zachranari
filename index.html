@@ -639,10 +639,10 @@
     cursor: pointer;
   }
 
-  /* TLAČOVÝ DIZAJN (A4 NA ŠÍRKU) */
+ /* TLAČOVÝ DIZAJN (A4 NA VÝŠKU) */
   @media print {
     @page {
-      size: A4 landscape;
+      size: A4 portrait;
       margin: 8mm;
     }
     * {
@@ -652,12 +652,13 @@
     }
     html, body {
       width: 100% !important;
-      height: 100% !important;
+      height: auto !important;
+      min-height: 100% !important;
       margin: 0 !important;
       padding: 0 !important;
       background: #ffffff !important;
     }
-    header, .container, #code-modal, #fact-modal, #msg-modal, .no-print {
+    header, .container, #code-modal, #fact-modal, #msg-modal, .no-print, button {
       display: none !important;
     }
     #dip-modal {
@@ -669,39 +670,26 @@
       padding: 0 !important;
       margin: 0 !important;
       width: 100% !important;
-      height: 100% !important;
+      height: auto !important;
     }
     .diploma-box {
-      max-width: none !important;
+      max-width: 100% !important;
       width: 100% !important;
-      height: 100% !important;
-      min-height: 0 !important;
+      min-height: auto !important;
       margin: 0 auto !important;
-      padding: 18px 26px !important;
+      padding: 20px 24px !important;
+      gap: 14px !important;
       box-shadow: none !important;
       page-break-inside: avoid !important;
+      break-inside: avoid !important;
+    }
+    .dip-kid-name {
+      font-size: 26px !important;
+    }
+    .dip-heroes-row {
+      margin-top: 8px !important;
     }
   }
-</style>
-</head>
-<body>
-
-<header>
-  <div class="lang-bar">
-    <button type="button" class="lang-btn active" id="btn-sk" onclick="switchLang('sk')">🇸🇰 Slovenčina</button>
-    <button type="button" class="lang-btn" id="btn-hu" onclick="switchLang('hu')">🇭🇺 Magyar</button>
-  </div>
-  <h1 id="main-title">PAS MLADÉHO ZÁCHRANÁRA</h1>
-  <div class="sub" id="main-sub">Pátracia akcia v obci</div>
-
-  <div class="nav-tabs">
-    <button type="button" class="tab-btn active" id="tab-btn-pass" onclick="switchMainTab('pass')">🗺️ Pátrací pas</button>
-    <button type="button" class="tab-btn" id="tab-btn-games" onclick="switchMainTab('games')">🎮 Záchranárske hry</button>
-  </div>
-</header>
-
-<div class="container">
-
   <!-- KARTA 1: PÁTRACÍ PAS -->
   <div id="view-pass">
     <div class="tracker">

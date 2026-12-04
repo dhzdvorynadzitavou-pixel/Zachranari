@@ -2232,12 +2232,16 @@ function moveCar(dir) {
 
 /* ŠTART APLIKÁCIE */
 switchLang(lang);
- (function() {
+(function() {
   var params = new URLSearchParams(window.location.search);
   var st = parseInt(params.get("station"), 10);
-  if (st >= 1 && st <= 6 && unlocked.indexOf(st) === -1) {
+  if (st >= 1 && st <= 6 && STATIONS[st] && unlocked.indexOf(st) === -1) {
     setTimeout(function() {
       askCode(st);
+      var inp = document.getElementById("code-field");
+      if (inp) {
+        inp.value = STATIONS[st].letter;
+      }
     }, 300);
   }
 })();

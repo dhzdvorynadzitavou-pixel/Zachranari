@@ -427,51 +427,147 @@
     user-select: none;
   }
 
-  /* BLUDISKO S POZADÍM SCÉNERIE */
-  .maze-scenery-wrap {
-    background: linear-gradient(rgba(11, 19, 41, 0.85), rgba(11, 19, 41, 0.85)), url('Redi.png');
-    background-size: cover;
-    background-position: center;
-    border: 2px solid #3b82f6;
-    border-radius: 14px;
-    padding: 14px;
-    margin-bottom: 14px;
+ /* 5. NAVIGUJ ZÁSAH (BLUDISKO 5x5 — NÁHODNÁ TRASA + VIAC PREKÁŽOK) */
+var MAZE_SIZE = 5;
+var MAZE_MAP = [];
+var carRow = 0, carCol = 0, mazeWon = false;
+
+function hasValidMazePath(grid) {
+  var visited = [];
+  for (var r = 0; r < MAZE_SIZE; r++) {
+    visited.push([false, false, false, false, false]);
   }
-  .maze-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 6px;
-    max-width: 300px;
-    margin: 0 auto;
+  var queue = [[0, 0]];
+  visited[0][0] = true;
+  var dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+
+  while (queue.length > 0) {
+    var curr = queue.shift();
+    var cr = curr[0];
+    var cc = curr[1];
+    if (grid[cr][cc] === 2) return true;
+
+    for (var i = 0; i < dirs.length; i++) {
+      var nr = cr + dirs[i][0];
+      var nc = cc + dirs[i][1];
+      if (nr >= 0 && nr < MAZE_SIZE && nc >= 0 && nc < MAZE_SIZE) {
+        if (!visited[nr][nc] && grid[nr][nc] !== 1) {
+          visited[nr][nc] = true;
+          queue.push([nr, nc]);
+        }
+      }
+    }
   }
-  .maze-cell {
-    aspect-ratio: 1 / 1;
-    background: rgba(15, 23, 42, 0.9);
-    border: 1px solid #334155;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 24px;
-  }
-  .maze-controls {
-    display: grid;
-    grid-template-columns: repeat(3, 60px);
-    justify-content: center;
-    gap: 8px;
-    margin-top: 10px;
-  }
-  .maze-btn {
-    background: #3b82f6;
-    color: white;
-    border: none;
-    padding: 14px;
-    border-radius: 10px;
-    font-size: 20px;
-    font-weight: bold;
-    cursor: pointer;
+  return false;
+}
+
+function generateMazeMap() {
+  var candidates = [];
+  for (var r = 0; r < MAZE_SIZE; r++) {
+    for (var c = 0; c < MAZE_SIZE; c++) {
+      if (!(r === 0 && c === 0)) {
+        candidates.push([r, c]);
+      }
+    }
   }
 
+  for (var attempt = 0; attempt < 200; attempt++) {
+    var grid = [];
+    for (var r = 0; r < MAZE_SIZE; r++) {
+      grid.push([0, 0, 0, 0, 0]);
+    }
+
+    var shuffled = shuffleArray(candidates);
+    var firePos = shuffled[0];
+    grid[firePos[0]][firePos[1]] = 2;
+
+    // Viac prekážok (7 až 9 zátarasov na mriežke 5x5)
+    var obstacleCount = 7 + Math.floor(Math.random() * 3);
+    var placed = 0;
+    for (var i = 1; i < shuffled.length && placed < obstacleCount; i++) {
+      var pos = shuffled[i];
+      if (grid[pos[0]][pos[1]] === 0) {
+        grid[pos[0]][pos[1]] = 1;
+        placed++;
+      }
+    }
+
+    if (hasValidMazePath(grid)) {
+      return grid;
+    }
+  }
+
+  // Záložná schodná trasa pre istotu
+  return [
+    [0, 1, 0, 0, 0],
+    [0, 1, 0, 1, 0],
+    [0, 0, 0, 1, 2],
+    [1, 1, 0, 1, 1],
+    [0, 0, 0, 0, 0]
+  ];
+}
+
+function initMazeGame() {
+  MAZE_MAP = generateMazeMap();
+  carRow = 0;
+  carCol = 0;
+  mazeWon = false;
+  mazeWinPendingReset = false;
+  renderMaze();
+}
+
+function renderMaze() {
+  var grid = document.getElementById("maze-grid");
+  if (!grid) return;
+  grid.innerHTML = "";
+
+  for (var r = 0; r < MAZE_SIZE; r++) {
+    for (var c = 0; c < MAZE_SIZE; c++) {
+      var cell = document.createElement("div");
+      cell.className = "maze-cell";
+      if (r === carRow && c === carCol) {
+        cell.textContent = "🚒";
+      } else if (MAZE_MAP[r][c] === 1) {
+        cell.textContent = "🚧";
+      } else if (MAZE_MAP[r][c] === 2) {
+        cell.textContent = "🔥";
+      }
+      grid.appendChild(cell);
+    }
+  }
+}
+
+function moveCar(dir) {
+  if (mazeWon) return;
+  var nr = carRow;
+  var nc = carCol;
+  if (dir === "up") nr--;
+  if (dir === "down") nr++;
+  if (dir === "left") nc--;
+  if (dir === "right") nc++;
+
+  if (nr < 0 || nr >= MAZE_SIZE || nc < 0 || nc >= MAZE_SIZE || MAZE_MAP[nr][nc] === 1) {
+    playSound('err');
+    return;
+  }
+
+  carRow = nr;
+  carCol = nc;
+  playSound('ok');
+  renderMaze();
+
+  if (MAZE_MAP[carRow][carCol] === 2) {
+    mazeWon = true;
+    mazeWinPendingReset = true;
+    playSound('win');
+    showMsg(
+      lang === "hu" ? "Sikeres bevetés!" : "Zásah úspešný!",
+      lang === "hu" ? "A tűzoltóautó időben megérkezett a helyszínre!" : "Hasičské auto dorazilo na zásah včas!",
+      "🚒",
+      "ok-theme"
+    );
+  }
+}
   /* MODALS */
   .overlay {
     position: fixed;

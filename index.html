@@ -102,297 +102,6 @@
     text-transform: uppercase;
     margin-bottom: 12px;
   }
- .vic-style-wrap {
-  background: #0b1329;
-  border: 1px solid #2e4782;
-  border-radius: 12px;
-  padding: 10px 12px;
-  margin-bottom: 14px;
-}
-.vic-style-label {
-  font-size: 12px;
-  font-weight: bold;
-  color: #cbd5e1;
-  margin-bottom: 8px;
-}
-.id-style-btns {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-.id-style-btn {
-  border: 2px solid #475569;
-  background: #152244;
-  color: #e2e8f0;
-  padding: 7px 12px;
-  border-radius: 9px;
-  font-size: 12px;
-  font-weight: bold;
-  cursor: pointer;
-}
-.id-style-btn.active {
-  border-color: #f59e0b;
-  background: #fef3c7;
-  color: #78350f;
-}
-
-/* KARTA VO VEĽKOSTI BANKOMATOVEJ KARTY (85.6mm x 54mm) */
-.diploma-box {
-  background: #152244;
-  border: 2px solid #3b82f6;
-  border-radius: 16px;
-  padding: 16px;
-  max-width: 430px;
-  width: 100%;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
-.id-card-frame {
-  width: 85.6mm;
-  height: 54mm;
-  max-width: 100%;
-  border-radius: 3.2mm;
-  padding: 2.6mm 3.2mm;
-  border: 0.7mm solid #dc2626;
-  background: linear-gradient(155deg, #fff5f5 0%, #ffffff 55%, #fef2f2 100%);
-  color: #111827;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.5mm;
-  text-align: left;
-  overflow: hidden;
-}
-.id-card-frame.style-med {
-  border-color: #059669;
-  background: linear-gradient(155deg, #ecfdf5 0%, #ffffff 55%, #d1fae5 100%);
-}
-.id-card-frame.style-pol {
-  border-color: #2563eb;
-  background: linear-gradient(155deg, #eff6ff 0%, #ffffff 55%, #dbeafe 100%);
-}
-
-.id-card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2mm;
-  border-bottom: 0.35mm solid rgba(15, 23, 42, 0.15);
-  padding-bottom: 1.2mm;
-}
-.dip-emblem {
-  width: 7.5mm;
-  height: 7.5mm;
-  object-fit: contain;
-  flex-shrink: 0;
-}
-.id-header-titles {
-  flex: 1;
-  min-width: 0;
-}
-.id-org-line {
-  font-size: 4.5pt;
-  font-weight: bold;
-  color: #475569;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.dip-title {
-  color: #b45309;
-  margin: 0.3mm 0 0 0;
-  font-size: 7.2pt;
-  font-weight: bold;
-  letter-spacing: 0.2px;
-  line-height: 1.1;
-}
-.id-role-badge {
-  display: inline-block;
-  margin-top: 0.6mm;
-  font-size: 5pt;
-  font-weight: bold;
-  padding: 0.5mm 1.8mm;
-  border-radius: 999px;
-  background: #fee2e2;
-  color: #991b1b;
-}
-.id-card-frame.style-med .id-role-badge {
-  background: #d1fae5;
-  color: #065f46;
-}
-.id-card-frame.style-pol .id-role-badge {
-  background: #dbeafe;
-  color: #1e40af;
-}
-.dip-badge {
-  font-size: 6.5pt;
-  font-weight: bold;
-  padding: 0.8mm 2mm;
-  border-radius: 999px;
-  flex-shrink: 0;
-}
-.dip-badge-fire {
-  background: #fee2e2;
-  color: #991b1b;
-  border: 0.3mm solid #f87171;
-}
-.dip-badge-med {
-  background: #d1fae5;
-  color: #065f46;
-  border: 0.3mm solid #34d399;
-}
-.dip-badge-pol {
-  background: #dbeafe;
-  color: #1e40af;
-  border: 0.3mm solid #60a5fa;
-}
-
-.id-card-body {
-  display: flex;
-  align-items: center;
-  gap: 2.5mm;
-  flex: 1;
-  min-height: 0;
-}
-.id-photo-box {
-  width: 17mm;
-  height: 100%;
-  flex-shrink: 0;
-  background: #ffffff;
-  border: 0.35mm solid #cbd5e1;
-  border-radius: 2mm;
-  padding: 1mm;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-}
-.id-photo-box img {
-  width: 100%;
-  height: 17mm;
-  object-fit: contain;
-}
-.id-mascot-caption {
-  font-size: 5.2pt;
-  font-weight: bold;
-  color: #0f172a;
-}
-.id-details-box {
-  flex: 1;
-  min-width: 0;
-}
-.id-field-label {
-  font-size: 4.8pt;
-  font-weight: bold;
-  color: #475569;
-  text-transform: uppercase;
-}
-.dip-kid-name {
-  font-size: 9pt;
-  font-weight: bold;
-  color: #1d4ed8;
-  border-bottom: 0.4mm dashed #f59e0b;
-  padding: 0.5mm 1.5mm;
-  margin: 0.6mm 0 1mm 0;
-  background: rgba(254, 243, 199, 0.45);
-  border-radius: 1mm;
-  display: inline-block;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.dip-desc {
-  font-size: 5pt;
-  color: #334155;
-  margin: 0 0 1mm 0;
-  line-height: 1.2;
-}
-.dip-secret {
-  font-size: 6.2pt;
-  font-weight: bold;
-  color: #92400e;
-  background: #fef3c7;
-  border: 0.3mm solid #d97706;
-  border-radius: 1.2mm;
-  padding: 0.6mm 2mm;
-  letter-spacing: 0.8px;
-  display: inline-block;
-}
-
-.id-card-footer {
-  display: flex;
-  justify-content: space-between;
-  font-size: 4.5pt;
-  font-weight: bold;
-  color: #475569;
-  border-top: 0.3mm dashed rgba(15, 23, 42, 0.2);
-  padding-top: 1mm;
-}
-
-.dip-actions {
-  display: flex;
-  gap: 10px;
-  width: 100%;
-}
-.dip-btn-close {
-  flex: 1;
-  background: #475569;
-}
-.dip-btn-print {
-  flex: 1;
-}
-
-@media print {
-  @page {
-    size: 85.6mm 54mm;
-    margin: 0;
-  }
-  * {
-    box-sizing: border-box !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-  html, body {
-    width: 85.6mm !important;
-    height: 54mm !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #ffffff !important;
-    overflow: hidden !important;
-  }
-  header, .container, #code-modal, #fact-modal, #msg-modal, #pin-modal, .no-print, button {
-    display: none !important;
-  }
-  #dip-modal {
-    position: static !important;
-    display: block !important;
-    background: #ffffff !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    width: 85.6mm !important;
-    height: 54mm !important;
-  }
-  .diploma-box {
-    border: none !important;
-    background: transparent !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    width: 85.6mm !important;
-    height: 54mm !important;
-    max-width: 85.6mm !important;
-  }
-  .id-card-frame {
-    width: 85.6mm !important;
-    height: 54mm !important;
-    max-width: 85.6mm !important;
-  }
-}
 
   /* HLAVNÉ ZÁLOŽKY */
   .nav-tabs {
@@ -551,6 +260,42 @@
     padding: 20px;
     text-align: center;
     margin-bottom: 20px;
+  }
+
+  /* VÝBER ŠTÝLU PREUKAZU PRI MENE */
+  .vic-style-wrap {
+    background: #0b1329;
+    border: 1px solid #2e4782;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+  }
+  .vic-style-label {
+    font-size: 12px;
+    font-weight: bold;
+    color: #cbd5e1;
+    margin-bottom: 8px;
+  }
+  .id-style-btns {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .id-style-btn {
+    border: 2px solid #475569;
+    background: #152244;
+    color: #e2e8f0;
+    padding: 7px 12px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .id-style-btn.active {
+    border-color: #f59e0b;
+    background: #fef3c7;
+    color: #78350f;
   }
 
   /* ROZCESTNÍK HIER */
@@ -718,147 +463,56 @@
     user-select: none;
   }
 
- /* 5. NAVIGUJ ZÁSAH (BLUDISKO 5x5 — NÁHODNÁ TRASA + VIAC PREKÁŽOK) */
-var MAZE_SIZE = 5;
-var MAZE_MAP = [];
-var carRow = 0, carCol = 0, mazeWon = false;
-
-function hasValidMazePath(grid) {
-  var visited = [];
-  for (var r = 0; r < MAZE_SIZE; r++) {
-    visited.push([false, false, false, false, false]);
+  /* BLUDISKO 5x5 */
+  .maze-scenery-wrap {
+    background: linear-gradient(rgba(11, 19, 41, 0.85), rgba(11, 19, 41, 0.85)), url('Redi.png');
+    background-size: cover;
+    background-position: center;
+    border: 2px solid #3b82f6;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 14px;
   }
-  var queue = [[0, 0]];
-  visited[0][0] = true;
-  var dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
-
-  while (queue.length > 0) {
-    var curr = queue.shift();
-    var cr = curr[0];
-    var cc = curr[1];
-    if (grid[cr][cc] === 2) return true;
-
-    for (var i = 0; i < dirs.length; i++) {
-      var nr = cr + dirs[i][0];
-      var nc = cc + dirs[i][1];
-      if (nr >= 0 && nr < MAZE_SIZE && nc >= 0 && nc < MAZE_SIZE) {
-        if (!visited[nr][nc] && grid[nr][nc] !== 1) {
-          visited[nr][nc] = true;
-          queue.push([nr, nc]);
-        }
-      }
-    }
+  .maze-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    max-width: 290px;
+    margin: 0 auto;
   }
-  return false;
-}
-
-function generateMazeMap() {
-  var candidates = [];
-  for (var r = 0; r < MAZE_SIZE; r++) {
-    for (var c = 0; c < MAZE_SIZE; c++) {
-      if (!(r === 0 && c === 0)) {
-        candidates.push([r, c]);
-      }
-    }
+  .maze-cell {
+    aspect-ratio: 1 / 1;
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid #334155;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    user-select: none;
   }
-
-  for (var attempt = 0; attempt < 200; attempt++) {
-    var grid = [];
-    for (var r = 0; r < MAZE_SIZE; r++) {
-      grid.push([0, 0, 0, 0, 0]);
-    }
-
-    var shuffled = shuffleArray(candidates);
-    var firePos = shuffled[0];
-    grid[firePos[0]][firePos[1]] = 2;
-
-    // Viac prekážok (7 až 9 zátarasov na mriežke 5x5)
-    var obstacleCount = 7 + Math.floor(Math.random() * 3);
-    var placed = 0;
-    for (var i = 1; i < shuffled.length && placed < obstacleCount; i++) {
-      var pos = shuffled[i];
-      if (grid[pos[0]][pos[1]] === 0) {
-        grid[pos[0]][pos[1]] = 1;
-        placed++;
-      }
-    }
-
-    if (hasValidMazePath(grid)) {
-      return grid;
-    }
+  .maze-controls {
+    display: grid;
+    grid-template-columns: repeat(3, 60px);
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .maze-btn {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .maze-btn:active {
+    background: #2563eb;
+    transform: scale(0.96);
   }
 
-  // Záložná schodná trasa pre istotu
-  return [
-    [0, 1, 0, 0, 0],
-    [0, 1, 0, 1, 0],
-    [0, 0, 0, 1, 2],
-    [1, 1, 0, 1, 1],
-    [0, 0, 0, 0, 0]
-  ];
-}
-
-function initMazeGame() {
-  MAZE_MAP = generateMazeMap();
-  carRow = 0;
-  carCol = 0;
-  mazeWon = false;
-  mazeWinPendingReset = false;
-  renderMaze();
-}
-
-function renderMaze() {
-  var grid = document.getElementById("maze-grid");
-  if (!grid) return;
-  grid.innerHTML = "";
-
-  for (var r = 0; r < MAZE_SIZE; r++) {
-    for (var c = 0; c < MAZE_SIZE; c++) {
-      var cell = document.createElement("div");
-      cell.className = "maze-cell";
-      if (r === carRow && c === carCol) {
-        cell.textContent = "🚒";
-      } else if (MAZE_MAP[r][c] === 1) {
-        cell.textContent = "🚧";
-      } else if (MAZE_MAP[r][c] === 2) {
-        cell.textContent = "🔥";
-      }
-      grid.appendChild(cell);
-    }
-  }
-}
-
-function moveCar(dir) {
-  if (mazeWon) return;
-  var nr = carRow;
-  var nc = carCol;
-  if (dir === "up") nr--;
-  if (dir === "down") nr++;
-  if (dir === "left") nc--;
-  if (dir === "right") nc++;
-
-  if (nr < 0 || nr >= MAZE_SIZE || nc < 0 || nc >= MAZE_SIZE || MAZE_MAP[nr][nc] === 1) {
-    playSound('err');
-    return;
-  }
-
-  carRow = nr;
-  carCol = nc;
-  playSound('ok');
-  renderMaze();
-
-  if (MAZE_MAP[carRow][carCol] === 2) {
-    mazeWon = true;
-    mazeWinPendingReset = true;
-    playSound('win');
-    showMsg(
-      lang === "hu" ? "Sikeres bevetés!" : "Zásah úspešný!",
-      lang === "hu" ? "A tűzoltóautó időben megérkezett a helyszínre!" : "Hasičské auto dorazilo na zásah včas!",
-      "🚒",
-      "ok-theme"
-    );
-  }
-}
   /* MODALS */
   .overlay {
     position: fixed;
@@ -902,147 +556,36 @@ function moveCar(dir) {
     width: 75%;
   }
 
-  /* PREUKAZ MALÉHO ZÁCHRANÁRA */
+  /* PREUKAZ VO VEĽKOSTI BANKOMATOVEJ KARTY (85.6mm x 54mm) */
   .diploma-box {
-    background: linear-gradient(165deg, #fffdf7 0%, #ffffff 48%, #f0f7ff 100%);
-    color: #111827;
-    border: 5px solid #b45309;
-    outline: 3px solid #f59e0b;
-    outline-offset: -11px;
-    border-radius: 18px;
-    padding: 22px 26px;
-    max-width: 780px;
+    background: #152244;
+    border: 2px solid #3b82f6;
+    border-radius: 16px;
+    padding: 16px;
+    max-width: 420px;
     width: 100%;
-    min-height: 460px;
     text-align: center;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    align-items: center;
     gap: 12px;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
   }
-  .dip-badge {
-    font-size: 13px;
-    font-weight: bold;
-    padding: 5px 12px;
-    border-radius: 999px;
-    letter-spacing: 0.5px;
-    flex-shrink: 0;
-  }
-  .dip-badge-fire {
-    background: #fee2e2;
-    color: #991b1b;
-    border: 1px solid #f87171;
-  }
-  .dip-badge-med {
-    background: #d1fae5;
-    color: #065f46;
-    border: 1px solid #34d399;
-  }
-  .dip-badge-pol {
-    background: #dbeafe;
-    color: #1e40af;
-    border: 1px solid #60a5fa;
-  }
-  .dip-emblem {
-    width: 64px;
-    height: 64px;
-    object-fit: contain;
-    flex-shrink: 0;
-  }
-  .dip-title {
-    color: #b45309;
-    margin: 2px 0 0 0;
-    font-size: 21px;
-    letter-spacing: 0.4px;
-  }
-  .dip-kid-name {
-    font-size: 26px;
-    font-weight: bold;
-    color: #1d4ed8;
-    border-bottom: 3px dashed #f59e0b;
-    padding: 4px 20px 6px 20px;
-    margin: 4px 0;
-    background: rgba(254, 243, 199, 0.35);
-    border-radius: 10px 10px 0 0;
-    display: inline-block;
-  }
-  .dip-desc {
-    font-size: 13px;
-    color: #334155;
-    margin: 4px 0;
-  }
-  .dip-secret {
-    font-size: 20px;
-    font-weight: bold;
-    color: #92400e;
-    background: linear-gradient(90deg, #fef3c7, #fde68a, #fef3c7);
-    border: 2px solid #d97706;
-    border-radius: 10px;
-    padding: 5px 18px;
-    letter-spacing: 2px;
-    display: inline-block;
-  }
-  .dip-actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 8px;
-    width: 100%;
-  }
-  .dip-btn-close {
-    flex: 1;
-    background: #475569;
-  }
-  .dip-btn-print {
-    flex: 1;
-  }
-
-  .id-style-picker {
-    width: 100%;
-    background: #f1f5f9;
-    border: 1px solid #cbd5e1;
-    border-radius: 12px;
-    padding: 10px 12px;
-  }
-  .id-picker-label {
-    font-size: 12px;
-    font-weight: bold;
-    color: #1e293b;
-    margin-bottom: 8px;
-  }
-  .id-style-btns {
-    display: flex;
-    gap: 8px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-  .id-style-btn {
-    border: 2px solid #94a3b8;
-    background: #ffffff;
-    color: #0f172a;
-    padding: 7px 12px;
-    border-radius: 9px;
-    font-size: 12px;
-    font-weight: bold;
-    cursor: pointer;
-  }
-  .id-style-btn.active {
-    border-color: #b45309;
-    background: #fef3c7;
-    color: #78350f;
-  }
-
   .id-card-frame {
-    width: 100%;
-    border-radius: 16px;
-    padding: 16px 20px;
-    border: 4px solid #dc2626;
+    width: 85.6mm;
+    height: 54mm;
+    max-width: 100%;
+    border-radius: 3.2mm;
+    padding: 2.5mm 3mm;
+    border: 0.7mm solid #dc2626;
     background: linear-gradient(155deg, #fff5f5 0%, #ffffff 55%, #fef2f2 100%);
+    color: #111827;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 12px;
+    gap: 1.2mm;
     text-align: left;
+    overflow: hidden;
   }
   .id-card-frame.style-med {
     border-color: #059669;
@@ -1057,25 +600,45 @@ function moveCar(dir) {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    border-bottom: 2px solid rgba(15, 23, 42, 0.12);
-    padding-bottom: 10px;
+    gap: 2mm;
+    border-bottom: 0.35mm solid rgba(15, 23, 42, 0.15);
+    padding-bottom: 1mm;
+  }
+  .dip-emblem {
+    width: 7.2mm;
+    height: 7.2mm;
+    object-fit: contain;
+    flex-shrink: 0;
   }
   .id-header-titles {
     flex: 1;
+    min-width: 0;
   }
   .id-org-line {
-    font-size: 11px;
+    font-size: 4.4pt;
     font-weight: bold;
     color: #475569;
-    letter-spacing: 0.4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dip-title {
+    color: #b45309;
+    margin: 0.3mm 0 0 0;
+    font-size: 7pt;
+    font-weight: bold;
+    letter-spacing: 0.2px;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .id-role-badge {
     display: inline-block;
-    margin-top: 4px;
-    font-size: 12px;
+    margin-top: 0.5mm;
+    font-size: 4.8pt;
     font-weight: bold;
-    padding: 3px 10px;
+    padding: 0.4mm 1.6mm;
     border-radius: 999px;
     background: #fee2e2;
     color: #991b1b;
@@ -1088,60 +651,123 @@ function moveCar(dir) {
     background: #dbeafe;
     color: #1e40af;
   }
+  .dip-badge {
+    font-size: 6.2pt;
+    font-weight: bold;
+    padding: 0.7mm 1.8mm;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .dip-badge-fire {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 0.3mm solid #f87171;
+  }
+  .dip-badge-med {
+    background: #d1fae5;
+    color: #065f46;
+    border: 0.3mm solid #34d399;
+  }
+  .dip-badge-pol {
+    background: #dbeafe;
+    color: #1e40af;
+    border: 0.3mm solid #60a5fa;
+  }
 
   .id-card-body {
     display: flex;
+    flex-direction: row;
     align-items: center;
-    gap: 18px;
+    gap: 2.4mm;
+    flex: 1;
+    min-height: 0;
   }
   .id-photo-box {
-    width: 128px;
+    width: 17mm;
+    height: 100%;
     flex-shrink: 0;
     background: #ffffff;
-    border: 2px solid #cbd5e1;
-    border-radius: 12px;
-    padding: 8px;
-    text-align: center;
+    border: 0.35mm solid #cbd5e1;
+    border-radius: 2mm;
+    padding: 0.8mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
   }
   .id-photo-box img {
     width: 100%;
-    height: 112px;
+    height: 16.5mm;
     object-fit: contain;
   }
   .id-mascot-caption {
-    font-size: 13px;
+    font-size: 5pt;
     font-weight: bold;
     color: #0f172a;
-    margin-top: 4px;
   }
   .id-details-box {
     flex: 1;
+    min-width: 0;
   }
   .id-field-label {
-    font-size: 12px;
+    font-size: 4.6pt;
     font-weight: bold;
     color: #475569;
     text-transform: uppercase;
   }
+  .dip-kid-name {
+    font-size: 8.8pt;
+    font-weight: bold;
+    color: #1d4ed8;
+    border-bottom: 0.4mm dashed #f59e0b;
+    padding: 0.4mm 1.4mm;
+    margin: 0.5mm 0 0.8mm 0;
+    background: rgba(254, 243, 199, 0.5);
+    border-radius: 1mm;
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dip-desc {
+    font-size: 4.8pt;
+    color: #334155;
+    margin: 0 0 0.9mm 0;
+    line-height: 1.2;
+  }
+  .dip-secret {
+    font-size: 6pt;
+    font-weight: bold;
+    color: #92400e;
+    background: #fef3c7;
+    border: 0.3mm solid #d97706;
+    border-radius: 1.2mm;
+    padding: 0.5mm 1.8mm;
+    letter-spacing: 0.7px;
+    display: inline-block;
+    white-space: nowrap;
+  }
   .id-card-footer {
     display: flex;
     justify-content: space-between;
-    font-size: 11px;
+    font-size: 4.4pt;
     font-weight: bold;
     color: #475569;
-    border-top: 1px dashed rgba(15, 23, 42, 0.2);
-    padding-top: 8px;
+    border-top: 0.3mm dashed rgba(15, 23, 42, 0.2);
+    padding-top: 0.8mm;
   }
-
-  @media (max-width: 560px) {
-    .id-card-body {
-      flex-direction: column;
-      text-align: center;
-    }
-    .id-card-header {
-      flex-direction: column;
-      text-align: center;
-    }
+  .dip-actions {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+  }
+  .dip-btn-close {
+    flex: 1;
+    background: #475569;
+  }
+  .dip-btn-print {
+    flex: 1;
   }
 
   .manual-override-wrap {
@@ -1183,11 +809,11 @@ function moveCar(dir) {
     cursor: pointer;
   }
 
-  /* TLAČOVÝ DIZAJN (A4 NA VÝŠKU — CEZ CELÚ STRANU) */
+  /* TLAČ NA A4 — KARTA V PRESNEJ VEĽKOSTI 85.6mm x 54mm (NA VYSTRIHNUTIE) */
   @media print {
     @page {
       size: A4 portrait;
-      margin: 10mm;
+      margin: 12mm;
     }
     * {
       box-sizing: border-box !important;
@@ -1195,8 +821,8 @@ function moveCar(dir) {
       print-color-adjust: exact !important;
     }
     html, body {
-      width: 100% !important;
-      height: 277mm !important;
+      width: auto !important;
+      height: auto !important;
       margin: 0 !important;
       padding: 0 !important;
       background: #ffffff !important;
@@ -1206,52 +832,54 @@ function moveCar(dir) {
     }
     #dip-modal {
       position: static !important;
-      display: block !important;
+      display: flex !important;
+      justify-content: center !important;
+      align-items: flex-start !important;
       background: #ffffff !important;
-      padding: 0 !important;
+      padding: 10mm 0 0 0 !important;
       margin: 0 !important;
       width: 100% !important;
-      height: 277mm !important;
+      height: auto !important;
     }
     .diploma-box {
-      max-width: 100% !important;
-      width: 100% !important;
-      height: 277mm !important;
-      min-height: 277mm !important;
-      margin: 0 !important;
-      padding: 24px 28px !important;
-      display: flex !important;
-      flex-direction: column !important;
-      justify-content: space-between !important;
-      gap: 16px !important;
+      border: 0.35mm dashed #94a3b8 !important;
+      border-radius: 4mm !important;
+      background: #ffffff !important;
+      padding: 2mm !important;
+      margin: 0 auto !important;
+      width: auto !important;
+      max-width: none !important;
+      height: auto !important;
       box-shadow: none !important;
       page-break-inside: avoid !important;
       break-inside: avoid !important;
     }
     .id-card-frame {
-      height: 100% !important;
-      padding: 24px 28px !important;
+      width: 85.6mm !important;
+      height: 54mm !important;
+      min-width: 85.6mm !important;
+      max-width: 85.6mm !important;
+      min-height: 54mm !important;
+      max-height: 54mm !important;
+      padding: 2.5mm 3mm !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+    }
+    .id-card-header {
+      flex-direction: row !important;
+      text-align: left !important;
+    }
+    .id-card-body {
+      flex-direction: row !important;
+      text-align: left !important;
     }
     .id-photo-box {
-      width: 160px !important;
+      width: 17mm !important;
+      height: 100% !important;
     }
     .id-photo-box img {
-      height: 145px !important;
-    }
-    .dip-title {
-      font-size: 25px !important;
-    }
-    .dip-kid-name {
-      font-size: 32px !important;
-      padding: 8px 32px !important;
-    }
-    .dip-secret {
-      font-size: 24px !important;
-      padding: 8px 24px !important;
-    }
-    .dip-emblem {
-      width: 80px !important;
-      height: 80px !important;
+      height: 16.5mm !important;
     }
   }
 </style>
@@ -1291,7 +919,8 @@ function moveCar(dir) {
         <div class="slot" id="s5">?</div>
       </div>
     </div>
-<div class="victory-box" id="victory-box">
+
+    <div class="victory-box" id="victory-box">
       <div style="font-size: 38px;">🪪</div>
       <h2 style="color: #f59e0b; margin: 8px 0;" id="vic-title">VŠETKY KÓDY NÁJDENÉ!</h2>
       <p style="margin: 8px 0 12px 0; color: #cbd5e1; font-size: 14px;" id="vic-desc">
@@ -1468,7 +1097,7 @@ function moveCar(dir) {
       <button type="button" class="btn-fact" onclick="initFireGame()" id="fire-start-btn">▶️ Spustiť hru</button>
     </div>
 
-    <!-- HRA 5: NAVIGUJ ZÁSAH (BLUDISKO S POZADÍM SCÉNERIE) -->
+    <!-- HRA 5: NAVIGUJ ZÁSAH (BLUDISKO 5x5) -->
     <div id="game-maze" class="game-container">
       <div class="game-header-row">
         <button type="button" class="back-menu-btn" onclick="closeGame()" id="b-menu-5">⬅️ Späť na hry</button>
@@ -1585,6 +1214,7 @@ function moveCar(dir) {
     </div>
   </div>
 </div>
+
 <script>
 var audioCtx = null;
 function playSound(type) {
@@ -1689,6 +1319,7 @@ var DATA = {
     trackerLbl: "Odomkni všetky stanovištia a získaj tajničku!",
     vicTitle: "VŠETKY KÓDY NÁJDENÉ!",
     vicDesc: "Úspešne si odhalil tajničku a zvládol celú záchranársku trasu!",
+    vicStyleLbl: "Vyber štýl preukazu:",
     vicBtn: "🪪 Vytvoriť preukaz",
     placeholderName: "Zadaj svoje meno",
     unlockBtn: "Zadať kód z krabičky",
@@ -1701,8 +1332,7 @@ var DATA = {
     factCloseBtn: "Rozumiem",
     dHdr: "PREUKAZ MALÉHO ZÁCHRANÁRA",
     dSub: "Držiteľ preukazu:",
-    dText: "Úspešne zvládol celú záchranársku trasu a vylúštil tajničku:",
-    idStyleLbl: "Vyber štýl preukazu pred tlačou:",
+    dText: "Úspešne zvládol trasu a získal tajničku:",
     styleBtnFire: "🚒 Hasič (Redi)",
     styleBtnMed: "🚑 Záchranár (Eli)",
     styleBtnPol: "🚓 Policajt (Rocky)",
@@ -1710,7 +1340,7 @@ var DATA = {
     idFooterNote: "Preukaz malého záchranára",
     idFooterTag: "DHZ Dvory nad Žitavou",
     btnDipClose: "Zavrieť",
-    btnDipPrint: "🖨️ Vytlačiť preukaz",
+    btnDipPrint: "🖨️ Vytlačiť kartu",
     manualLockedBtn: "🔒 Ručné zadávanie kódov (Organizátor)",
     manualUnlockedBtn: "🔓 Ručné zadávanie zapnuté (Skryť)",
     pinHdr: "Heslo organizátora",
@@ -1759,6 +1389,7 @@ var DATA = {
     trackerLbl: "Nyisd meg az összes állomást és fejtsd meg a titkos szót!",
     vicTitle: "MINDEN KÓD MEGVAN!",
     vicDesc: "Sikeresen megfejtetted a titkos szót és teljesítetted a teljes útvonalat!",
+    vicStyleLbl: "Válaszd ki az igazolvány stílusát:",
     vicBtn: "🪪 Igazolvány készítése",
     placeholderName: "Írd be a neved",
     unlockBtn: "Kód beírása a dobozból",
@@ -1771,8 +1402,7 @@ var DATA = {
     factCloseBtn: "Értem",
     dHdr: "KIS MEGMENTŐ IGAZOLVÁNY",
     dSub: "Az igazolvány tulajdonosa:",
-    dText: "Sikeresen teljesítette a teljes mentőútvonalat és megfejtette a titkos szót:",
-    idStyleLbl: "Válaszd ki az igazolvány stílusát nyomtatás előtt:",
+    dText: "Sikeresen teljesítette az útvonalat:",
     styleBtnFire: "🚒 Tűzoltó (Redi)",
     styleBtnMed: "🚑 Mentős (Eli)",
     styleBtnPol: "🚓 Rendőr (Rocky)",
@@ -1780,7 +1410,7 @@ var DATA = {
     idFooterNote: "Kis megmentő igazolvány",
     idFooterTag: "DHZ Dvory nad Žitavou",
     btnDipClose: "Bezárás",
-    btnDipPrint: "🖨️ Igazolvány nyomtatása",
+    btnDipPrint: "🖨️ Kártya nyomtatása",
     manualLockedBtn: "🔒 Kézi kódbevitel (Szervező)",
     manualUnlockedBtn: "🔓 Kézi kódbevitel bekapcsolva (Elrejtés)",
     pinHdr: "Szervezői jelszó",
@@ -1991,6 +1621,7 @@ function switchLang(newLang) {
   setText("tracker-lbl", d.trackerLbl);
   setText("vic-title", d.vicTitle);
   setText("vic-desc", d.vicDesc);
+  setText("vic-style-lbl", d.vicStyleLbl);
   setText("vic-btn", d.vicBtn);
   setText("btn-reset", d.btnReset);
   setText("modal-hdr", d.modalHdr);
@@ -2000,10 +1631,9 @@ function switchLang(newLang) {
   setText("d-hdr", d.dHdr);
   setText("d-sub", d.dSub);
   setText("d-text", d.dText);
-  setText("id-style-lbl", d.idStyleLbl);
-  setText("style-btn-fire", d.styleBtnFire);
-  setText("style-btn-med", d.styleBtnMed);
-  setText("style-btn-pol", d.styleBtnPol);
+  setText("vic-style-fire", d.styleBtnFire);
+  setText("vic-style-med", d.styleBtnMed);
+  setText("vic-style-pol", d.styleBtnPol);
   setText("id-org-line", d.idOrgLine);
   setText("id-footer-note", d.idFooterNote);
   setText("id-footer-tag", d.idFooterTag);
@@ -2311,6 +1941,17 @@ function closeGame() {
   if (menu) menu.style.display = "grid";
 }
 
+function shuffleArray(arr) {
+  var copy = arr.slice();
+  for (var i = copy.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = tmp;
+  }
+  return copy;
+}
+
 /* 1. PEXESO */
 var PEXESO_PAIRS = [
   { key: "redi", type: "img", src: "Redi.png", alt: "Redi" },
@@ -2420,7 +2061,7 @@ function initPexeso() {
   }, 1000);
 }
 
-/* 2. KVÍZ: KTO PRÍDE NA POMOC? (NÁHODNE 5 OTÁZOK ZO ZÁSOBY 20) */
+/* 2. KVÍZ: KTO PRÍDE NA POMOC? */
 var CALL_POOL_SK = [
   { q: "🔥 Horí lístie a suchá tráva v parku!", ans: [ {t: "150 - Hasiči", correct: true}, {t: "155 - Záchranári", correct: false}, {t: "158 - Polícia", correct: false} ] },
   { q: "🚑 Kamarát spadol z bicykla a silno mu krváca koleno!", ans: [ {t: "150 - Hasiči", correct: false}, {t: "155 - Záchranári", correct: true}, {t: "158 - Polícia", correct: false} ] },
@@ -2469,17 +2110,6 @@ var CALL_POOL_HU = [
 
 var callActiveQuestions = [];
 var callIdx = 0, callScore = 0;
-
-function shuffleArray(arr) {
-  var copy = arr.slice();
-  for (var i = copy.length - 1; i > 0; i--) {
-    var j = Math.floor(Math.random() * (i + 1));
-    var tmp = copy[i];
-    copy[i] = copy[j];
-    copy[j] = tmp;
-  }
-  return copy;
-}
 
 function initCallGame() {
   var sitEl = document.getElementById("call-situation");
@@ -2554,7 +2184,7 @@ function loadCallQuestion() {
   }
 }
 
-/* 3. ČO PATRÍ DO VOZIDLA (ZÁSOBA 12 VARIÁCIÍ -> NÁHODNE 5 KÔL) */
+/* 3. ČO PATRÍ DO VOZIDLA */
 var GEAR_POOL = [
   {
     vehicleSK: "🚒 Hasičské auto (Základ)",
@@ -2833,7 +2463,7 @@ function nextGearLevel() {
   loadGearLevel();
 }
 
-/* 4. UHAS POŽIAR (VŽDY LEN 1 PLAMEŇ NARAZ) */
+/* 4. UHAS POŽIAR */
 var fireSeconds = 15, fireScoreCount = 0;
 
 function initFireGame() {
@@ -2905,17 +2535,86 @@ function renderFireGrid() {
   }
 }
 
-/* 5. NAVIGUJ ZÁSAH (BLUDISKO 5x5) */
-var MAZE_MAP = [
-  [0, 0, 1, 0, 0],
-  [1, 0, 1, 0, 1],
-  [0, 0, 0, 0, 0],
-  [0, 1, 1, 1, 0],
-  [0, 0, 0, 1, 2]
-];
+/* 5. NAVIGUJ ZÁSAH (BLUDISKO 5x5 — NÁHODNÁ TRASA + VIAC PREKÁŽOK) */
+var MAZE_SIZE = 5;
+var MAZE_MAP = [];
 var carRow = 0, carCol = 0, mazeWon = false;
 
+function hasValidMazePath(grid) {
+  var visited = [];
+  for (var r = 0; r < MAZE_SIZE; r++) {
+    visited.push([false, false, false, false, false]);
+  }
+  var queue = [[0, 0]];
+  visited[0][0] = true;
+  var dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+
+  while (queue.length > 0) {
+    var curr = queue.shift();
+    var cr = curr[0];
+    var cc = curr[1];
+    if (grid[cr][cc] === 2) return true;
+
+    for (var i = 0; i < dirs.length; i++) {
+      var nr = cr + dirs[i][0];
+      var nc = cc + dirs[i][1];
+      if (nr >= 0 && nr < MAZE_SIZE && nc >= 0 && nc < MAZE_SIZE) {
+        if (!visited[nr][nc] && grid[nr][nc] !== 1) {
+          visited[nr][nc] = true;
+          queue.push([nr, nc]);
+        }
+      }
+    }
+  }
+  return false;
+}
+
+function generateMazeMap() {
+  var candidates = [];
+  for (var r = 0; r < MAZE_SIZE; r++) {
+    for (var c = 0; c < MAZE_SIZE; c++) {
+      if (!(r === 0 && c === 0)) {
+        candidates.push([r, c]);
+      }
+    }
+  }
+
+  for (var attempt = 0; attempt < 200; attempt++) {
+    var grid = [];
+    for (var r = 0; r < MAZE_SIZE; r++) {
+      grid.push([0, 0, 0, 0, 0]);
+    }
+
+    var shuffled = shuffleArray(candidates);
+    var firePos = shuffled[0];
+    grid[firePos[0]][firePos[1]] = 2;
+
+    var obstacleCount = 7 + Math.floor(Math.random() * 3);
+    var placed = 0;
+    for (var i = 1; i < shuffled.length && placed < obstacleCount; i++) {
+      var pos = shuffled[i];
+      if (grid[pos[0]][pos[1]] === 0) {
+        grid[pos[0]][pos[1]] = 1;
+        placed++;
+      }
+    }
+
+    if (hasValidMazePath(grid)) {
+      return grid;
+    }
+  }
+
+  return [
+    [0, 1, 0, 0, 0],
+    [0, 1, 0, 1, 0],
+    [0, 0, 0, 1, 2],
+    [1, 1, 0, 1, 1],
+    [0, 0, 0, 0, 0]
+  ];
+}
+
 function initMazeGame() {
+  MAZE_MAP = generateMazeMap();
   carRow = 0;
   carCol = 0;
   mazeWon = false;
@@ -2928,8 +2627,8 @@ function renderMaze() {
   if (!grid) return;
   grid.innerHTML = "";
 
-  for (var r = 0; r < 5; r++) {
-    for (var c = 0; c < 5; c++) {
+  for (var r = 0; r < MAZE_SIZE; r++) {
+    for (var c = 0; c < MAZE_SIZE; c++) {
       var cell = document.createElement("div");
       cell.className = "maze-cell";
       if (r === carRow && c === carCol) {
@@ -2953,7 +2652,7 @@ function moveCar(dir) {
   if (dir === "left") nc--;
   if (dir === "right") nc++;
 
-  if (nr < 0 || nr > 4 || nc < 0 || nc > 4 || MAZE_MAP[nr][nc] === 1) {
+  if (nr < 0 || nr >= MAZE_SIZE || nc < 0 || nc >= MAZE_SIZE || MAZE_MAP[nr][nc] === 1) {
     playSound('err');
     return;
   }

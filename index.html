@@ -15,44 +15,60 @@
     background-color: #0b1329;
     color: #ffffff;
   }
- header {
-  background-color: #111c38;
-  padding: 16px 16px 12px 16px;
-  text-align: center;
-  border-bottom: 1px solid #263868;
-  position: sticky;
-  top: 0;
-  z-index: 20;
-}
-
-.org-banner {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: #0b1329;
-  border: 1px solid #2e4782;
-  border-radius: 999px;
-  padding: 4px 12px;
-  margin-bottom: 8px;
-  font-size: 12px;
-  font-weight: bold;
-  color: #e2e8f0;
-}
-
-.org-banner img {
-  width: 22px;
-  height: 22px;
-  object-fit: contain;
-}
-
-.site-footer {
-  text-align: center;
-  margin-top: 18px;
-  font-size: 12px;
-  color: #94a3b8;
-  line-height: 1.5;
-}
+  header {
+    background-color: #111c38;
+    padding: 16px 16px 12px 16px;
+    text-align: center;
+    border-bottom: 1px solid #263868;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .org-banner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #0b1329;
+    border: 1px solid #2e4782;
+    border-radius: 999px;
+    padding: 4px 12px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #e2e8f0;
+  }
+  .org-banner img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+  }
+  .site-footer {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 12px;
+    color: #94a3b8;
+    line-height: 1.5;
+  }
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .footer-links a {
+    color: #60a5fa;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 12px;
+    word-break: break-word;
+  }
+  .footer-links a:hover {
+    text-decoration: underline;
+    color: #93c5fd;
+  }
   .lang-bar {
     display: inline-flex;
     background: #0b1329;
@@ -668,7 +684,7 @@
     cursor: pointer;
   }
 
- /* TLAČOVÝ DIZAJN (A4 NA VÝŠKU) */
+  /* TLAČOVÝ DIZAJN (A4 NA VÝŠKU) */
   @media print {
     @page {
       size: A4 portrait;
@@ -719,6 +735,30 @@
       margin-top: 8px !important;
     }
   }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="lang-bar">
+    <button type="button" class="lang-btn active" id="btn-sk" onclick="switchLang('sk')">🇸🇰 Slovenčina</button>
+    <button type="button" class="lang-btn" id="btn-hu" onclick="switchLang('hu')">🇭🇺 Magyar</button>
+  </div>
+  <div class="org-banner">
+    <img src="DHZ.png" alt="DHZ Dvory nad Žitavou">
+    <span id="org-info-txt">DHZ Dvory nad Žitavou · Obec Dvory nad Žitavou</span>
+  </div>
+  <h1 id="main-title">PAS MLADÉHO ZÁCHRANÁRA</h1>
+  <div class="sub" id="main-sub">Pátracia akcia v obci</div>
+
+  <div class="nav-tabs">
+    <button type="button" class="tab-btn active" id="tab-btn-pass" onclick="switchMainTab('pass')">🗺️ Pátrací pas</button>
+    <button type="button" class="tab-btn" id="tab-btn-games" onclick="switchMainTab('games')">🎮 Záchranárske hry</button>
+  </div>
+</header>
+
+<div class="container">
+
   <!-- KARTA 1: PÁTRACÍ PAS -->
   <div id="view-pass">
     <div class="tracker">
@@ -810,16 +850,6 @@
       <button type="button" class="reset-btn" onclick="resetProgress()" id="btn-reset">Resetovať pas / Újrakezdés</button>
     </div>
   </div>
-
- <div class="site-footer no-print">
-    <div id="footer-creator">Creator: Roman · DHZ Dvory nad Žitavou</div>
-    <div class="footer-links">
-      <a href="SEM_VLOZTE_FB_LINK_DHZ" target="_blank" rel="noopener noreferrer" id="link-fb-dhz">📘 https://www.facebook.com/share/1FMbaSDcVT/</a>
-      <span>·</span>
-      <a href="SEM_VLOZTE_WEB_OBCE" target="_blank" rel="noopener noreferrer" id="link-web-obec">🌐 https://www.dvory.sk/</a>
-    </div>
-  </div>
-</div>
 
   <!-- KARTA 2: ZÁCHRANÁRSKE HRY -->
   <div id="view-games" style="display: none;">
@@ -939,6 +969,15 @@
       <button type="button" class="btn-fact" onclick="initMazeGame()" style="margin-top: 14px;" id="maze-restart">🔄 Reštartovať bludisko</button>
     </div>
 
+  </div>
+
+  <div class="site-footer no-print">
+    <div id="footer-creator">Creator: Roman · DHZ Dvory nad Žitavou</div>
+    <div class="footer-links">
+      <a href="https://www.facebook.com/share/1FMbaSDcVT/" target="_blank" rel="noopener noreferrer" id="link-fb-dhz">📘 Facebook DHZ</a>
+      <span>·</span>
+      <a href="https://www.dvory.sk/" target="_blank" rel="noopener noreferrer" id="link-web-obec">🌐 Web obce</a>
+    </div>
   </div>
 
 </div>
@@ -1094,6 +1133,10 @@ var STATIONS = {
 
 var DATA = {
   sk: {
+    orgInfo: "DHZ Dvory nad Žitavou · Obec Dvory nad Žitavou",
+    footerCreator: "Creator: Roman · DHZ Dvory nad Žitavou",
+    linkFbDhz: "📘 Facebook DHZ",
+    linkWebObec: "🌐 Web obce",
     mainTitle: "PAS MLADÉHO ZÁCHRANÁRA",
     mainSub: "Pátracia akcia v obci",
     tabPass: "🗺️ Pátrací pas",
@@ -1145,6 +1188,10 @@ var DATA = {
     }
   },
   hu: {
+    orgInfo: "DHZ Dvory nad Žitavou · Udvard község",
+    footerCreator: "Creator: Roman · DHZ Dvory nad Žitavou",
+    linkFbDhz: "📘 DHZ Facebook",
+    linkWebObec: "🌐 Község honlapja",
     mainTitle: "IFJÚ MEGMENTŐ ÚTLEVÉL",
     mainSub: "Keresőakció a faluban",
     tabPass: "🗺️ Kereső útlevél",
@@ -1220,6 +1267,10 @@ function switchLang(newLang) {
     if (el) el.textContent = val;
   };
 
+  setText("org-info-txt", d.orgInfo);
+  setText("footer-creator", d.footerCreator);
+  setText("link-fb-dhz", d.linkFbDhz);
+  setText("link-web-obec", d.linkWebObec);
   setText("main-title", d.mainTitle);
   setText("main-sub", d.mainSub);
   setText("tab-btn-pass", d.tabPass);

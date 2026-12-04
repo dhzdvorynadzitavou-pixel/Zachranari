@@ -1,1009 +1,472 @@
 <!DOCTYPE html>
-
 <html lang="sk">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Pas mladého záchranára / Ifjú megmentő útlevél</title>
-
 <style>
-
+  * {
+    box-sizing: border-box;
+  }
   body {
-
     margin: 0;
-
     padding: 0 0 60px 0;
-
     font-family: Arial, sans-serif;
-
     background-color: #0b1329;
-
     color: #ffffff;
-
   }
-
   header {
-
     background-color: #111c38;
-
     padding: 16px 16px 12px 16px;
-
     text-align: center;
-
     border-bottom: 1px solid #263868;
-
     position: sticky;
-
     top: 0;
-
     z-index: 20;
-
   }
-
   .lang-bar {
-
     display: inline-flex;
-
     background: #0b1329;
-
     padding: 4px;
-
     border-radius: 20px;
-
     border: 1px solid #334e85;
-
     margin-bottom: 8px;
-
   }
-
   .lang-btn {
-
     background: transparent;
-
     color: #94a3b8;
-
     border: none;
-
     padding: 6px 14px;
-
     border-radius: 14px;
-
     font-weight: bold;
-
     cursor: pointer;
-
     font-size: 14px;
-
   }
-
   .lang-btn.active {
-
     background: #f59e0b;
-
     color: #0b1329;
-
   }
-
   h1 {
-
     margin: 4px 0;
-
     font-size: 21px;
-
   }
-
   .sub {
-
     color: #f59e0b;
-
     font-size: 12px;
-
     font-weight: bold;
-
     text-transform: uppercase;
-
     margin-bottom: 12px;
-
   }
-
-
 
   /* HLAVNÉ ZÁLOŽKY */
-
   .nav-tabs {
-
     display: flex;
-
     max-width: 400px;
-
     margin: 0 auto;
-
     background: #0b1329;
-
     padding: 4px;
-
     border-radius: 12px;
-
     border: 1px solid #2e4782;
-
     gap: 6px;
-
   }
-
   .tab-btn {
-
     flex: 1;
-
     background: transparent;
-
     color: #cbd5e1;
-
     border: none;
-
     padding: 10px 8px;
-
     border-radius: 8px;
-
     font-weight: bold;
-
     font-size: 14px;
-
     cursor: pointer;
-
     transition: all 0.2s;
-
   }
-
   .tab-btn.active {
-
     background: #3b82f6;
-
     color: #ffffff;
-
   }
-
-
 
   .container {
-
     max-width: 540px;
-
     margin: 0 auto;
-
     padding: 16px;
-
   }
-
   .tracker {
-
     background: #152244;
-
     border: 1px solid #2e4782;
-
     border-radius: 16px;
-
     padding: 16px;
-
     text-align: center;
-
     margin-bottom: 20px;
-
   }
-
   .tracker-title {
-
     font-size: 13px;
-
     color: #cbd5e1;
-
     margin-bottom: 12px;
-
     font-weight: bold;
-
     text-transform: uppercase;
-
   }
-
   .slots {
-
     display: flex;
-
     justify-content: center;
-
     gap: 8px;
-
   }
-
   .slot {
-
     width: 42px;
-
     height: 50px;
-
     background: #0b1329;
-
     border: 2px dashed #475569;
-
     border-radius: 10px;
-
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
     font-size: 24px;
-
     font-weight: bold;
-
     color: #f59e0b;
-
   }
-
   .slot.done {
-
     border: 2px solid #f59e0b;
-
     background: #1e293b;
-
   }
-
   .card {
-
     background: #152244;
-
     border: 1px solid #2e4782;
-
     border-radius: 16px;
-
     padding: 16px;
-
     margin-bottom: 16px;
-
   }
-
   .card.fire { border-left: 6px solid #ef4444; }
-
   .card.med  { border-left: 6px solid #10b981; }
-
   .card.pol  { border-left: 6px solid #3b82f6; }
-
   .card.done-card {
-
     background: #112a2e;
-
     border-color: #10b981;
-
   }
-
   .card-top {
-
     display: flex;
-
     justify-content: space-between;
-
     font-size: 12px;
-
     font-weight: bold;
-
     margin-bottom: 8px;
-
     color: #94a3b8;
-
   }
-
   .card-title {
-
     font-size: 18px;
-
     font-weight: bold;
-
     margin-bottom: 6px;
-
   }
-
   .card-hint {
-
     font-size: 14px;
-
     color: #cbd5e1;
-
     margin-bottom: 10px;
-
   }
-
   .img-wrap {
-
     width: 100%;
-
     height: 170px;
-
     background: #0b1329;
-
     border-radius: 12px;
-
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
     overflow: hidden;
-
     margin-bottom: 12px;
-
   }
-
   .img-wrap img {
-
     max-height: 160px;
-
     max-width: 90%;
-
     object-fit: contain;
-
   }
-
   .btn-row {
-
     display: flex;
-
     align-items: center;
-
     gap: 10px;
-
     flex-wrap: wrap;
-
   }
-
   .btn-unlock {
-
     background: #3b82f6;
-
     color: #ffffff;
-
     border: none;
-
     padding: 10px 16px;
-
     border-radius: 10px;
-
     font-weight: bold;
-
     cursor: pointer;
-
     font-size: 14px;
-
   }
-
   .btn-fact {
-
     background: #f59e0b;
-
     color: #0b1329;
-
     border: none;
-
     padding: 8px 14px;
-
     border-radius: 10px;
-
     font-weight: bold;
-
     cursor: pointer;
-
     font-size: 13px;
-
   }
-
   .unlocked-label {
-
     color: #34d399;
-
     font-weight: bold;
-
     font-size: 15px;
-
   }
-
   .victory-box {
-
     display: none;
-
     background: #1e293b;
-
     border: 2px solid #f59e0b;
-
     border-radius: 16px;
-
     padding: 20px;
-
     text-align: center;
-
     margin-bottom: 20px;
-
   }
-
-
 
   /* ROZCESTNÍK HIER */
-
   .games-menu {
-
     display: grid;
-
     grid-template-columns: 1fr;
-
     gap: 14px;
-
   }
-
   .game-card-menu {
-
     background: #152244;
-
     border: 2px solid #2e4782;
-
     border-radius: 16px;
-
     padding: 18px;
-
     display: flex;
-
     align-items: center;
-
     gap: 16px;
-
     cursor: pointer;
-
     transition: transform 0.15s, border-color 0.2s;
-
     text-align: left;
-
   }
-
   .game-card-menu:hover {
-
     transform: translateY(-2px);
-
     border-color: #f59e0b;
-
   }
-
   .game-icon {
-
     font-size: 38px;
-
     background: #0b1329;
-
     width: 64px;
-
     height: 64px;
-
     border-radius: 12px;
-
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
     flex-shrink: 0;
-
     border: 1px solid #334e85;
-
   }
-
   .game-info h3 {
-
     margin: 0 0 4px 0;
-
     font-size: 17px;
-
     color: #f59e0b;
-
   }
-
   .game-info p {
-
     margin: 0;
-
     font-size: 13px;
-
     color: #cbd5e1;
-
     line-height: 1.4;
-
   }
-
-
 
   /* SPOLOČNÉ ŠTÝLY PRE HRY */
-
   .game-container {
-
     background: #152244;
-
     border: 2px solid #f59e0b;
-
     border-radius: 16px;
-
     padding: 18px;
-
     text-align: center;
-
     display: none;
-
   }
-
   .game-header-row {
-
     display: flex;
-
     justify-content: space-between;
-
     align-items: center;
-
     margin-bottom: 14px;
-
+    gap: 8px;
   }
-
   .back-menu-btn {
-
     background: #334155;
-
     color: white;
-
     border: none;
-
     padding: 8px 14px;
-
     border-radius: 8px;
-
     font-size: 13px;
-
     font-weight: bold;
-
     cursor: pointer;
-
   }
-
   .game-title {
-
     font-size: 17px;
-
     font-weight: bold;
-
     color: #f59e0b;
-
   }
-
-
 
   /* Pexeso a mriežky */
-
   .pexeso-stats {
-
     display: flex;
-
     justify-content: space-around;
-
     background: #0b1329;
-
     padding: 10px;
-
     border-radius: 12px;
-
     margin-bottom: 14px;
-
     font-size: 13px;
-
     font-weight: bold;
-
     border: 1px solid #263868;
-
   }
-
   .pexeso-stats span { color: #f59e0b; }
-
   .pexeso-grid {
-
     display: grid;
-
     grid-template-columns: repeat(4, 1fr);
-
     gap: 8px;
-
     margin-bottom: 14px;
-
   }
-
   .p-card {
-
     aspect-ratio: 1 / 1;
-
     background: #1e3a8a;
-
     border: 2px solid #3b82f6;
-
     border-radius: 12px;
-
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
     cursor: pointer;
-
     font-size: 26px;
-
     user-select: none;
-
     overflow: hidden;
-
     padding: 6px;
-
     text-align: center;
-
     font-weight: bold;
-
   }
-
   .p-card.flipped { background: #0b1329; border-color: #f59e0b; }
-
   .p-card.matched { background: #064e3b; border-color: #10b981; cursor: default; }
-
   .p-card img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 
-
-
   /* Kvíz */
-
   .quiz-box {
-
     background: #0b1329;
-
     border: 1px solid #263868;
-
     border-radius: 12px;
-
     padding: 16px;
-
     margin-bottom: 16px;
-
     font-size: 16px;
-
     font-weight: bold;
-
     line-height: 1.5;
-
   }
-
   .quiz-btns {
-
     display: grid;
-
     grid-template-columns: 1fr;
-
     gap: 10px;
-
   }
-
   .quiz-opt-btn {
-
     background: #1e293b;
-
     border: 2px solid #3b82f6;
-
     color: white;
-
     padding: 12px;
-
     border-radius: 10px;
-
     font-size: 15px;
-
     font-weight: bold;
-
     cursor: pointer;
-
   }
-
   .quiz-opt-btn:hover { background: #2563eb; }
 
-
-
   /* Hasiaca hra */
-
   .fire-grid {
-
     display: grid;
-
     grid-template-columns: repeat(3, 1fr);
-
     gap: 10px;
-
     margin-bottom: 14px;
-
   }
-
   .fire-cell {
-
     aspect-ratio: 1 / 1;
-
     background: #0b1329;
-
     border: 2px solid #2e4782;
-
     border-radius: 12px;
-
     font-size: 36px;
-
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
     cursor: pointer;
-
     user-select: none;
-
   }
-
-
 
   /* BLUDISKO S POZADÍM SCÉNERIE */
-
   .maze-scenery-wrap {
-
     background: linear-gradient(rgba(11, 19, 41, 0.85), rgba(11, 19, 41, 0.85)), url('Redi.png');
-
     background-size: cover;
-
     background-position: center;
-
     border: 2px solid #3b82f6;
-
     border-radius: 14px;
-
     padding: 14px;
-
     margin-bottom: 14px;
-
   }
-
   .maze-grid {
-
     display: grid;
-
     grid-template-columns: repeat(5, 1fr);
-
     gap: 6px;
-
     max-width: 300px;
-
     margin: 0 auto;
-
   }
-
   .maze-cell {
-
     aspect-ratio: 1 / 1;
-
     background: rgba(15, 23, 42, 0.9);
-
     border: 1px solid #334155;
-
     border-radius: 8px;
-
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
     font-size: 24px;
-
   }
-
   .maze-controls {
-
     display: grid;
-
     grid-template-columns: repeat(3, 60px);
-
     justify-content: center;
-
     gap: 8px;
-
     margin-top: 10px;
-
   }
-
   .maze-btn {
-
     background: #3b82f6;
-
     color: white;
-
     border: none;
-
     padding: 14px;
-
     border-radius: 10px;
-
     font-size: 20px;
-
     font-weight: bold;
-
     cursor: pointer;
-
   }
-
-
 
   /* MODALS */
-
   .overlay {
-
     position: fixed;
-
     top: 0; left: 0; right: 0; bottom: 0;
-
     background: rgba(0,0,0,0.85);
-
     display: none;
-
     align-items: center;
-
     justify-content: center;
-
     z-index: 100;
-
     padding: 16px;
-
   }
-
   .overlay.show { display: flex; }
-
   .popup {
-
     background: #152244;
-
     border: 2px solid #3b82f6;
-
     border-radius: 18px;
-
     padding: 22px;
-
     max-width: 380px;
-
     width: 100%;
-
     text-align: center;
-
     box-shadow: 0 15px 30px rgba(0,0,0,0.6);
-
   }
-
   .popup.ok-theme { border-color: #10b981; background: #0f292a; }
-
   .popup.err-theme { border-color: #ef4444; background: #2a1215; }
-
   .popup input {
-
     width: 80%;
-
     padding: 12px;
-
     font-size: 22px;
-
     text-align: center;
-
     text-transform: uppercase;
-
     font-weight: bold;
-
     margin: 14px 0;
-
     border-radius: 10px;
-
     border: 2px solid #475569;
-
     background: #0b1329;
-
     color: #ffffff;
-
   }
 
+  /* PESTREJŠÍ A VYVÁŽENÝ DIPLOM */
   .diploma-box {
-
-    background: #ffffff;
-
-    color: #111827;
-
-    border: 6px double #b45309;
-
-    border-radius: 16px;
-
-    padding: 20px;
-
-    max-width: 520px;
-
-    width: 100%;
-
-    text-align: center;
-
-  }
-
-  .reset-wrap {
-
-    text-align: center;
-
-    margin-top: 30px;
-
-  }
-
-  .reset-btn {
-
-    background: transparent;
-
-    border: 1px solid #334e85;
-
-    color: #64748b;
-
-    padding: 6px 12px;
-
-    border-radius: 8px;
-
-    font-size: 12px;
-
-    cursor: pointer;
-
-  }
-
-    /* TLAČOVÝ DIZAJN (OPRAVENÝ PRE MOBIL AJ PC) */
-  @media print {
-    @page {
-      size: A4 landscape;
-      margin: 8mm;
-    }
-    * {
-      box-sizing: border-box !important;
-    }
-    html, body {
-      width: 100% !important;
-      height: 100% !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      background: #ffffff !important;
-    }
-    /* Skryje úplne všetko na stránke vrátane chatbota a plávajúcich tlačidiel */
-    body > *:not(#dip-modal),
-    .no-print,
-    button {
-      display: none !important;
-    }
-    #dip-modal {
-      position: fixed !important;
-      inset: 0 !important;
-      width: 100% !important;
-      height: 100% !important;
-      background: #ffffff !important;
-      padding: 0 !important;
-      margin: 0 !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-    }
- .diploma-box {
-    box-sizing: border-box;
     background: linear-gradient(165deg, #fffdf7 0%, #ffffff 48%, #f0f7ff 100%);
     color: #111827;
     border: 5px solid #b45309;
@@ -1021,14 +484,12 @@
     gap: 12px;
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
   }
-
   .dip-top-strip {
     display: flex;
     justify-content: center;
     gap: 10px;
     flex-wrap: wrap;
   }
-
   .dip-badge {
     font-size: 12px;
     font-weight: bold;
@@ -1036,25 +497,21 @@
     border-radius: 999px;
     letter-spacing: 0.5px;
   }
-
   .dip-badge-fire {
     background: #fee2e2;
     color: #991b1b;
     border: 1px solid #f87171;
   }
-
   .dip-badge-med {
     background: #d1fae5;
     color: #065f46;
     border: 1px solid #34d399;
   }
-
   .dip-badge-pol {
     background: #dbeafe;
     color: #1e40af;
     border: 1px solid #60a5fa;
   }
-
   .dip-header {
     display: flex;
     align-items: center;
@@ -1062,27 +519,23 @@
     gap: 14px;
     flex-wrap: wrap;
   }
-
   .dip-emblem {
     width: 68px;
     height: 68px;
     object-fit: contain;
   }
-
   .dip-title {
     color: #b45309;
     margin: 0;
     font-size: 22px;
     letter-spacing: 0.5px;
   }
-
   .dip-org {
     font-size: 12px;
     font-weight: bold;
     color: #475569;
     margin-top: 3px;
   }
-
   .dip-middle {
     display: flex;
     flex-direction: column;
@@ -1090,14 +543,12 @@
     gap: 8px;
     padding: 6px 0;
   }
-
   .dip-sub {
     font-size: 14px;
     font-weight: bold;
     margin: 0;
     color: #1e293b;
   }
-
   .dip-kid-name {
     font-size: 28px;
     font-weight: bold;
@@ -1108,13 +559,11 @@
     background: rgba(254, 243, 199, 0.35);
     border-radius: 10px 10px 0 0;
   }
-
   .dip-desc {
     font-size: 13px;
     color: #334155;
     margin: 2px 0;
   }
-
   .dip-secret {
     font-size: 21px;
     font-weight: bold;
@@ -1125,7 +574,6 @@
     padding: 5px 18px;
     letter-spacing: 2px;
   }
-
   .dip-heroes-row {
     display: flex;
     justify-content: center;
@@ -1133,7 +581,6 @@
     gap: 16px;
     margin-top: 4px;
   }
-
   .dip-hero-card {
     display: flex;
     flex-direction: column;
@@ -1144,47 +591,55 @@
     font-size: 12px;
     font-weight: bold;
   }
-
   .dip-hero-card img {
     width: 58px;
     height: 68px;
     object-fit: contain;
   }
-
   .dip-hero-fire {
     background: rgba(254, 226, 226, 0.55);
     border: 1px solid #fca5a5;
     color: #991b1b;
   }
-
   .dip-hero-med {
     background: rgba(209, 250, 229, 0.55);
     border: 1px solid #6ee7b7;
     color: #065f46;
   }
-
   .dip-hero-pol {
     background: rgba(219, 234, 254, 0.55);
     border: 1px solid #93c5fd;
     color: #1e40af;
   }
-
   .dip-actions {
     display: flex;
     gap: 10px;
     margin-top: 8px;
     width: 100%;
   }
-
   .dip-btn-close {
     flex: 1;
     background: #475569;
   }
-
   .dip-btn-print {
     flex: 1;
   }
 
+  .reset-wrap {
+    text-align: center;
+    margin-top: 30px;
+  }
+  .reset-btn {
+    background: transparent;
+    border: 1px solid #334e85;
+    color: #64748b;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  /* TLAČOVÝ DIZAJN (A4 NA ŠÍRKU) */
   @media print {
     @page {
       size: A4 landscape;
@@ -1228,1588 +683,1040 @@
     }
   }
 </style>
-
 </head>
-
 <body>
 
-
-
 <header>
-
   <div class="lang-bar">
-
     <button type="button" class="lang-btn active" id="btn-sk" onclick="switchLang('sk')">🇸🇰 Slovenčina</button>
-
     <button type="button" class="lang-btn" id="btn-hu" onclick="switchLang('hu')">🇭🇺 Magyar</button>
-
   </div>
-
   <h1 id="main-title">PAS MLADÉHO ZÁCHRANÁRA</h1>
-
   <div class="sub" id="main-sub">Pátracia akcia v obci</div>
 
-
-
   <div class="nav-tabs">
-
     <button type="button" class="tab-btn active" id="tab-btn-pass" onclick="switchMainTab('pass')">🗺️ Pátrací pas</button>
-
     <button type="button" class="tab-btn" id="tab-btn-games" onclick="switchMainTab('games')">🎮 Záchranárske hry</button>
-
   </div>
-
 </header>
-
-
 
 <div class="container">
 
-
-
   <!-- KARTA 1: PÁTRACÍ PAS -->
-
   <div id="view-pass">
-
     <div class="tracker">
-
       <div class="tracker-title" id="tracker-lbl">Odomkni všetky stanovištia a získaj tajničku!</div>
-
       <div class="slots">
-
         <div class="slot" id="s0">?</div>
-
         <div class="slot" id="s1">?</div>
-
         <div class="slot" id="s2">?</div>
-
         <div class="slot" id="s3">?</div>
-
         <div class="slot" id="s4">?</div>
-
         <div class="slot" id="s5">?</div>
-
       </div>
-
     </div>
-
-
 
     <div class="victory-box" id="victory-box">
-
       <div style="font-size: 40px;">🎖️</div>
-
       <h2 style="color: #f59e0b; margin: 8px 0;" id="vic-title">VŠETKY KÓDY NÁJDENÉ!</h2>
-
       <p style="margin: 10px 0; color: #cbd5e1; font-size: 14px;" id="vic-desc">
-
         Úspešne si odhalil tajničku a zvládol celú záchranársku trasu!
-
       </p>
-
       <input type="text" id="kid-name" placeholder="Zadaj svoje meno" style="padding: 10px; width: 80%; border-radius: 8px; border: 1px solid #475569; margin-bottom: 12px; text-align: center; font-size: 16px;">
-
       <br>
-
       <button type="button" class="btn-fact" onclick="openDiploma()" id="vic-btn">🎖️ Zobraziť diplom</button>
-
     </div>
-
-
 
     <div id="cards-container">
-
       <div class="card fire" id="card-1">
-
         <div class="card-top"><span id="st-lbl-1">Stanovište #1</span><span style="color:#f87171" id="hero-1">Hasič Redi</span></div>
-
         <div class="card-title" id="title-1">Hasičské stanovište #1</div>
-
         <div class="card-hint" id="hint-1">Hľadaj pri hasičskej zbrojnici alebo v parku.</div>
-
         <div class="img-wrap"><img src="Redi.png" alt="Redi" loading="lazy" decoding="async"></div>
-
         <div class="btn-row" id="actions-1">
-
           <button type="button" class="btn-unlock" onclick="askCode(1)">Zadať kód z krabičky</button>
-
         </div>
-
       </div>
-
-
 
       <div class="card fire" id="card-2">
-
         <div class="card-top"><span id="st-lbl-2">Stanovište #2</span><span style="color:#f87171" id="hero-2">Hasič Redi</span></div>
-
         <div class="card-title" id="title-2">Hasičské stanovište #2</div>
-
         <div class="card-hint" id="hint-2">Hľadaj na tichom mieste kalvárie, kde oddychujú pútnici.</div>
-
         <div class="img-wrap"><img src="Redi.png" alt="Redi" loading="lazy" decoding="async"></div>
-
         <div class="btn-row" id="actions-2">
-
           <button type="button" class="btn-unlock" onclick="askCode(2)">Zadať kód z krabičky</button>
-
         </div>
-
       </div>
-
-
 
       <div class="card med" id="card-3">
-
         <div class="card-top"><span id="st-lbl-3">Stanovište #3</span><span style="color:#34d399" id="hero-3">Záchranárka Eli</span></div>
-
         <div class="card-title" id="title-3">Záchranárske stanovište #1</div>
-
         <div class="card-hint" id="hint-3">Hľadaj pri zdravotnom stredisku alebo lekárni.</div>
-
         <div class="img-wrap"><img src="ELI.png" alt="Eli" loading="lazy" decoding="async"></div>
-
         <div class="btn-row" id="actions-3">
-
           <button type="button" class="btn-unlock" onclick="askCode(3)">Zadať kód z krabičky</button>
-
         </div>
-
       </div>
-
-
 
       <div class="card med" id="card-4">
-
         <div class="card-top"><span id="st-lbl-4">Stanovište #4</span><span style="color:#34d399" id="hero-4">Záchranárka Eli</span></div>
-
         <div class="card-title" id="title-4">Záchranárske stanovište #2</div>
-
         <div class="card-hint" id="hint-4">Hľadaj pri športovom areáli alebo detskom ihrisku.</div>
-
         <div class="img-wrap"><img src="ELI.png" alt="ELI" loading="lazy" decoding="async"></div>
-
         <div class="btn-row" id="actions-4">
-
           <button type="button" class="btn-unlock" onclick="askCode(4)">Zadať kód z krabičky</button>
-
         </div>
-
       </div>
-
-
 
       <div class="card pol" id="card-5">
-
         <div class="card-top"><span id="st-lbl-5">Stanovište #5</span><span style="color:#60a5fa" id="hero-5">Policajt Rocky</span></div>
-
         <div class="card-title" id="title-5">Policajné stanovište #1</div>
-
         <div class="card-hint" id="hint-5">Hľadaj pri bezpečnom priechode pre chodcov.</div>
-
         <div class="img-wrap"><img src="Rocky.png" alt="Rocky" loading="lazy" decoding="async"></div>
-
         <div class="btn-row" id="actions-5">
-
           <button type="button" class="btn-unlock" onclick="askCode(5)">Zadať kód z krabičky</button>
-
         </div>
-
       </div>
-
-
 
       <div class="card pol" id="card-6">
-
         <div class="card-top"><span id="st-lbl-6">Stanovište #6</span><span style="color:#60a5fa" id="hero-6">Policajt Rocky</span></div>
-
         <div class="card-title" id="title-6">Policajné stanovište #2</div>
-
         <div class="card-hint" id="hint-6">Hľadaj pri obecnom úrade alebo kultúrnom dome.</div>
-
         <div class="img-wrap"><img src="Rocky.png" alt="Rocky" loading="lazy" decoding="async"></div>
-
         <div class="btn-row" id="actions-6">
-
           <button type="button" class="btn-unlock" onclick="askCode(6)">Zadať kód z krabičky</button>
-
         </div>
-
       </div>
-
     </div>
-
-
 
     <div class="reset-wrap">
-
       <button type="button" class="reset-btn" onclick="resetProgress()" id="btn-reset">Resetovať pas / Újrakezdés</button>
-
     </div>
-
   </div>
-
-
 
   <!-- KARTA 2: ZÁCHRANÁRSKE HRY -->
-
   <div id="view-games" style="display: none;">
-
     <div id="games-menu" class="games-menu">
-
       <div class="game-card-menu" onclick="openGame('pexeso')">
-
         <div class="game-icon">🃏</div>
-
         <div class="game-info">
-
           <h3 id="m-px-title">Záchranárske Pexeso</h3>
-
           <p id="m-px-desc">Nájdi všetky páry hrdinov a symbolov na čas.</p>
-
         </div>
-
       </div>
-
       <div class="game-card-menu" onclick="openGame('call')">
-
         <div class="game-icon">📞</div>
-
         <div class="game-info">
-
           <h3 id="m-call-title">Kto príde na pomoc?</h3>
-
-          <p id="m-call-desc">Otestuj sa v náhodných situáciách (výber z 25 otázok).</p>
-
+          <p id="m-call-desc">Otestuj sa v náhodných situáciách (5 náhodných otázok).</p>
         </div>
-
       </div>
-
       <div class="game-card-menu" onclick="openGame('gear')">
-
         <div class="game-icon">🚐</div>
-
         <div class="game-info">
-
           <h3 id="m-gear-title">Čo patrí do vozidla?</h3>
-
-          <p id="m-gear-desc">Zbaľ správnu výbavu v 5 úrovniach pre rôzne autá.</p>
-
+          <p id="m-gear-desc">Zbaľ správnu výbavu v 5 náhodných kolách pre rôzne autá.</p>
         </div>
-
       </div>
-
       <div class="game-card-menu" onclick="openGame('fire')">
-
         <div class="game-icon">🔥</div>
-
         <div class="game-info">
-
           <h3 id="m-fire-title">Uhas požiar!</h3>
-
-          <p id="m-fire-desc">Rýchlo uhas všetky plamienky predtým, než vyprší čas.</p>
-
+          <p id="m-fire-desc">Rýchlo uhas plamienky predtým, než vyprší čas.</p>
         </div>
-
       </div>
-
       <div class="game-card-menu" onclick="openGame('maze')">
-
         <div class="game-icon">🚒</div>
-
         <div class="game-info">
-
           <h3 id="m-maze-title">Naviguj zásah!</h3>
-
           <p id="m-maze-desc">Preveď hasičské auto obcou k horiacemu domu.</p>
-
         </div>
-
       </div>
-
     </div>
-
-
 
     <!-- HRA 1: PEXESO -->
-
     <div id="game-pexeso" class="game-container">
-
       <div class="game-header-row">
-
         <button type="button" class="back-menu-btn" onclick="closeGame()" id="b-menu-1">⬅️ Späť na hry</button>
-
         <div class="game-title" id="gp-title">🎮 Záchranárske Pexeso</div>
-
       </div>
-
       <div class="pexeso-stats">
-
         <div>⏱️ <span id="px-time">0</span>s</div>
-
         <div>🔄 <span id="px-moves">0</span></div>
-
         <div>🏆 <span id="px-best">--</span></div>
-
       </div>
-
       <div class="quiz-box" id="px-win" style="display:none; background:#064e3b; border-color:#10b981; color:#a7f3d0;"></div>
-
       <div class="pexeso-grid" id="px-grid"></div>
-
       <button type="button" class="btn-fact" onclick="initPexeso()" id="px-restart">🔄 Nová hra</button>
-
     </div>
-
-
 
     <!-- HRA 2: KVÍZ -->
-
     <div id="game-call" class="game-container">
-
       <div class="game-header-row">
-
         <button type="button" class="back-menu-btn" onclick="closeGame()" id="b-menu-2">⬅️ Späť na hry</button>
-
         <div class="game-title" id="gc-title">📞 Kto príde na pomoc?</div>
-
       </div>
-
       <div style="font-size: 13px; color: #cbd5e1; margin-bottom: 10px;" id="gc-score">Otázka: 1 / 5</div>
-
       <div class="quiz-box" id="call-situation">Načítava sa...</div>
-
       <div class="quiz-btns" id="call-options"></div>
-
     </div>
-
-
 
     <!-- HRA 3: ČO PATRÍ DO VOZIDLA -->
-
     <div id="game-gear" class="game-container">
-
       <div class="game-header-row">
-
         <button type="button" class="back-menu-btn" onclick="closeGame()" id="b-menu-3">⬅️ Späť na hry</button>
-
         <div class="game-title" id="gg-title">🚐 Čo patrí do vozidla?</div>
-
       </div>
-
       <div style="font-size: 13px; color: #f59e0b; margin-bottom: 8px; font-weight: bold;" id="gear-level-lbl">Úroveň 1 / 5</div>
-
       <div class="quiz-box" id="gear-target-desc" style="color: #60a5fa; font-size: 15px;">Načítava sa...</div>
-
       <div class="pexeso-grid" id="gear-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 14px;"></div>
-
       <div id="gear-next-wrap" style="display:none;">
-
         <button type="button" class="btn-fact" onclick="nextGearLevel()" id="gear-next-btn">Ďalšia úroveň ➡️</button>
-
       </div>
-
     </div>
-
-
 
     <!-- HRA 4: UHAS POŽIAR -->
-
     <div id="game-fire" class="game-container">
-
       <div class="game-header-row">
-
         <button type="button" class="back-menu-btn" onclick="closeGame()" id="b-menu-4">⬅️ Späť na hry</button>
-
         <div class="game-title" id="gf-title">🔥 Uhas požiar!</div>
-
       </div>
-
       <div class="pexeso-stats">
-
         <div>⏱️ <span id="fire-time">15</span>s</div>
-
         <div>🧯 <span id="fire-score">0</span></div>
-
       </div>
-
       <div class="fire-grid" id="fire-grid"></div>
-
       <button type="button" class="btn-fact" onclick="initFireGame()" id="fire-start-btn">▶️ Spustiť hru</button>
-
     </div>
-
-
 
     <!-- HRA 5: NAVIGUJ ZÁSAH (BLUDISKO S POZADÍM SCÉNERIE) -->
-
     <div id="game-maze" class="game-container">
-
       <div class="game-header-row">
-
         <button type="button" class="back-menu-btn" onclick="closeGame()" id="b-menu-5">⬅️ Späť na hry</button>
-
         <div class="game-title" id="gm-title">🚒 Naviguj zásah!</div>
-
       </div>
-
       <div style="font-size: 13px; color: #cbd5e1; margin-bottom: 10px;" id="maze-instruction">Dostaň hasičské auto (🚒) k domu s ohňom (🔥) cez cestu!</div>
 
-      
-
       <div class="maze-scenery-wrap">
-
         <div class="maze-grid" id="maze-grid"></div>
-
       </div>
-
-
 
       <div class="maze-controls">
-
         <div></div>
-
         <button type="button" class="maze-btn" onclick="moveCar('up')">⬆️</button>
-
         <div></div>
-
         <button type="button" class="maze-btn" onclick="moveCar('left')">⬅️</button>
-
         <button type="button" class="maze-btn" onclick="moveCar('down')">⬇️</button>
-
         <button type="button" class="maze-btn" onclick="moveCar('right')">➡️</button>
-
       </div>
-
       <button type="button" class="btn-fact" onclick="initMazeGame()" style="margin-top: 14px;" id="maze-restart">🔄 Reštartovať bludisko</button>
-
     </div>
-
-
 
   </div>
 
-
-
 </div>
-
-
 
 <!-- MODALS -->
-
 <div class="overlay" id="msg-modal">
-
   <div class="popup" id="msg-popup-box">
-
     <div style="font-size: 46px; margin-bottom: 8px;" id="msg-icon">✨</div>
-
     <h3 style="color: #f59e0b; margin-bottom: 10px; font-size: 20px;" id="msg-title">Oznámenie</h3>
-
     <p style="font-size: 15px; line-height: 1.5; color: #e2e8f0; background: #0b1329; padding: 14px; border-radius: 10px; margin-bottom: 16px;" id="msg-text"></p>
-
     <button type="button" class="btn-fact" style="width: 100%; padding: 12px; font-size: 15px;" onclick="closeMsgModal()" id="msg-btn">Pokračovať</button>
-
   </div>
-
 </div>
-
-
 
 <div class="overlay" id="code-modal">
-
   <div class="popup">
-
     <h3 id="modal-hdr">Zadaj kód z krabičky</h3>
-
     <input type="text" id="code-field" maxlength="2" placeholder="PÍSMENO">
-
     <div style="display:flex; gap:10px; justify-content:center;">
-
       <button type="button" class="btn-unlock" style="background:#475569;" onclick="closeCodeModal()" id="btn-cancel">Zrušiť</button>
-
       <button type="button" class="btn-fact" onclick="checkCode()" id="btn-ok">Potvrdiť</button>
-
     </div>
-
   </div>
-
 </div>
-
-
 
 <div class="overlay" id="fact-modal">
-
   <div class="popup">
-
     <div style="font-size:42px; margin-bottom:8px;" id="fact-ico">🔥</div>
-
     <h3 style="color:#f59e0b; margin-bottom:10px;" id="fact-hdr">Zaujímavosť</h3>
-
     <p style="font-size:15px; line-height:1.5; color:#e2e8f0; text-align:left; background:#0b1329; padding:14px; border-radius:10px; margin-bottom:16px;" id="fact-body"></p>
-
     <button type="button" class="btn-fact" style="width:100%; padding:12px;" onclick="closeFactModal()" id="fact-close-btn">Rozumiem</button>
-
   </div>
-
 </div>
-
-
 
 <div class="overlay" id="dip-modal">
-
-  <div class="diploma-box">
-
-    <img src="DHZ.png" alt="DHZ" style="width:75px; height:75px; object-fit:contain;" loading="lazy" decoding="async">
-
-    <h2 style="color:#b45309; margin:6px 0 2px; font-size:20px;" id="d-hdr">DIPLOM MLADÉHO ZÁCHRANÁRA</h2>
-
-    <div style="font-size:11px; font-weight:bold; color:#4b5563;">DHZ DVORY NAD ŽITAVOU</div>
-
-    <p style="font-size:14px; font-weight:bold; margin-top:12px;" id="d-sub">Týmto sa udeľuje titul MLADÝ ZÁCHRANÁR</p>
-
-    <div style="font-size:24px; font-weight:bold; color:#1e3a8a; border-bottom:2px dashed #9ca3af; display:inline-block; padding:4px 20px; margin:8px 0;" id="d-kid">Mladý Hrdina</div>
-
-    <p style="font-size:13px; color:#374151; margin:6px 0;" id="d-text">za úspešné zvládnutie celej záchranárskej trasy a vylúštenie tajničky:</p>
-
-    <div style="font-size:22px; font-weight:bold; color:#b45309; background:#fef3c7; border:1px solid #b45309; border-radius:8px; display:inline-block; padding:4px 14px; margin:6px 0;" id="d-secret">H · R · D · I · N · A</div>
-
-    <div style="display:flex; justify-content:center; gap:18px; margin-top:12px;">
-
-      <img src="Redi.png" alt="Redi" style="width:60px; height:70px; object-fit:contain;" loading="lazy" decoding="async">
-
-      <img src="ELI.png" alt="Eli" style="width:60px; height:70px; object-fit:contain;" loading="lazy" decoding="async">
-
-      <img src="Rocky.png" alt="Rocky" style="width:60px; height:70px; object-fit:contain;" loading="lazy" decoding="async">
-
+  <div class="diploma-box" id="diploma-printable">
+    <div class="dip-top-strip">
+      <span class="dip-badge dip-badge-fire">🚒 150</span>
+      <span class="dip-badge dip-badge-med">🚑 155</span>
+      <span class="dip-badge dip-badge-pol">🚓 158</span>
     </div>
 
-    <div class="no-print" style="display:flex; gap:10px; margin-top:16px;">
-
-      <button type="button" class="btn-unlock" style="flex:1; background:#475569;" onclick="closeDiploma()">Zavrieť</button>
-
-      <button type="button" class="btn-fact" style="flex:1;" onclick="window.print()">Vytlačiť</button>
-
+    <div class="dip-header">
+      <img src="DHZ.png" alt="DHZ" class="dip-emblem" loading="lazy" decoding="async">
+      <div>
+        <h2 class="dip-title" id="d-hdr">DIPLOM MLADÉHO ZÁCHRANÁRA</h2>
+        <div class="dip-org">DHZ DVORY NAD ŽITAVOU</div>
+      </div>
     </div>
 
+    <div class="dip-middle">
+      <p class="dip-sub" id="d-sub">Týmto sa udeľuje titul MLADÝ ZÁCHRANÁR</p>
+      <div class="dip-kid-name" id="d-kid">Mladý Hrdina</div>
+      <p class="dip-desc" id="d-text">za úspešné zvládnutie celej záchranárskej trasy a vylúštenie tajničky:</p>
+      <div class="dip-secret" id="d-secret">H · R · D · I · N · A</div>
+    </div>
+
+    <div class="dip-heroes-row">
+      <div class="dip-hero-card dip-hero-fire">
+        <img src="Redi.png" alt="Redi" loading="lazy" decoding="async">
+        <span>Redi</span>
+      </div>
+      <div class="dip-hero-card dip-hero-med">
+        <img src="ELI.png" alt="Eli" loading="lazy" decoding="async">
+        <span>Eli</span>
+      </div>
+      <div class="dip-hero-card dip-hero-pol">
+        <img src="Rocky.png" alt="Rocky" loading="lazy" decoding="async">
+        <span>Rocky</span>
+      </div>
+    </div>
+
+    <div class="no-print dip-actions">
+      <button type="button" class="btn-unlock dip-btn-close" onclick="closeDiploma()">Zavrieť</button>
+      <button type="button" class="btn-fact dip-btn-print" onclick="window.print()">Vytlačiť</button>
+    </div>
   </div>
-
 </div>
 
-
-
 <script>
-
 var audioCtx = null;
-
 function playSound(type) {
-
   try {
-
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-
     var osc = audioCtx.createOscillator();
-
     var gain = audioCtx.createGain();
-
     osc.connect(gain);
-
     gain.connect(audioCtx.destination);
 
-
-
     if (type === 'ok') {
-
       osc.type = 'sine';
-
       osc.frequency.setValueAtTime(440, audioCtx.currentTime);
-
       osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.15);
-
       gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
-
-      gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
-
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
       osc.start();
-
       osc.stop(audioCtx.currentTime + 0.15);
-
     } else if (type === 'err') {
-
       osc.type = 'sawtooth';
-
-      osc.frequency.setValueAtTime(200, audioCtx.currentTime);
-
-      osc.frequency.setValueAtTime(150, audioCtx.currentTime + 0.1);
-
+      osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+      osc.frequency.linearRampToValueAtTime(120, audioCtx.currentTime + 0.25);
       gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
-
-      gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
-
+      gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
       osc.start();
-
-      osc.stop(audioCtx.currentTime + 0.2);
-
+      osc.stop(audioCtx.currentTime + 0.25);
+    } else if (type === 'win') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+      osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.12);
+      osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.24);
+      gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.4);
     }
-
   } catch (e) {}
-
 }
 
-
-
-var DATA = {
-
-  sk: {
-
-    mainTitle: "PAS MLADÉHO ZÁCHRANÁRA",
-
-    mainSub: "Pátracia akcia v obci",
-
-    tabPass: "🗺️ Pátrací pas",
-
-    tabGames: "🎮 Záchranárske hry",
-
-    trackerLbl: "Odomkni všetky stanovištia a získaj tajničku!",
-
-    stWord: "Stanovište",
-
-    btnUnlock: "Zadať kód z krabičky",
-
-    btnFact: "💡 Zaujímavosť",
-
-    unlockedTxt: "✓ Písmeno",
-
-    modalHdr: "Zadaj kód z krabičky",
-
-    btnCancel: "Zrušiť",
-
-    btnOk: "Potvrdiť",
-
-    btnClose: "Rozumiem",
-
-    wrongMsg: "Nesprávny kód. Pozri sa lepšie na krabičku!",
-
-    vicTitle: "VŠETKY KÓDY NÁJDENÉ!",
-
-    vicDesc: "Úspešne si odhalil tajničku HRDINA a zvládol celú trasu!",
-
-    vicBtn: "🎖️ Zobraziť diplom",
-
-    dHdr: "DIPLOM MLADÉHO ZÁCHRANÁRA",
-
-    dSub: "Týmto sa udeľuje titul MLADÝ ZÁCHRANÁR",
-
-    dText: "za úspešné zvládnutie celej záchranárskej trasy a vylúštenie tajničky:",
-
-    dSecret: "H · R · D · I · N · A",
-
-    
-
-    mPxTitle: "Záchranárske Pexeso",
-
-    mPxDesc: "Nájdi všetky páry hrdinov a symbolov na čas.",
-
-    mCallTitle: "Kto príde na pomoc?",
-
-    mCallDesc: "Otestuj sa v náhodných situáciách (výber z balíka otázok).",
-
-    mGearTitle: "Čo patrí do vozidla?",
-
-    mGearDesc: "Zbaľ správnu výbavu v 5 úrovniach pre rôzne autá.",
-
-    mFireTitle: "Uhas požiar!",
-
-    mFireDesc: "Rýchlo uhas všetky plamienky predtým, než vyprší čas.",
-
-    mMazeTitle: "Naviguj zásah!",
-
-    mMazeDesc: "Preveď hasičské auto obcou k horiacemu domu.",
-
-    backMenu: "⬅️ Späť na hry",
-
-
-
-    pxTitle: "🎮 Záchranárske Pexeso",
-
-    pxRestart: "🔄 Nová hra",
-
-    pxWin: "🎉 Výborne! Našiel si všetky dvojice za ",
-
-
-
-    gcTitle: "📞 Kto príde na pomoc?",
-
-    ggTitle: "🚐 Čo patrí do vozidla?",
-
-    gearNext: "Ďalšia úroveň ➡️",
-
-    gfTitle: "🔥 Uhas požiar!",
-
-    fireStart: "▶️ Spustiť hru",
-
-    gmTitle: "🚒 Naviguj zásah!",
-
-    mazeInstr: "Dostaň hasičské auto (🚒) k domu s ohňom (🔥) cez cestu!",
-
-    mazeRestart: "🔄 Reštartovať bludisko",
-
-
-
-    letters: ["H", "R", "D", "I", "N", "A"],
-
-    heroes: ["Hasič Redi", "Hasič Redi", "Záchranárka Eli", "Záchranárka Eli", "Policajt Rocky", "Policajt Rocky"],
-
-    titles: ["Hasičské stanovište #1", "Hasičské stanovište #2", "Záchranárske stanovište #1", "Záchranárske stanovište #2", "Policajné stanovište #1", "Policajné stanovište #2"],
-
-    hints: [
-
-      "Hľadaj pri hasičskej zbrojnici alebo v parku.",
-
-      "Hľadaj na tichom mieste kalvárie, kde oddychujú pútnici.",
-
-      "Hľadaj pri zdravotnom stredisku alebo lekárni.",
-
-      "Hľadaj pri športovom areáli alebo detskom ihrisku.",
-
-      "Hľadaj pri obecnom úrade alebo kultúrnom dome."
-
-    ],
-
-    factTitles: ["Redi radí: Číslo 150 a oheň", "Redi radí: Svätý Florián – patrón hasičov", "Eli radí: Číslo 155 a prvá pomoc", "Eli radí: Bezpečnosť pri športe", "Rocky radí: Vidieť a byť videný", "Rocky radí: Číslo 158 a linka 112"],
-
-    factBodies: [
-
-      "Vedel si, že hasičské auto vezie tisíce litrov vody? Číslo 150 si zapamätáš ľahko – nula na konci pripomína stočenú hadicu!",
-
-      "Vieš, kto je ochrancom všetkých hasičov? Je to svätý Florián! Často ho zobrazujú ako rímskeho vojaka s prilbou a zástavou, ktorý leje vodu z vedra na horiaci dom. Práve on chráni obce a ľudí pred ničivým ohňom.",
-
-      "Číslo 155 voláme, ak je niekto ťažko zranený. Päťka na konci pripomína invalidný vozík. Pri odretom kolene však najviac pomôže čistá voda a náplasť.",
-
-      "Pri bicyklovaní chráni prilba tvoj najcennejší poklad – hlavu. Nezabúdaj piť čistú vodu, aby ti nechýbala energia!",
-
-      "Reflexný prvok na taške ti v tme zachráni život! Vodič ťa zbadá z oveľa väčšej vzdialenosti. Cez cestu prechádzaj vždy po zebre.",
-
-      "Číslo 158 končí osmičkou, ktorá pripomína putá. V celej Európe funguje aj univerzálne číslo 112 pre všetky zložky naraz."
-
-    ]
-
-  },
-
-  hu: {
-
-    mainTitle: "IFJÚ MEGMENTŐ ÚTLEVÉL",
-
-    mainSub: "Községi nyomozós kaland",
-
-    tabPass: "🗺️ Útlevél",
-
-    tabGames: "🎮 Játékok",
-
-    trackerLbl: "Nyisd meg az összes állomást és gyűjtsd össze a szót!",
-
-    stWord: "Állomás",
-
-    btnUnlock: "Kód megadása a dobozról",
-
-    btnFact: "💡 Érdekesség",
-
-    unlockedTxt: "✓ Betű",
-
-    modalHdr: "Add meg a kódot a dobozról",
-
-    btnCancel: "Mégse",
-
-    btnOk: "Jóváhagy",
-
-    btnClose: "Megértettem",
-
-    wrongMsg: "Helytelen kód. Nézd meg jobban a dobozt!",
-
-    vicTitle: "MINDEN KÓD MEGTALÁLVA!",
-
-    vicDesc: "Sikeresen megfejtetted a rejtvényt és teljesítetted az útvonalat!",
-
-    vicBtn: "🎖️ Oklevél megnyitása",
-
-    dHdr: "IFJÚ MEGMENTŐ OKLEVÉL",
-
-    dSub: "Ezennel ünnepélyesen IFJÚ MEGMENTŐVÉ avatjuk",
-
-    dText: "aki sikeresen teljesítette a községi nyomozós mentőútvonalat, és kirakta a rejtvényt:",
-
-    dSecret: "B · Á · T · O · R · !",
-
-
-
-    mPxTitle: "Mentő Pexeso",
-
-    mPxDesc: "Találd meg az összes hős párt a legjobb idő alatt.",
-
-    mCallTitle: "Ki jön a segítségre?",
-
-    mCallDesc: "Teszteld tudásodat véletlenszerű helyzetekben.",
-
-    mGearTitle: "Mi tartozik a járműhöz?",
-
-    mGearDesc: "Pakold be a helyes felszerelést 5 szinten.",
-
-    mFireTitle: "Oltsd el a tüzet!",
-
-    mFireDesc: "Gyorsan oltsd el az összes lángot, mielőtt lejár az idő.",
-
-    mMazeTitle: "Vezesd a bevetést!",
-
-    mMazeDesc: "Irányítsd a tűzoltóautót a lángoló házhoz.",
-
-    backMenu: "⬅️ Vissza a játékokhoz",
-
-
-
-    pxTitle: "🎮 Mentő Pexeso",
-
-    pxRestart: "🔄 Új játék",
-
-    pxWin: "🎉 Nagyszerű! Megtaláltad az összes párt, időd: ",
-
-
-
-    gcTitle: "📞 Ki jön a segítségre?",
-
-    ggTitle: "🚐 Mi tartozik a járműhöz?",
-
-    gearNext: "Következő szint ➡️",
-
-    gfTitle: "🔥 Oltsd el a tüzet!",
-
-    fireStart: "▶️ Játék indítása",
-
-    gmTitle: "🚒 Vezesd a bevetést!",
-
-    mazeInstr: "Juttasd el a tűzoltóautót (🚒) a tűzhöz (🔥) az úton!",
-
-    mazeRestart: "🔄 Újra",
-
-
-
-    letters: ["B", "Á", "T", "O", "R", "!"],
-
-    heroes: ["Redi, a tűzoltó", "Redi, a tűzoltó", "Eli, a mentős", "Eli, a mentős", "Rocky, a rendőr", "Rocky, a rendőr"],
-
-    titles: ["Tűzoltó állomás #1", "Tűzoltó állomás #2", "Mentős állomás #1", "Mentős állomás #2", "Rendőrségi állomás #1", "Rendőrségi állomás #2"],
-
-    hints: [
-
-      "Keresd a tűzoltószertárnál vagy a parkban.",
-
-      "Keresd a Kálvária csendes, békés részén.",
-
-      "Keresd az orvosi rendelő vagy a gyógyszertár közelében.",
-
-      "Keresd a sportpályánál vagy a játszótérnél.",
-
-      "Keresd a biztonságos gyalogátkelőnél.",
-
-      "Keresd a községi hivatalnál vagy a kultúrháznál."
-
-    ],
-
-    factTitles: ["Redi tanácsa: A 150-es szám és a tűz", "Redi tanácsa: Szent Flórián, a tűzoltók védőszentje", "Eli tanácsa: A 155-ös szám", "Eli tanácsa: Bukósisak és víz", "Rocky tanácsa: Látni és látszani", "Rocky tanácsa: A 158-as és a 112-es szám"],
-
-    factBodies: [
-
-      "Tudtad, hogy a tűzoltóautó több ezer liter vizet szállít magával? A 150-es szám végén lévő nulla egy feltekert tömlőre emlékeztet!",
-
-      "Tudod, ki vigyáz a tűzoltókra és véd a tűzvésztől? Szent Flórián! Leggyakrabban római katonaként ábrázolják sisakban és zászlóval, amint egy dézsa vízzel épp tüzet olt.",
-
-      "A 155-öt akkor hívjuk, ha valaki súlyosan megsérült. Egy horzsolt térdnél viszont a tiszta víz és a sebtapasz a legjobb segítség.",
-
-      "Amikor biciklizel, a sisak a legféltettebb kincsedet – a fejedet védi. Mindig igyál elég vizet a mozgás közben!",
-
-      "Egy fényvisszaverő a táskádon a sötétben életet menthet! A sofőr jóval messzebbről észrevesz az úton.",
-
-      "A rendőrség 158-as száma a bilincsre emlékeztet. A 112-es közös segélyhívó pedig egész Európában elérhető."
-
-    ]
-
+function showMsg(title, text, icon, themeClass) {
+  var iconEl = document.getElementById("msg-icon");
+  var titleEl = document.getElementById("msg-title");
+  var textEl = document.getElementById("msg-text");
+  var btnEl = document.getElementById("msg-btn");
+  var boxEl = document.getElementById("msg-popup-box");
+  var modalEl = document.getElementById("msg-modal");
+
+  if (iconEl) iconEl.textContent = icon || "✨";
+  if (titleEl) titleEl.textContent = title || "";
+  if (textEl) textEl.textContent = text || "";
+  if (btnEl) btnEl.textContent = (typeof lang !== "undefined" && lang === "hu") ? "Folytatás" : "Pokračovať";
+  if (boxEl) {
+    boxEl.className = "popup";
+    if (themeClass) boxEl.classList.add(themeClass);
   }
-
-};
-
-
-
-var VALID_KEYS = [["H", "B"], ["R", "Á", "A"], ["D", "T"], ["I", "O", "Ó"], ["N", "R"], ["A", "!"]];
-
-var lang = "sk";
-
-var unlocked = [];
-
-var currentSt = 1;
-
-var fireTimer = null;
-
-
-
-try {
-
-  var sl = localStorage.getItem("pas_lang");
-
-  if (sl === "hu" || sl === "sk") lang = sl;
-
-  var su = localStorage.getItem("unlocked_stations");
-
-  if (su) unlocked = JSON.parse(su);
-
-} catch (e) {}
-
-
-
-function switchMainTab(tabName) {
-
-  var passView = document.getElementById("view-pass");
-
-  var gamesView = document.getElementById("view-games");
-
-  var passBtn = document.getElementById("tab-btn-pass");
-
-  var gamesBtn = document.getElementById("tab-btn-games");
-
-
-
-  if (tabName === "games") {
-
-    passView.style.display = "none";
-
-    gamesView.style.display = "block";
-
-    passBtn.className = "tab-btn";
-
-    gamesBtn.className = "tab-btn active";
-
-    closeGame();
-
-  } else {
-
-    passView.style.display = "block";
-
-    gamesView.style.display = "none";
-
-    passBtn.className = "tab-btn active";
-
-    gamesBtn.className = "tab-btn";
-
-  }
-
-}
-
-
-
-function switchLang(l) {
-
-  lang = l;
-
-  try { localStorage.setItem("pas_lang", l); } catch (e) {}
-
-  document.getElementById("btn-sk").className = "lang-btn" + (l === "sk" ? " active" : "");
-
-  document.getElementById("btn-hu").className = "lang-btn" + (l === "hu" ? " active" : "");
-
-  updateUI();
-
-}
-
-
-
-function updateUI() {
-
-  var d = DATA[lang];
-
-  document.getElementById("main-title").textContent = d.mainTitle;
-
-  document.getElementById("main-sub").textContent = d.mainSub;
-
-  document.getElementById("tab-btn-pass").textContent = d.tabPass;
-
-  document.getElementById("tab-btn-games").textContent = d.tabGames;
-
-  document.getElementById("tracker-lbl").textContent = d.trackerLbl;
-
-  document.getElementById("modal-hdr").textContent = d.modalHdr;
-
-  document.getElementById("btn-cancel").textContent = d.btnCancel;
-
-  document.getElementById("btn-ok").textContent = d.btnOk;
-
-  document.getElementById("msg-btn").textContent = d.btnClose;
-
-  document.getElementById("fact-close-btn").textContent = d.btnClose;
-
-  document.getElementById("vic-title").textContent = d.vicTitle;
-
-  document.getElementById("vic-desc").textContent = d.vicDesc;
-
-  document.getElementById("vic-btn").textContent = d.vicBtn;
-
-
-
-  document.getElementById("m-px-title").textContent = d.mPxTitle;
-
-  document.getElementById("m-px-desc").textContent = d.mPxDesc;
-
-  document.getElementById("m-call-title").textContent = d.mCallTitle;
-
-  document.getElementById("m-call-desc").textContent = d.mCallDesc;
-
-  document.getElementById("m-gear-title").textContent = d.mGearTitle;
-
-  document.getElementById("m-gear-desc").textContent = d.mGearDesc;
-
-  document.getElementById("m-fire-title").textContent = d.mFireTitle;
-
-  document.getElementById("m-fire-desc").textContent = d.mFireDesc;
-
-  document.getElementById("m-maze-title").textContent = d.mMazeTitle;
-
-  document.getElementById("m-maze-desc").textContent = d.mMazeDesc;
-
-
-
-  document.getElementById("b-menu-1").textContent = d.backMenu;
-
-  document.getElementById("b-menu-2").textContent = d.backMenu;
-
-  document.getElementById("b-menu-3").textContent = d.backMenu;
-
-  document.getElementById("b-menu-4").textContent = d.backMenu;
-
-  document.getElementById("b-menu-5").textContent = d.backMenu;
-
-
-
-  document.getElementById("gp-title").textContent = d.pxTitle;
-
-  document.getElementById("px-restart").textContent = d.pxRestart;
-
-  document.getElementById("gc-title").textContent = d.gcTitle;
-
-  document.getElementById("gg-title").textContent = d.ggTitle;
-
-  document.getElementById("gear-next-btn").textContent = d.gearNext;
-
-  document.getElementById("gf-title").textContent = d.gfTitle;
-
-  document.getElementById("fire-start-btn").textContent = d.fireStart;
-
-  document.getElementById("gm-title").textContent = d.gmTitle;
-
-  document.getElementById("maze-instruction").textContent = d.mazeInstr;
-
-  document.getElementById("maze-restart").textContent = d.mazeRestart;
-
-
-
-  for (var i = 0; i < 6; i++) {
-
-    var stNum = i + 1;
-
-    var isDone = unlocked.indexOf(stNum) !== -1;
-
-    var slotEl = document.getElementById("s" + i);
-
-    if (isDone) {
-
-      slotEl.textContent = d.letters[i];
-
-      slotEl.className = "slot done";
-
-    } else {
-
-      slotEl.textContent = "?";
-
-      slotEl.className = "slot";
-
-    }
-
-
-
-    document.getElementById("st-lbl-" + stNum).textContent = d.stWord + " #" + stNum;
-
-    document.getElementById("hero-" + stNum).textContent = d.heroes[i];
-
-    document.getElementById("title-" + stNum).textContent = d.titles[i];
-
-    document.getElementById("hint-" + stNum).textContent = d.hints[i];
-
-
-
-    var cardEl = document.getElementById("card-" + stNum);
-
-    var roleCls = (i < 2) ? "fire" : (i < 4 ? "med" : "pol");
-
-    cardEl.className = "card " + roleCls + (isDone ? " done-card" : "");
-
-
-
-    var actEl = document.getElementById("actions-" + stNum);
-
-    if (isDone) {
-
-      actEl.innerHTML = '<span class="unlocked-label">' + d.unlockedTxt + ' ' + d.letters[i] + '</span>' +
-
-                        '<button type="button" class="btn-fact" onclick="showFact(' + stNum + ')">' + d.btnFact + '</button>';
-
-    } else {
-
-      actEl.innerHTML = '<button type="button" class="btn-unlock" onclick="askCode(' + stNum + ')">' + d.btnUnlock + '</button>';
-
-    }
-
-  }
-
-
-
-  document.getElementById("victory-box").style.display = (unlocked.length >= 6) ? "block" : "none";
-
-}
-
-
-
-function showMsg(title, text, icon, theme) {
-
-  var box = document.getElementById("msg-popup-box");
-
-  box.className = "popup" + (theme ? " " + theme : "");
-
-  document.getElementById("msg-title").textContent = title;
-
-  document.getElementById("msg-text").textContent = text;
-
-  document.getElementById("msg-icon").textContent = icon || "✨";
-
-  document.getElementById("msg-modal").className = "overlay show";
-
-  if (theme === 'ok-theme') playSound('ok');
-
-  else if (theme === 'err-theme') playSound('err');
-
+  if (modalEl) modalEl.classList.add("show");
+  if (themeClass === "ok-theme") playSound('ok');
+  if (themeClass === "err-theme") playSound('err');
 }
 
 function closeMsgModal() {
-
-  document.getElementById("msg-modal").className = "overlay";
-
+  var modalEl = document.getElementById("msg-modal");
+  if (modalEl) modalEl.classList.remove("show");
 }
 
+var STATIONS = {
+  1: { code: "H", letter: "H" },
+  2: { code: "R", letter: "R" },
+  3: { code: "D", letter: "D" },
+  4: { code: "I", letter: "I" },
+  5: { code: "N", letter: "N" },
+  6: { code: "A", letter: "A" }
+};
 
+var DATA = {
+  sk: {
+    mainTitle: "PAS MLADÉHO ZÁCHRANÁRA",
+    mainSub: "Pátracia akcia v obci",
+    tabPass: "🗺️ Pátrací pas",
+    tabGames: "🎮 Záchranárske hry",
+    trackerLbl: "Odomkni všetky stanovištia a získaj tajničku!",
+    vicTitle: "VŠETKY KÓDY NÁJDENÉ!",
+    vicDesc: "Úspešne si odhalil tajničku a zvládol celú záchranársku trasu!",
+    vicBtn: "🎖️ Zobraziť diplom",
+    placeholderName: "Zadaj svoje meno",
+    unlockBtn: "Zadať kód z krabičky",
+    factBtn: "Zaujímavosť",
+    unlockedText: "ODOMKNUTÉ — Kód:",
+    btnReset: "Resetovať pas",
+    modalHdr: "Zadaj kód z krabičky",
+    btnCancel: "Zrušiť",
+    btnOk: "Potvrdiť",
+    factCloseBtn: "Rozumiem",
+    dHdr: "DIPLOM MLADÉHO ZÁCHRANÁRA",
+    dSub: "Týmto sa udeľuje titul MLADÝ ZÁCHRANÁR",
+    dText: "za úspešné zvládnutie celej záchranárskej trasy a vylúštenie tajničky:",
+    mPxTitle: "Záchranárske Pexeso",
+    mPxDesc: "Nájdi všetky páry hrdinov a symbolov na čas.",
+    mCallTitle: "Kto príde na pomoc?",
+    mCallDesc: "Otestuj sa v náhodných situáciách (5 náhodných otázok).",
+    mGearTitle: "Čo patrí do vozidla?",
+    mGearDesc: "Zbaľ správnu výbavu v 5 náhodných kolách pre rôzne autá.",
+    mFireTitle: "Uhas požiar!",
+    mFireDesc: "Rýchlo uhas plamienky predtým, než vyprší čas.",
+    mMazeTitle: "Naviguj zásah!",
+    mMazeDesc: "Preveď hasičské auto obcou k horiacemu domu.",
+    backMenu: "⬅️ Späť na hry",
+    gpTitle: "🎮 Záchranárske Pexeso",
+    pxRestart: "🔄 Nová hra",
+    gcTitle: "📞 Kto príde na pomoc?",
+    ggTitle: "🚐 Čo patrí do vozidla?",
+    gearNext: "Ďalšia úroveň ➡️",
+    gfTitle: "🔥 Uhas požiar!",
+    fireStartBtn: "▶️ Spustiť hru",
+    gmTitle: "🚒 Naviguj zásah!",
+    mazeInstruction: "Dostaň hasičské auto (🚒) k domu s ohňom (🔥) cez cestu!",
+    mazeRestart: "🔄 Reštartovať bludisko",
+    stations: {
+      1: { st: "Stanovište #1", hero: "Hasič Redi", title: "Hasičské stanovište #1", hint: "Hľadaj pri hasičskej zbrojnici alebo v parku.", factTitle: "Záchranná linka hasičov", factText: "Ak horí alebo hrozí nebezpečenstvo požiaru, volaj číslo 150 (alebo jednotné európske 112). Nikdy sa neschovávaj v skrini ani pod posteľou!" },
+      2: { st: "Stanovište #2", hero: "Hasič Redi", title: "Hasičské stanovište #2", hint: "Hľadaj na tichom mieste kalvárie, kde oddychujú pútnici.", factTitle: "Bezpečná evakuácia", factText: "Pri zadymení sa drž čo najbližšie pri zemi, kde je menej dymu a viac čerstvého vzduchu. Pred dverami si over, či nie sú horúce." },
+      3: { st: "Stanovište #3", hero: "Záchranárka Eli", title: "Záchranárske stanovište #1", hint: "Hľadaj pri zdravotnom stredisku alebo lekárni.", factTitle: "Záchranná zdravotná služba", factText: "Pri náhlom úraze či ohrození zdravia volaj 155. Jasne povedz, čo sa stalo, kde presne sa nachádzate a či je zranený pri vedomí." },
+      4: { st: "Stanovište #4", hero: "Záchranárka Eli", title: "Záchranárske stanovište #2", hint: "Hľadaj pri športovom areáli alebo detskom ihrisku.", factTitle: "Prvá pomoc pri odreninách", factText: "Menšiu ranu najskôr opláchni čistou vodou, vyčisti a prelep náplasťou. Pri silnom krvácaní pritlač na ranu čistú gázu alebo vreckovku." },
+      5: { st: "Stanovište #5", hero: "Policajt Rocky", title: "Policajné stanovište #1", hint: "Hľadaj pri bezpečnom priechode pre chodcov.", factTitle: "Bezpečný prechod cez cestu", factText: "Pred vstupom na vozovku sa vždy pozri vľavo, vpravo a znova vľavo. Počkaj, kým autá úplne zastavia, a nepoužívaj pri prechádzaní mobil ani slúchadlá." },
+      6: { st: "Stanovište #6", hero: "Policajt Rocky", title: "Policajné stanovište #2", hint: "Hľadaj pri obecnom úrade alebo kultúrnom dome.", factTitle: "Polícia a reflexné prvky", factText: "Políciu volaj na čísle 158. Za zníženej viditeľnosti alebo večer nos reflexný prvok, aby ťa vodiči videli na oveľa väčšiu vzdialenosť." }
+    }
+  },
+  hu: {
+    mainTitle: "IFJÚ MEGMENTŐ ÚTLEVÉL",
+    mainSub: "Keresőakció a faluban",
+    tabPass: "🗺️ Kereső útlevél",
+    tabGames: "🎮 Mentőjátékok",
+    trackerLbl: "Nyisd meg az összes állomást és fejtsd meg a titkos szót!",
+    vicTitle: "MINDEN KÓD MEGVAN!",
+    vicDesc: "Sikeresen megfejtetted a titkos szót és teljesítetted a teljes útvonalat!",
+    vicBtn: "🎖️ Oklevél megtekintése",
+    placeholderName: "Írd be a neved",
+    unlockBtn: "Kód beírása a dobozból",
+    factBtn: "Érdekesség",
+    unlockedText: "MEGNYITVA — Kód:",
+    btnReset: "Útlevél alaphelyzetbe",
+    modalHdr: "Írd be a kódot a dobozból",
+    btnCancel: "Mégse",
+    btnOk: "Megerősít",
+    factCloseBtn: "Értem",
+    dHdr: "IFJÚ MEGMENTŐ OKLEVÉL",
+    dSub: "Ezzel az IFJÚ MEGMENTŐ címet adományozzuk",
+    dText: "a teljes mentőútvonal sikeres teljesítéséért és a titkos szó megfejtéséért:",
+    mPxTitle: "Mentő Memóriajáték",
+    mPxDesc: "Találd meg a hősök és szimbólumok párjait időre.",
+    mCallTitle: "Ki jön segítségre?",
+    mCallDesc: "Teszteld magad véletlenszerű helyzetekben (5 véletlenszerű kérdés).",
+    mGearTitle: "Mi való a járműbe?",
+    mGearDesc: "Pakold be a helyes felszerelést 5 véletlenszerű körben.",
+    mFireTitle: "Oltsd el a tüzet!",
+    mFireDesc: "Oltsd el a lángokat, mielőtt lejár az idő!",
+    mMazeTitle: "Irányítsd a bevetést!",
+    mMazeDesc: "Vezesd a tűzoltóautót a falun át a lángoló házhoz!",
+    backMenu: "⬅️ Vissza a játékokhoz",
+    gpTitle: "🎮 Mentő Memóriajáték",
+    pxRestart: "🔄 Új játék",
+    gcTitle: "📞 Ki jön segítségre?",
+    ggTitle: "🚐 Mi való a járműbe?",
+    gearNext: "Következő szint ➡️",
+    gfTitle: "🔥 Oltsd el a tüzet!",
+    fireStartBtn: "▶️ Játék indítása",
+    gmTitle: "🚒 Irányítsd a bevetést!",
+    mazeInstruction: "Juttasd el a tűzoltóautót (🚒) az égő házhoz (🔥) az úton át!",
+    mazeRestart: "🔄 Útvesztő újrakezdése",
+    stations: {
+      1: { st: "#1. állomás", hero: "Redi tűzoltó", title: "Tűzoltó állomás #1", hint: "Keresd a tűzoltószertárnál vagy a parkban.", factTitle: "Tűzoltó segélyhívó", factText: "Ha tűz van vagy tűzveszély fenyeget, hívd a 150-es (vagy az egységes európai 112-es) számot. Soha ne bújj el szekrényben vagy ágy alatt!" },
+      2: { st: "#2. állomás", hero: "Redi tűzoltó", title: "Tűzoltó állomás #2", hint: "Keresd a kálvária csendes pihenőhelyén.", factTitle: "Biztonságos menekülés", factText: "Füst esetén maradj minél közelebb a padlóhoz, ahol tisztább a levegő. Az ajtót óvatosan ellenőrizd, nem forró-e." },
+      3: { st: "#3. állomás", hero: "Eli mentős", title: "Mentő állomás #1", hint: "Keresd az egészségügyi központnál vagy a gyógyszertárnál.", factTitle: "Mentőszolgálat", factText: "Hirtelen baleset vagy egészségügyi vészhelyzet esetén hívd a 155-öt. Mondd el pontosan, mi történt, hol vagytok, és eszméleténél van-e a sérült." },
+      4: { st: "#4. állomás", hero: "Eli mentős", title: "Mentő állomás #2", hint: "Keresd a sportpályánál vagy a játszótéren.", factTitle: "Elsősegély horzsolásnál", factText: "A kisebb sebet először öblítsd le tiszta vízzel, tisztítsd meg és ragaszd le sebtapasszal. Erősebb vérzésnél nyomj rá tiszta gézt." },
+      5: { st: "#5. állomás", hero: "Rocky rendőr", title: "Rendőr állomás #1", hint: "Keresd a biztonságos gyalogátkelőhelynél.", factTitle: "Biztonságos átkelés", factText: "Lépés előtt mindig nézz balra, jobbra, majd újra balra. Várd meg, míg az autók teljesen megállnak, és ne telefonozz vagy hallgass zenét átkelés közben." },
+      6: { st: "#6. állomás", hero: "Rocky rendőr", title: "Rendőr állomás #2", hint: "Keresd a községházánál vagy a kultúrháznál.", factTitle: "Rendőrség és láthatóság", factText: "A rendőrséget a 158-as számon hívhatod. Rossz látási viszonyok között vagy este viselj fényvisszaverő elemet, hogy messziről észrevegyenek." }
+    }
+  }
+};
 
-function askCode(n) {
+var lang = localStorage.getItem("zachranari_lang") || "sk";
+var unlocked = JSON.parse(localStorage.getItem("zachranari_unlocked") || "[]");
+var currentStation = null;
 
-  currentSt = n;
-
-  document.getElementById("code-field").value = "";
-
-  document.getElementById("code-modal").className = "overlay show";
-
-  document.getElementById("code-field").focus();
-
+function saveProgress() {
+  localStorage.setItem("zachranari_unlocked", JSON.stringify(unlocked));
 }
 
+function switchLang(newLang) {
+  lang = newLang;
+  localStorage.setItem("zachranari_lang", lang);
 
+  var btnSk = document.getElementById("btn-sk");
+  var btnHu = document.getElementById("btn-hu");
+  if (btnSk) btnSk.classList.toggle("active", lang === "sk");
+  if (btnHu) btnHu.classList.toggle("active", lang === "hu");
 
-function closeCodeModal() { document.getElementById("code-modal").className = "overlay"; }
+  var d = DATA[lang];
+  var setText = function(id, val) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = val;
+  };
 
+  setText("main-title", d.mainTitle);
+  setText("main-sub", d.mainSub);
+  setText("tab-btn-pass", d.tabPass);
+  setText("tab-btn-games", d.tabGames);
+  setText("tracker-lbl", d.trackerLbl);
+  setText("vic-title", d.vicTitle);
+  setText("vic-desc", d.vicDesc);
+  setText("vic-btn", d.vicBtn);
+  setText("btn-reset", d.btnReset);
+  setText("modal-hdr", d.modalHdr);
+  setText("btn-cancel", d.btnCancel);
+  setText("btn-ok", d.btnOk);
+  setText("fact-close-btn", d.factCloseBtn);
+  setText("d-hdr", d.dHdr);
+  setText("d-sub", d.dSub);
+  setText("d-text", d.dText);
 
+  setText("m-px-title", d.mPxTitle);
+  setText("m-px-desc", d.mPxDesc);
+  setText("m-call-title", d.mCallTitle);
+  setText("m-call-desc", d.mCallDesc);
+  setText("m-gear-title", d.mGearTitle);
+  setText("m-gear-desc", d.mGearDesc);
+  setText("m-fire-title", d.mFireTitle);
+  setText("m-fire-desc", d.mFireDesc);
+  setText("m-maze-title", d.mMazeTitle);
+  setText("m-maze-desc", d.mMazeDesc);
+
+  setText("b-menu-1", d.backMenu);
+  setText("b-menu-2", d.backMenu);
+  setText("b-menu-3", d.backMenu);
+  setText("b-menu-4", d.backMenu);
+  setText("b-menu-5", d.backMenu);
+  setText("gp-title", d.gpTitle);
+  setText("px-restart", d.pxRestart);
+  setText("gc-title", d.gcTitle);
+  setText("gg-title", d.ggTitle);
+  setText("gf-title", d.gfTitle);
+  setText("fire-start-btn", d.fireStartBtn);
+  setText("gm-title", d.gmTitle);
+  setText("maze-instruction", d.mazeInstruction);
+  setText("maze-restart", d.mazeRestart);
+
+  var kidInput = document.getElementById("kid-name");
+  if (kidInput) kidInput.placeholder = d.placeholderName;
+
+  for (var i = 1; i <= 6; i++) {
+    var stData = d.stations[i];
+    setText("st-lbl-" + i, stData.st);
+    setText("hero-" + i, stData.hero);
+    setText("title-" + i, stData.title);
+    setText("hint-" + i, stData.hint);
+  }
+
+  renderPassState();
+
+  var callGame = document.getElementById("game-call");
+  if (callGame && callGame.style.display === "block") initCallGame();
+
+  var gearGame = document.getElementById("game-gear");
+  if (gearGame && gearGame.style.display === "block" && gearSessionLevels.length) loadGearLevel();
+}
+
+function renderPassState() {
+  var d = DATA[lang];
+  for (var i = 0; i < 6; i++) {
+    var slot = document.getElementById("s" + i);
+    var stNum = i + 1;
+    var isDone = unlocked.indexOf(stNum) !== -1;
+    if (slot) {
+      if (isDone) {
+        slot.textContent = STATIONS[stNum].letter;
+        slot.classList.add("done");
+      } else {
+        slot.textContent = "?";
+        slot.classList.remove("done");
+      }
+    }
+
+    var card = document.getElementById("card-" + stNum);
+    var actions = document.getElementById("actions-" + stNum);
+    if (card && actions) {
+      card.classList.toggle("done-card", isDone);
+      if (isDone) {
+        actions.innerHTML =
+          '<span class="unlocked-label">✓ ' + d.unlockedText + ' ' + STATIONS[stNum].code + '</span>' +
+          '<button type="button" class="btn-fact" onclick="showFact(' + stNum + ')">💡 ' + d.factBtn + '</button>';
+      } else {
+        actions.innerHTML =
+          '<button type="button" class="btn-unlock" onclick="askCode(' + stNum + ')">' + d.unlockBtn + '</button>' +
+          '<button type="button" class="btn-fact" onclick="showFact(' + stNum + ')">💡 ' + d.factBtn + '</button>';
+      }
+    }
+  }
+
+  var vicBox = document.getElementById("victory-box");
+  if (vicBox) {
+    vicBox.style.display = (unlocked.length === 6) ? "block" : "none";
+  }
+}
+
+function askCode(stNum) {
+  currentStation = stNum;
+  var inp = document.getElementById("code-field");
+  if (inp) inp.value = "";
+  var modal = document.getElementById("code-modal");
+  if (modal) modal.classList.add("show");
+  setTimeout(function() {
+    if (inp) inp.focus();
+  }, 50);
+}
+
+function closeCodeModal() {
+  var modal = document.getElementById("code-modal");
+  if (modal) modal.classList.remove("show");
+  currentStation = null;
+}
 
 function checkCode() {
+  if (!currentStation) return;
+  var inp = document.getElementById("code-field");
+  var val = (inp ? inp.value : "").trim().toUpperCase();
+  var expected = STATIONS[currentStation].code;
 
-  var val = document.getElementById("code-field").value.replace(/\s+/g, "").toUpperCase();
-
-  var allowed = VALID_KEYS[currentSt - 1];
-
-  if (allowed.indexOf(val) !== -1) {
-
-    if (unlocked.indexOf(currentSt) === -1) {
-
-      unlocked.push(currentSt);
-
-      try { localStorage.setItem("unlocked_stations", JSON.stringify(unlocked)); } catch (e) {}
-
+  if (val === expected) {
+    if (unlocked.indexOf(currentStation) === -1) {
+      unlocked.push(currentStation);
+      saveProgress();
     }
-
+    var stFactNum = currentStation;
     closeCodeModal();
-
-    updateUI();
-
-    showFact(currentSt);
-
-    playSound('ok');
-
+    renderPassState();
+    showMsg(
+      lang === "hu" ? "Sikerült!" : "Výborne!",
+      lang === "hu"
+        ? "Kód elfogadva! Megszerezted a(z) " + expected + " betűt."
+        : "Kód je správny! Získal si písmeno " + expected + ".",
+      "🎉",
+      "ok-theme"
+    );
+    setTimeout(function() {
+      showFact(stFactNum);
+    }, 350);
   } else {
-
-    showMsg(lang === "hu" ? "Helytelen kód!" : "Nesprávny kód!", DATA[lang].wrongMsg, "❌", "err-theme");
-
+    showMsg(
+      lang === "hu" ? "Hibás kód!" : "Nesprávny kód!",
+      lang === "hu"
+        ? "Ez a kód nem egyezik a dobozon lévő betűvel. Próbáld újra!"
+        : "Tento kód nesedí s písmenom na stanovišti. Skús to znova!",
+      "❌",
+      "err-theme"
+    );
   }
-
 }
 
+function showFact(stNum) {
+  var stData = DATA[lang].stations[stNum];
+  if (!stData) return;
+  var icoMap = { 1: "🚒", 2: "🧯", 3: "🚑", 4: "🩹", 5: "🚓", 6: "🚨" };
+  var icoEl = document.getElementById("fact-ico");
+  var hdrEl = document.getElementById("fact-hdr");
+  var bodyEl = document.getElementById("fact-body");
+  var modalEl = document.getElementById("fact-modal");
 
-
-function showFact(n) {
-
-  var d = DATA[lang];
-
-  var idx = n - 1;
-
-  var ico = (idx < 2) ? "🔥" : (idx < 4 ? "🚑" : "🚓");
-
-  document.getElementById("fact-ico").textContent = ico;
-
-  document.getElementById("fact-hdr").textContent = d.factTitles[idx];
-
-  document.getElementById("fact-body").textContent = d.factBodies[idx];
-
-  document.getElementById("fact-modal").className = "overlay show";
-
+  if (icoEl) icoEl.textContent = icoMap[stNum] || "💡";
+  if (hdrEl) hdrEl.textContent = stData.factTitle;
+  if (bodyEl) bodyEl.textContent = stData.factText;
+  if (modalEl) modalEl.classList.add("show");
 }
 
-
-
-function closeFactModal() { document.getElementById("fact-modal").className = "overlay"; }
-
-
-
-function openDiploma() {
-
-  var d = DATA[lang];
-
-  var nameVal = document.getElementById("kid-name").value.replace(/^\s+|\s+$/g, "");
-
-  document.getElementById("d-hdr").textContent = d.dHdr;
-
-  document.getElementById("d-sub").textContent = d.dSub;
-
-  document.getElementById("d-text").textContent = d.dText;
-
-  document.getElementById("d-secret").textContent = d.dSecret;
-
-  document.getElementById("d-kid").textContent = nameVal || (lang === "hu" ? "Ifjú Hős" : "Mladý Hrdina");
-
-  document.getElementById("dip-modal").className = "overlay show";
-
-  playSound('ok');
-
+function closeFactModal() {
+  var modalEl = document.getElementById("fact-modal");
+  if (modalEl) modalEl.classList.remove("show");
 }
-
-
-
-function closeDiploma() { document.getElementById("dip-modal").className = "overlay"; }
-
-
 
 function resetProgress() {
-
-  if (confirm(lang === "hu" ? "Biztosan törölni szeretnéd az eddigi haladást?" : "Naozaj chceš vymazať doterajší postup a začať odznova?")) {
-
-    unlocked = [];
-
-    try { localStorage.removeItem("unlocked_stations"); } catch (e) {}
-
-    updateUI();
-
-  }
-
+  unlocked = [];
+  saveProgress();
+  renderPassState();
 }
 
+function openDiploma() {
+  var nameInput = document.getElementById("kid-name");
+  var rawName = nameInput ? nameInput.value.trim() : "";
+  var fallbackName = (lang === "hu") ? "Ifjú Hős" : "Mladý Hrdina";
+  var dKid = document.getElementById("d-kid");
+  if (dKid) dKid.textContent = rawName || fallbackName;
 
-
-function checkQR() {
-
-  var q = window.location.search.substring(1);
-
-  if (!q) return;
-
-  var parts = q.split("&");
-
-  for (var i = 0; i < parts.length; i++) {
-
-    var kv = parts[i].split("=");
-
-    if (kv[0] === "stamp") {
-
-      var num = parseInt(kv[1], 10);
-
-      if (num >= 1 && num <= 6) {
-
-        if (unlocked.indexOf(num) === -1) {
-
-          unlocked.push(num);
-
-          try { localStorage.setItem("unlocked_stations", JSON.stringify(unlocked)); } catch (e) {}
-
-        }
-
-        switchMainTab("pass");
-
-        updateUI();
-
-        showFact(num);
-
-      }
-
-    }
-
+  var dipModal = document.getElementById("dip-modal");
+  if (dipModal) {
+    dipModal.classList.add("show");
+    playSound('win');
   }
-
 }
 
+function closeDiploma() {
+  var dipModal = document.getElementById("dip-modal");
+  if (dipModal) dipModal.classList.remove("show");
+}
 
+/* HLAVNÉ ZÁLOŽKY A HRY */
+var pxTimer = null, pxSeconds = 0, pxMoves = 0, pxFlipped = [], pxMatched = 0, pxLock = false;
+var fireTimer = null;
 
-/* ROZCESTNÍK HIER */
+function stopActiveGameTimers() {
+  if (pxTimer) {
+    clearInterval(pxTimer);
+    pxTimer = null;
+  }
+  if (fireTimer) {
+    clearInterval(fireTimer);
+    fireTimer = null;
+  }
+}
+
+function switchMainTab(tab) {
+  var tabPass = document.getElementById("tab-btn-pass");
+  var tabGames = document.getElementById("tab-btn-games");
+  var viewPass = document.getElementById("view-pass");
+  var viewGames = document.getElementById("view-games");
+
+  if (tab === "pass") {
+    stopActiveGameTimers();
+    if (tabPass) tabPass.classList.add("active");
+    if (tabGames) tabGames.classList.remove("active");
+    if (viewPass) viewPass.style.display = "block";
+    if (viewGames) viewGames.style.display = "none";
+  } else {
+    if (tabPass) tabPass.classList.remove("active");
+    if (tabGames) tabGames.classList.add("active");
+    if (viewPass) viewPass.style.display = "none";
+    if (viewGames) viewGames.style.display = "block";
+    closeGame();
+  }
+}
 
 function openGame(gameName) {
+  stopActiveGameTimers();
 
-  document.getElementById("games-menu").style.display = "none";
+  var menu = document.getElementById("games-menu");
+  if (menu) menu.style.display = "none";
 
-  document.getElementById("game-pexeso").style.display = "none";
-
-  document.getElementById("game-call").style.display = "none";
-
-  document.getElementById("game-gear").style.display = "none";
-
-  document.getElementById("game-fire").style.display = "none";
-
-  document.getElementById("game-maze").style.display = "none";
-
-
+  var ids = ["game-pexeso", "game-call", "game-gear", "game-fire", "game-maze"];
+  for (var i = 0; i < ids.length; i++) {
+    var el = document.getElementById(ids[i]);
+    if (el) el.style.display = "none";
+  }
 
   if (gameName === "pexeso") {
-
-    document.getElementById("game-pexeso").style.display = "block";
-
+    var gPx = document.getElementById("game-pexeso");
+    if (gPx) gPx.style.display = "block";
     initPexeso();
-
   } else if (gameName === "call") {
-
-    document.getElementById("game-call").style.display = "block";
-
+    var gCall = document.getElementById("game-call");
+    if (gCall) gCall.style.display = "block";
     initCallGame();
-
   } else if (gameName === "gear") {
-
-    document.getElementById("game-gear").style.display = "block";
-
+    var gGear = document.getElementById("game-gear");
+    if (gGear) gGear.style.display = "block";
     initGearGame();
-
   } else if (gameName === "fire") {
-
-    document.getElementById("game-fire").style.display = "block";
-
+    var gFire = document.getElementById("game-fire");
+    if (gFire) gFire.style.display = "block";
+    initFireGame();
   } else if (gameName === "maze") {
-
-    document.getElementById("game-maze").style.display = "block";
-
+    var gMaze = document.getElementById("game-maze");
+    if (gMaze) gMaze.style.display = "block";
     initMazeGame();
-
   }
-
 }
-
-
 
 function closeGame() {
-
-  if (fireTimer) clearInterval(fireTimer);
-
-  document.getElementById("games-menu").style.display = "grid";
-
-  document.getElementById("game-pexeso").style.display = "none";
-
-  document.getElementById("game-call").style.display = "none";
-
-  document.getElementById("game-gear").style.display = "none";
-
-  document.getElementById("game-fire").style.display = "none";
-
-  document.getElementById("game-maze").style.display = "none";
-
+  stopActiveGameTimers();
+  var ids = ["game-pexeso", "game-call", "game-gear", "game-fire", "game-maze"];
+  for (var i = 0; i < ids.length; i++) {
+    var el = document.getElementById(ids[i]);
+    if (el) el.style.display = "none";
+  }
+  var menu = document.getElementById("games-menu");
+  if (menu) menu.style.display = "grid";
 }
-
-
 
 /* 1. PEXESO */
-
-var PX_ITEMS = [
-
-  { id: "redi", html: '<img src="Redi.png" alt="Redi" loading="lazy" decoding="async">' },
-
-  { id: "eli",  html: '<img src="ELI.png" alt="Eli" loading="lazy" decoding="async">' },
-
-  { id: "rocky",html: '<img src="Rocky.png" alt="Rocky" loading="lazy" decoding="async">' },
-
-  { id: "dhz",  html: '<img src="DHZ.png" alt="DHZ" loading="lazy" decoding="async">' },
-
-  { id: "fire", html: '🚒' },
-
-  { id: "med",  html: '🚑' }
-
+var PEXESO_PAIRS = [
+  { key: "redi", type: "img", src: "Redi.png", alt: "Redi" },
+  { key: "eli", type: "img", src: "ELI.png", alt: "Eli" },
+  { key: "rocky", type: "img", src: "Rocky.png", alt: "Rocky" },
+  { key: "fire", type: "emoji", val: "🚒" },
+  { key: "med", type: "emoji", val: "🚑" },
+  { key: "pol", type: "emoji", val: "🚓" }
 ];
 
-var pxDeck = [], pxFirst = null, pxSecond = null, pxLock = false, pxMatches = 0, pxMoves = 0, pxSeconds = 0, pxTimer = null, pxStarted = false;
-
-
-
-function updateBestDisplay() {
-
-  try {
-
-    var b = localStorage.getItem("px_best_time");
-
-    document.getElementById("px-best").textContent = b ? (b + "s") : "--";
-
-  } catch (e) {}
-
-}
-
-
-
 function initPexeso() {
+  stopActiveGameTimers();
+  pxSeconds = 0;
+  pxMoves = 0;
+  pxMatched = 0;
+  pxFlipped = [];
+  pxLock = false;
 
-  if (pxTimer) clearInterval(pxTimer);
-
-  pxTimer = null; pxStarted = false; pxSeconds = 0; pxMoves = 0; pxMatches = 0; pxFirst = null; pxSecond = null; pxLock = false;
-
-  document.getElementById("px-time").textContent = "0";
-
-  document.getElementById("px-moves").textContent = "0";
-
-  document.getElementById("px-win").style.display = "none";
-
-  updateBestDisplay();
-
-
-
-  pxDeck = [];
-
-  for (var i = 0; i < PX_ITEMS.length; i++) { pxDeck.push(PX_ITEMS[i]); pxDeck.push(PX_ITEMS[i]); }
-
-  for (var j = pxDeck.length - 1; j > 0; j--) {
-
-    var r = Math.floor(Math.random() * (j + 1));
-
-    var tmp = pxDeck[j]; pxDeck[j] = pxDeck[r]; pxDeck[r] = tmp;
-
-  }
-
-
-
+  var tEl = document.getElementById("px-time");
+  var mEl = document.getElementById("px-moves");
+  var bEl = document.getElementById("px-best");
+  var winEl = document.getElementById("px-win");
   var grid = document.getElementById("px-grid");
 
+  if (tEl) tEl.textContent = "0";
+  if (mEl) mEl.textContent = "0";
+  if (winEl) winEl.style.display = "none";
+
+  var best = localStorage.getItem("zachranari_px_best");
+  if (bEl) bEl.textContent = best ? (best + "s") : "--";
+
+  var deck = [];
+  for (var i = 0; i < PEXESO_PAIRS.length; i++) {
+    deck.push({ key: PEXESO_PAIRS[i].key, data: PEXESO_PAIRS[i] });
+    deck.push({ key: PEXESO_PAIRS[i].key, data: PEXESO_PAIRS[i] });
+  }
+  deck.sort(function() { return 0.5 - Math.random(); });
+
+  if (!grid) return;
   grid.innerHTML = "";
 
-  for (var k = 0; k < pxDeck.length; k++) {
+  for (var j = 0; j < deck.length; j++) {
+    (function(cardObj) {
+      var card = document.createElement("div");
+      card.className = "p-card";
+      card.textContent = "❓";
+      card.onclick = function() {
+        if (pxLock || card.classList.contains("flipped") || card.classList.contains("matched")) return;
+        card.classList.add("flipped");
+        if (cardObj.data.type === "img") {
+          card.innerHTML = '<img src="' + cardObj.data.src + '" alt="' + cardObj.data.alt + '">';
+        } else {
+          card.textContent = cardObj.data.val;
+        }
+        pxFlipped.push({ el: card, key: cardObj.key });
 
-    var cell = document.createElement("div");
+        if (pxFlipped.length === 2) {
+          pxMoves++;
+          if (mEl) mEl.textContent = pxMoves;
+          pxLock = true;
 
-    cell.className = "p-card";
+          var first = pxFlipped[0];
+          var second = pxFlipped[1];
+          if (first.key === second.key) {
+            first.el.classList.add("matched");
+            second.el.classList.add("matched");
+            pxMatched++;
+            pxFlipped = [];
+            pxLock = false;
+            playSound('ok');
 
-    cell.setAttribute("data-idx", k);
-
-    cell.innerHTML = "❓";
-
-    cell.onclick = (function(c) { return function() { flipCard(c); }; })(cell);
-
-    grid.appendChild(cell);
-
+            if (pxMatched === PEXESO_PAIRS.length) {
+              stopActiveGameTimers();
+              playSound('win');
+              var prevBest = parseInt(localStorage.getItem("zachranari_px_best") || "999999", 10);
+              if (pxSeconds < prevBest) {
+                localStorage.setItem("zachranari_px_best", String(pxSeconds));
+                if (bEl) bEl.textContent = pxSeconds + "s";
+              }
+              if (winEl) {
+                winEl.style.display = "block";
+                winEl.textContent = (lang === "hu")
+                  ? ("🏆 Szép munka! Idő: " + pxSeconds + " mp, lépések: " + pxMoves)
+                  : ("🏆 Výborne! Čas: " + pxSeconds + " s, ťahy: " + pxMoves);
+              }
+            }
+          } else {
+            playSound('err');
+            setTimeout(function() {
+              first.el.classList.remove("flipped");
+              second.el.classList.remove("flipped");
+              first.el.textContent = "❓";
+              second.el.textContent = "❓";
+              pxFlipped = [];
+              pxLock = false;
+            }, 650);
+          }
+        }
+      };
+      grid.appendChild(card);
+    })(deck[j]);
   }
 
+  pxTimer = setInterval(function() {
+    pxSeconds++;
+    if (tEl) tEl.textContent = pxSeconds;
+  }, 1000);
 }
 
+/* 2. KVÍZ: KTO PRÍDE NA POMOC? (NÁHODNE 5 OTÁZOK ZO ZÁSOBY 20) */
+var CALL_POOL_SK = [
+  { q: "🔥 Horí lístie a suchá tráva v parku!", ans: [ {t: "150 - Hasiči", correct: true}, {t: "155 - Záchranári", correct: false}, {t: "158 - Polícia", correct: false} ] },
+  { q: "🚑 Kamarát spadol z bicykla a silno mu krváca koleno!", ans: [ {t: "150 - Hasiči", correct: false}, {t: "155 - Záchranári", correct: true}, {t: "158 - Polícia", correct: false} ] },
+  { q: "🚨 Niekto ti chce ukradnúť bicykel pred obchodom!", ans: [ {t: "150 - Hasiči", correct: false}, {t: "155 - Záchranári", correct: false}, {t: "158 - Polícia", correct: true} ] },
+  { q: "🏠 Z komína domu sa valí čierny dym a šľahajú plamene!", ans: [ {t: "150 - Hasiči", correct: true}, {t: "155 - Záchranári", correct: false}, {t: "158 - Polícia", correct: false} ] },
+  { q: "🏥 Staršia pani na ulici odpadla a nereaguje!", ans: [ {t: "150 - Hasiči", correct: false}, {t: "155 - Záchranári", correct: true}, {t: "158 - Polícia", correct: false} ] },
+  { q: "🚒 Ktoré telefónne číslo patrí hasičom?", ans: [ {t: "150", correct: true}, {t: "155", correct: false}, {t: "158", correct: false} ] },
+  { q: "⚡ Po búrke spadol elektrický stĺp a na ceste iskria káble:", ans: [ {t: "150 - Hasiči", correct: true}, {t: "155 - Záchranári", correct: false}, {t: "158 - Polícia", correct: false} ] },
+  { q: "🚗 Na križovatke niekto poškodil dopravnú značku a ušiel:", ans: [ {t: "150 - Hasiči", correct: false}, {t: "155 - Záchranári", correct: false}, {t: "158 - Polícia", correct: true} ] },
+  { q: "🐝 Dieťa uštipol sršeň a začína sa mu ťažko dýchať:", ans: [ {t: "150 - Hasiči", correct: false}, {t: "155 - Záchranári", correct: true}, {t: "158 - Polícia", correct: false} ] },
+  { q: "🌍 Univerzálne číslo pre všetky záchranné zložky v Európe je:", ans: [ {t: "112", correct: true}, {t: "150", correct: false}, {t: "155", correct: false} ] },
+  { q: "🌊 V potoku stúpla voda a hrozí zatopenie pivnice:", ans: [ {t: "150 - Hasiči", correct: true}, {t: "155 - Záchranári", correct: false}, {t: "158 - Polícia", correct: false} ] },
+  { q: "🐈 Mačička uviazla vysoko na strome a nevie zliezť:", ans: [ {t: "150 - Hasiči", correct: true}, {t: "155 - Záchranári", correct: false}, {t: "158 - Polícia", correct: false} ] },
+  { q: "🎒 Niekto v autobuse zabudol cudzí zatvorený kufrík:", ans: [ {t: "150 - Hasiči", correct: false}, {t: "155 - Záchranári", correct: false}, {t: "158 - Polícia", correct: true} ] },
+  { q: "🧪 Doma našiel malý súrodenec neznámu fľaštičku a napil sa z nej:", ans: [ {t: "150 - Hasiči", correct: false}, {t: "155 - Záchranári", correct: true}, {t: "158 - Polícia", correct: false} ] },
+  { q: "🔥 Pri grilovaní chytila od iskry celá záhradná altánka:", ans: [ {t: "150 - Hasiči", correct: true}, {t: "155 - Záchranári", correct: false}, {t: "158 - Polícia", correct: false} ] },
+  { q: "🏔️ Turista sa stratil v lese a zapadlo slnko:", ans: [ {t: "150 - Hasiči", correct: false}, {t: "155 - Záchranári", correct: false}, {t: "158 - Polícia", correct: true} ] },
+  { q: "🚲 Na ceste zrazilo auto divoké zviera a je zranené:", ans: [ {t: "150 - Hasiči", correct: false}, {t: "155 - Záchranári", correct: false}, {t: "158 - Polícia", correct: true} ] },
+  { q: "🏊‍♂️ Pri jazere volá niekto o pomoc, lebo nevládze plávať:", ans: [ {t: "150 - Hasiči", correct: true}, {t: "155 - Záchranári", correct: true}, {t: "158 - Polícia", correct: false} ] },
+  { q: "💨 V dome je cítiť silný zápach plynu:", ans: [ {t: "150 - Hasiči", correct: true}, {t: "155 - Záchranári", correct: false}, {t: "158 - Polícia", correct: false} ] },
+  { q: "🩹 Doma sa porežeš pri krájaní chleba a krv neprestáva tečieť:", ans: [ {t: "150 - Hasiči", correct: false}, {t: "155 - Záchranári", correct: true}, {t: "158 - Polícia", correct: false} ] }
+];
 
+var CALL_POOL_HU = [
+  { q: "🔥 Tűz van a parkban, ég a száraz fű!", ans: [ {t: "150 - Tűzoltók", correct: true}, {t: "155 - Mentők", correct: false}, {t: "158 - Rendőrség", correct: false} ] },
+  { q: "🚑 A barátod leesett a bicikliről és erősen vérzik a térde!", ans: [ {t: "150 - Tűzoltók", correct: false}, {t: "155 - Mentők", correct: true}, {t: "158 - Rendőrség", correct: false} ] },
+  { q: "🚨 Valaki el akarja lopni a kerékpárodat a bolt elől!", ans: [ {t: "150 - Tűzoltók", correct: false}, {t: "155 - Mentők", correct: false}, {t: "158 - Rendőrség", correct: true} ] },
+  { q: "🏠 Fekete füst és lángok csapnak ki a ház tetejéből!", ans: [ {t: "150 - Tűzoltók", correct: true}, {t: "155 - Mentők", correct: false}, {t: "158 - Rendőrség", correct: false} ] },
+  { q: "🏥 Egy néni rosszul lett az utcán és eszméletét vesztette!", ans: [ {t: "150 - Tűzoltók", correct: false}, {t: "155 - Mentők", correct: true}, {t: "158 - Rendőrség", correct: false} ] },
+  { q: "🚒 Melyik a tűzoltók segélyhívó száma?", ans: [ {t: "150", correct: true}, {t: "155", correct: false}, {t: "158", correct: false} ] },
+  { q: "⚡ Leszakadt egy villanyoszlop és szikráznak a vezetékek:", ans: [ {t: "150 - Tűzoltók", correct: true}, {t: "155 - Mentők", correct: false}, {t: "158 - Rendőrség", correct: false} ] },
+  { q: "🚗 Valaki megrongálta a közlekedési táblát és elhajtott:", ans: [ {t: "150 - Tűzoltók", correct: false}, {t: "155 - Mentők", correct: false}, {t: "158 - Rendőrség", correct: true} ] },
+  { q: "🐝 Darázscsípés miatt fulladni kezdett egy gyermek:", ans: [ {t: "150 - Tűzoltók", correct: false}, {t: "155 - Mentők", correct: true}, {t: "158 - Rendőrség", correct: false} ] },
+  { q: "🌍 Az összes segélyszervezetet hívó közös európai szám:", ans: [ {t: "112", correct: true}, {t: "150", correct: false}, {t: "155", correct: false} ] },
+  { q: "🌊 Megáradt a patak és veszélyezteti a pincéket:", ans: [ {t: "150 - Tűzoltók", correct: true}, {t: "155 - Mentők", correct: false}, {t: "158 - Rendőrség", correct: false} ] },
+  { q: "🐈 Egy kismacska felmászott egy magas fára és nem tud lejönni:", ans: [ {t: "150 - Tűzoltók", correct: true}, {t: "155 - Mentők", correct: false}, {t: "158 - Rendőrség", correct: false} ] },
+  { q: "🎒 Valaki gyanús csomagot hagyott a buszmegállóban:", ans: [ {t: "150 - Tűzoltók", correct: false}, {t: "155 - Mentők", correct: false}, {t: "158 - Rendőrség", correct: true} ] },
+  { q: "🧪 Egy kisgyerek mérgező folyadékot ivott meg otthon:", ans: [ {t: "150 - Tűzoltók", correct: false}, {t: "155 - Mentők", correct: true}, {t: "158 - Rendőrség", correct: false} ] },
+  { q: "🔥 Grillezés közben lángra kapott a kerti pavilon:", ans: [ {t: "150 - Tűzoltók", correct: true}, {t: "155 - Mentők", correct: false}, {t: "158 - Rendőrség", correct: false} ] },
+  { q: "🏔️ Egy turistacsoport elveszett az erdőben sötétedés előtt:", ans: [ {t: "150 - Tűzoltók", correct: false}, {t: "155 - Mentők", correct: false}, {t: "158 - Rendőrség", correct: true} ] },
+  { q: "🚲 Vadállatot gázolt el egy autó az úton:", ans: [ {t: "150 - Tűzoltók", correct: false}, {t: "155 - Mentők", correct: false}, {t: "158 - Rendőrség", correct: true} ] },
+  { q: "🏊‍♂️ Valaki elmerült a tó vizében és segítségért kiált:", ans: [ {t: "150 - Tűzoltók", correct: true}, {t: "155 - Mentők", correct: true}, {t: "158 - Rendőrség", correct: false} ] },
+  { q: "💨 Erős gázszagot érezni a lakásban:", ans: [ {t: "150 - Tűzoltók", correct: true}, {t: "155 - Mentők", correct: false}, {t: "158 - Rendőrség", correct: false} ] },
+  { q: "🩹 Mély vágás keletkezett a kezeden és erősen vérzik:", ans: [ {t: "150 - Tűzoltók", correct: false}, {t: "155 - Mentők", correct: true}, {t: "158 - Rendőrség", correct: false} ] }
+];
 
-function flipCard(el) {
+var callActiveQuestions = [];
+var callIdx = 0, callScore = 0;
 
-  if (pxLock || el.className.indexOf("flipped") !== -1 || el.className.indexOf("matched") !== -1) return;
-
-  playSound('ok');
-
-  if (!pxStarted) {
-
-    pxStarted = true;
-
-    pxTimer = setInterval(function() { pxSeconds++; document.getElementById("px-time").textContent = pxSeconds; }, 1000);
-
+function shuffleArray(arr) {
+  var copy = arr.slice();
+  for (var i = copy.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = tmp;
   }
-
-  var idx = parseInt(el.getAttribute("data-idx"), 10);
-
-  var item = pxDeck[idx];
-
-  el.className = "p-card flipped";
-
-  el.innerHTML = item.html;
-
-
-
-  if (!pxFirst) { pxFirst = { el: el, id: item.id }; return; }
-
-  pxSecond = { el: el, id: item.id };
-
-  pxMoves++;
-
-  document.getElementById("px-moves").textContent = pxMoves;
-
-
-
-  if (pxFirst.id === pxSecond.id) {
-
-    pxFirst.el.className = "p-card matched"; pxSecond.el.className = "p-card matched";
-
-    pxFirst = null; pxSecond = null; pxMatches++;
-
-    playSound('ok');
-
-    if (pxMatches === PX_ITEMS.length) {
-
-      clearInterval(pxTimer);
-
-      var winEl = document.getElementById("px-win");
-
-      winEl.textContent = DATA[lang].pxWin + pxSeconds + " s!";
-
-      winEl.style.display = "block";
-
-      try {
-
-        var prev = localStorage.getItem("px_best_time");
-
-        if (!prev || pxSeconds < parseInt(prev, 10)) { localStorage.setItem("px_best_time", pxSeconds); updateBestDisplay(); }
-
-      } catch (e) {}
-
-    }
-
-  } else {
-
-    pxLock = true;
-
-    playSound('err');
-
-    setTimeout(function() {
-
-      pxFirst.el.className = "p-card"; pxFirst.el.innerHTML = "❓";
-
-      pxSecond.el.className = "p-card"; pxSecond.el.innerHTML = "❓";
-
-      pxFirst = null; pxSecond = null; pxLock = false;
-
-    }, 750);
-
-  }
-
+  return copy;
 }
 
+function initCallGame() {
+  var sitEl = document.getElementById("call-situation");
+  var optDiv = document.getElementById("call-options");
+  if (!sitEl || !optDiv) return;
 
+  callIdx = 0;
+  callScore = 0;
+  var isHu = (lang === "hu");
+  var fullPool = isHu ? CALL_POOL_HU : CALL_POOL_SK;
+  callActiveQuestions = shuffleArray(fullPool).slice(0, 5);
+  loadCallQuestion();
+}
 
-/* 3. ČO PATRÍ DO VOZIDLA (5 ÚROVNÍ) */
+function loadCallQuestion() {
+  var scoreEl = document.getElementById("gc-score");
+  var sitEl = document.getElementById("call-situation");
+  var optDiv = document.getElementById("call-options");
+  if (!sitEl || !optDiv) return;
+
+  var isHu = (lang === "hu");
+  var totalQ = callActiveQuestions.length;
+
+  if (callIdx >= totalQ) {
+    if (scoreEl) scoreEl.textContent = isHu ? "Vége!" : "Koniec!";
+    sitEl.textContent = isHu
+      ? "🎉 Szép munka! Elért pontszám: " + callScore + " / " + totalQ
+      : "🎉 Výborne! Tvoje skóre: " + callScore + " / " + totalQ;
+    optDiv.innerHTML = '<button type="button" class="btn-fact" onclick="initCallGame()">' +
+      (isHu ? "🔄 Újra kezdem" : "🔄 Hrať znova") + "</button>";
+    return;
+  }
+
+  if (scoreEl) scoreEl.textContent = (isHu ? "Kérdés: " : "Otázka: ") + (callIdx + 1) + " / " + totalQ;
+
+  var qObj = callActiveQuestions[callIdx];
+  sitEl.textContent = qObj.q;
+  optDiv.innerHTML = "";
+
+  var shuffledAns = shuffleArray(qObj.ans);
+  for (var i = 0; i < shuffledAns.length; i++) {
+    var ans = shuffledAns[i];
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "quiz-opt-btn";
+    btn.textContent = ans.t;
+
+    btn.onclick = (function(isCorrect) {
+      return function() {
+        if (isCorrect) {
+          callScore++;
+          showMsg(
+            isHu ? "Helyes!" : "Správne!",
+            isHu ? "Gratulálok, jó választás!" : "Skvelá práca, správna odpoveď!",
+            "✅",
+            "ok-theme"
+          );
+        } else {
+          showMsg(
+            isHu ? "Nem jó!" : "Nesprávne!",
+            isHu ? "Ez most nem talált." : "Toto nebola správna voľba.",
+            "❌",
+            "err-theme"
+          );
+        }
+        callIdx++;
+        loadCallQuestion();
+      };
+    })(ans.correct);
+
+    optDiv.appendChild(btn);
+  }
+}
 
 /* 3. ČO PATRÍ DO VOZIDLA (ZÁSOBA 12 VARIÁCIÍ -> NÁHODNE 5 KÔL) */
 var GEAR_POOL = [
@@ -2946,7 +1853,7 @@ var GEAR_POOL = [
     descHU: "Válassz 3 eszközt, amit a tűzoltók víznél használnak!",
     items: [
       { sk: "🦺 Záchranná vesta", hu: "🦺 Mentőmellény", ok: true },
-      { sk: "🪢 Lano na istenie / záchranu", hu: "🪢 Mentőkötél", ok: true },
+      { sk: "🪢 Záchranné lano", hu: "🪢 Mentőkötél", ok: true },
       { sk: "🥾 Nepremokavé čižmy", hu: "🥾 Vízálló csizma", ok: true },
       { sk: "🩺 Fonendoskop", hu: "🩺 Sztetoszkóp", ok: false },
       { sk: "🔗 Putá", hu: "🔗 Bilincs", ok: false },
@@ -2959,7 +1866,7 @@ var GEAR_POOL = [
     descSK: "Vyber 3 veci, ktoré má záchranár vždy po ruke!",
     descHU: "Válassz 3 eszközt, ami mindig kéznél van a mentősnél!",
     items: [
-      { sk: "🩺 Meranie pulzu / tlaku", hu: "🩺 Vérnyomás / pulzus", ok: true },
+      { sk: "🩺 Tlakomer / pulz", hu: "🩺 Vérnyomás / pulzus", ok: true },
       { sk: "🧴 Dezinfekcia", hu: "🧴 Fertőtlenítő", ok: true },
       { sk: "🩹 Trojrohá šatka", hu: "🩹 Háromszögletű kendő", ok: true },
       { sk: "🪓 Sekera", hu: "🪓 Fejsze", ok: false },
@@ -2988,76 +1895,95 @@ var gearSessionLevels = [];
 var gearCurrLvl = 0, gearFound = 0, gearTargetCount = 3;
 
 function initGearGame() {
-  var shuffled = GEAR_POOL.slice().sort(function() { return 0.5 - Math.random(); });
-  gearSessionLevels = shuffled.slice(0, Math.min(GEAR_ROUNDS_COUNT, shuffled.length));
+  var descEl = document.getElementById("gear-target-desc");
+  var grid = document.getElementById("gear-grid");
+  if (!descEl || !grid) return;
+
+  var shuffledPool = shuffleArray(GEAR_POOL);
+  gearSessionLevels = shuffledPool.slice(0, Math.min(GEAR_ROUNDS_COUNT, shuffledPool.length));
   gearCurrLvl = 0;
   loadGearLevel();
 }
 
 function loadGearLevel() {
+  if (!gearSessionLevels.length) return;
   gearFound = 0;
+
   var lvl = gearSessionLevels[gearCurrLvl];
   var totalRounds = gearSessionLevels.length;
-  document.getElementById("gear-level-lbl").textContent =
-    (lang === "hu" ? "Szint " : "Úroveň ") + (gearCurrLvl + 1) + " / " + totalRounds;
-  var vName = (lang === "hu") ? lvl.vehicleHU : lvl.vehicleSK;
-  var vDesc = (lang === "hu") ? lvl.descHU : lvl.descSK;
-  document.getElementById("gear-target-desc").textContent = vName + " – " + vDesc;
-  document.getElementById("gear-next-wrap").style.display = "none";
+  var isHu = (lang === "hu");
 
-  var arr = lvl.items.slice().sort(function() { return 0.5 - Math.random(); });
+  var lvlLbl = document.getElementById("gear-level-lbl");
+  var descEl = document.getElementById("gear-target-desc");
+  var nextWrap = document.getElementById("gear-next-wrap");
+  var nextBtn = document.getElementById("gear-next-btn");
   var grid = document.getElementById("gear-grid");
+
+  if (lvlLbl) lvlLbl.textContent = (isHu ? "Szint " : "Úroveň ") + (gearCurrLvl + 1) + " / " + totalRounds;
+  if (descEl) {
+    var vName = isHu ? lvl.vehicleHU : lvl.vehicleSK;
+    var vDesc = isHu ? lvl.descHU : lvl.descSK;
+    descEl.textContent = vName + " – " + vDesc;
+  }
+  if (nextWrap) nextWrap.style.display = "none";
+  if (!grid) return;
+
+  var items = shuffleArray(lvl.items);
   grid.innerHTML = "";
 
-  for (var i = 0; i < arr.length; i++) {
-    var item = arr[i];
+  for (var i = 0; i < items.length; i++) {
+    var item = items[i];
     var cell = document.createElement("div");
     cell.className = "p-card";
     cell.style.fontSize = "13px";
     cell.style.background = "#0b1329";
-    cell.innerHTML = (lang === "hu") ? item.hu : item.sk;
+    cell.textContent = isHu ? item.hu : item.sk;
+
     cell.onclick = (function(isOk, el) {
       return function() {
-        if (el.style.opacity === "0.4") return;
+        if (el.getAttribute("data-picked") === "1") return;
+
         if (isOk) {
+          el.setAttribute("data-picked", "1");
           el.style.background = "#064e3b";
           el.style.borderColor = "#10b981";
-          el.style.opacity = "0.4";
+          el.style.opacity = "0.45";
           gearFound++;
+
           if (gearFound === gearTargetCount) {
             if (gearCurrLvl < totalRounds - 1) {
-              document.getElementById("gear-next-wrap").style.display = "block";
-              document.getElementById("gear-next-btn").textContent = DATA[lang].gearNext;
+              if (nextBtn) nextBtn.textContent = DATA[lang].gearNext;
+              if (nextWrap) nextWrap.style.display = "block";
               showMsg(
-                lang === "hu" ? "Szép munka!" : "Výborne!",
-                lang === "hu" ? "Sikeresen bepakoltad a járművet!" : "Úspešne si naložil záchranárske vozidlo!",
+                isHu ? "Szép munka!" : "Výborne!",
+                isHu ? "Sikeresen bepakoltad a járművet!" : "Úspešne si naložil záchranárske vozidlo!",
                 "🎉",
                 "ok-theme"
               );
             } else {
+              if (nextBtn) nextBtn.textContent = isHu ? "🔄 Újra kezdem" : "🔄 Hrať od znova";
+              if (nextWrap) nextWrap.style.display = "block";
               showMsg(
-                lang === "hu" ? "Gratulálok!" : "Gratulujem!",
-                lang === "hu" ? "Mind az 5 véletlenszerű szintet teljesítetted!" : "Dokončil si všetkých 5 náhodných kôl!",
+                isHu ? "Gratulálok!" : "Gratulujem!",
+                isHu ? "Mind az 5 véletlenszerű szintet teljesítetted!" : "Dokončil si všetkých 5 náhodných kôl!",
                 "🏆",
                 "ok-theme"
               );
-              document.getElementById("gear-next-wrap").style.display = "block";
-              document.getElementById("gear-next-btn").textContent =
-                (lang === "hu" ? "🔄 Újra kezdem" : "🔄 Hrať od znova");
             }
           }
         } else {
           el.style.background = "#7f1d1d";
           el.style.borderColor = "#ef4444";
           showMsg(
-            lang === "hu" ? "Hoppá!" : "Pozor!",
-            lang === "hu" ? "Ez a tárgy nem tartozik ehhez a járműhöz!" : "Tento predmet do tohto vozidla nepatrí!",
+            isHu ? "Hoppá!" : "Pozor!",
+            isHu ? "Ez a tárgy nem tartozik ehhez a járműhöz!" : "Tento predmet do tohto vozidla nepatrí!",
             "❌",
             "err-theme"
           );
         }
       };
     })(item.ok, cell);
+
     grid.appendChild(cell);
   }
 }
@@ -3071,24 +1997,29 @@ function nextGearLevel() {
   loadGearLevel();
 }
 
-
 /* 4. UHAS POŽIAR (VŽDY LEN 1 PLAMEŇ NARAZ) */
 var fireSeconds = 15, fireScoreCount = 0;
 
 function initFireGame() {
-  if (fireTimer) clearInterval(fireTimer);
+  stopActiveGameTimers();
   fireSeconds = 15;
   fireScoreCount = 0;
-  document.getElementById("fire-time").textContent = fireSeconds;
-  document.getElementById("fire-score").textContent = fireScoreCount;
-  document.getElementById("fire-start-btn").style.display = "none";
+
+  var tEl = document.getElementById("fire-time");
+  var sEl = document.getElementById("fire-score");
+  var btnEl = document.getElementById("fire-start-btn");
+
+  if (tEl) tEl.textContent = fireSeconds;
+  if (sEl) sEl.textContent = fireScoreCount;
+  if (btnEl) btnEl.style.display = "none";
 
   renderFireGrid();
+
   fireTimer = setInterval(function() {
     fireSeconds--;
-    document.getElementById("fire-time").textContent = fireSeconds;
+    if (tEl) tEl.textContent = fireSeconds;
     if (fireSeconds <= 0) {
-      clearInterval(fireTimer);
+      stopActiveGameTimers();
       clearFireGrid();
       showMsg(
         lang === "hu" ? "Idő lejárt!" : "Čas vypršal!",
@@ -3096,32 +2027,35 @@ function initFireGame() {
         "🧯",
         "ok-theme"
       );
-      document.getElementById("fire-start-btn").style.display = "inline-block";
+      if (btnEl) btnEl.style.display = "inline-block";
     }
   }, 1000);
 }
 
 function clearFireGrid() {
   var grid = document.getElementById("fire-grid");
-  grid.innerHTML = "";
+  if (grid) grid.innerHTML = "";
 }
 
 function renderFireGrid() {
   var grid = document.getElementById("fire-grid");
+  if (!grid) return;
   grid.innerHTML = "";
   var fireIndex = Math.floor(Math.random() * 9);
+  var sEl = document.getElementById("fire-score");
 
   for (var i = 0; i < 9; i++) {
     var cell = document.createElement("div");
     cell.className = "fire-cell";
     if (i === fireIndex) {
-      cell.innerHTML = "🔥";
+      cell.textContent = "🔥";
       cell.onclick = (function(c) {
         return function() {
-          if (fireSeconds > 0 && c.innerHTML === "🔥") {
-            c.innerHTML = "💧";
+          if (fireSeconds > 0 && c.textContent === "🔥") {
+            c.textContent = "💧";
             fireScoreCount++;
-            document.getElementById("fire-score").textContent = fireScoreCount;
+            if (sEl) sEl.textContent = fireScoreCount;
+            playSound('ok');
             setTimeout(function() {
               if (fireSeconds > 0) renderFireGrid();
             }, 180);
@@ -3129,240 +2063,83 @@ function renderFireGrid() {
         };
       })(cell);
     } else {
-      cell.innerHTML = "🌳";
+      cell.textContent = "🌳";
     }
     grid.appendChild(cell);
   }
 }
 
-
-
-/* 5. NAVIGUJ ZÁSAH (BLUDISKO S AUTOMATICKÝM RESETOM A NÁHODNÝM POŽIAROM) */
-
-var mazeCar = { x: 0, y: 0 };
-
-var mazeTarget = { x: 4, y: 4 };
-
-var mazeWalls = [{x:1, y:0}, {x:1, y:1}, {x:3, y:1}, {x:2, y:3}, {x:3, y:3}];
-
-
+/* 5. NAVIGUJ ZÁSAH (BLUDISKO 5x5) */
+var MAZE_MAP = [
+  [0, 0, 1, 0, 0],
+  [1, 0, 1, 0, 1],
+  [0, 0, 0, 0, 0],
+  [0, 1, 1, 1, 0],
+  [0, 0, 0, 1, 2]
+];
+var carRow = 0, carCol = 0, mazeWon = false;
 
 function initMazeGame() {
-
-  mazeCar = { x: 0, y: 0 };
-
-  randomizeMazeTarget();
-
+  carRow = 0;
+  carCol = 0;
+  mazeWon = false;
   renderMaze();
-
 }
-
-
-
-function randomizeMazeTarget() {
-
-  var possibleTargets = [
-
-    {x: 4, y: 4}, {x: 4, y: 0}, {x: 0, y: 4}, {x: 4, y: 2}, {x: 2, y: 4}
-
-  ];
-
-  // Vyberie náhodný cieľ, ktorý nie je na pozícii auta a nie je v stene
-
-  var valid = false;
-
-  while (!valid) {
-
-    var rnd = possibleTargets[Math.floor(Math.random() * possibleTargets.length)];
-
-    if (!(rnd.x === mazeCar.x && rnd.y === mazeCar.y)) {
-
-      mazeTarget = rnd;
-
-      valid = true;
-
-    }
-
-  }
-
-}
-
-
-
-function moveCar(dir) {
-
-  var nx = mazeCar.x;
-
-  var ny = mazeCar.y;
-
-  if (dir === 'up') ny--;
-
-  if (dir === 'down') ny++;
-
-  if (dir === 'left') nx--;
-
-  if (dir === 'right') nx++;
-
-
-
-  if (nx < 0 || nx > 4 || ny < 0 || ny > 4) return;
-
-
-
-  for (var i = 0; i < mazeWalls.length; i++) {
-
-    if (mazeWalls[i].x === nx && mazeWalls[i].y === ny) {
-
-      playSound('err');
-
-      return;
-
-    }
-
-  }
-
-
-
-  mazeCar.x = nx;
-
-  mazeCar.y = ny;
-
-  playSound('ok');
-
-  renderMaze();
-
-
-
-  if (mazeCar.x === mazeTarget.x && mazeCar.y === mazeTarget.y) {
-
-    showMsg(lang === "hu" ? "Siker!" : "Skvelá práca!", lang === "hu" ? "Sikeresen megérkeztél a tűzhöz! Új tűz keletkezett!" : "Hasičské auto dorazilo k požiaru! Nový požiar v obci!", "🎉", "ok-theme");
-
-    // Automatický reset a presun ohňa na nové miesto
-
-    setTimeout(function() {
-
-      mazeCar = { x: 0, y: 0 };
-
-      randomizeMazeTarget();
-
-      renderMaze();
-
-    }, 600);
-
-  }
-
-}
-
-
 
 function renderMaze() {
-
   var grid = document.getElementById("maze-grid");
-
+  if (!grid) return;
   grid.innerHTML = "";
 
-  for (var y = 0; y < 5; y++) {
-
-    for (var x = 0; x < 5; x++) {
-
+  for (var r = 0; r < 5; r++) {
+    for (var c = 0; c < 5; c++) {
       var cell = document.createElement("div");
-
       cell.className = "maze-cell";
-
-      var isWall = false;
-
-      for (var w = 0; w < mazeWalls.length; w++) {
-
-        if (mazeWalls[w].x === x && mazeWalls[w].y === y) isWall = true;
-
+      if (r === carRow && c === carCol) {
+        cell.textContent = "🚒";
+      } else if (MAZE_MAP[r][c] === 1) {
+        cell.textContent = "🚧";
+      } else if (MAZE_MAP[r][c] === 2) {
+        cell.textContent = "🔥";
       }
-
-
-
-      if (x === mazeCar.x && y === mazeCar.y) {
-
-        cell.innerHTML = "🚒";
-
-      } else if (x === mazeTarget.x && y === mazeTarget.y) {
-
-        cell.innerHTML = "🔥";
-
-      } else if (isWall) {
-
-        cell.innerHTML = "🧱";
-
-        cell.style.background = "#334155";
-
-      } else {
-
-        cell.innerHTML = "⬛";
-
-      }
-
       grid.appendChild(cell);
-
     }
-
   }
-
 }
 
+function moveCar(dir) {
+  if (mazeWon) return;
+  var nr = carRow;
+  var nc = carCol;
+  if (dir === "up") nr--;
+  if (dir === "down") nr++;
+  if (dir === "left") nc--;
+  if (dir === "right") nc++;
 
-
-switchLang(lang);
-
-checkQR();
-
-initPexeso();
-
-</script>
-
-<a id="rediChatBtn" href="chat.html" target="_blank" style="display: block; width: 250px; margin: 20px auto; padding: 15px; background-color: #e63946; color: white; text-align: center; text-decoration: none; border-radius: 15px; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
-  💬 Porozprávaj sa s Redim
-</a>
-
-<script>
-  function updateRediBtnLang() {
-    const btn = document.getElementById('rediChatBtn');
-    if (!btn) return;
-    
-    // Skontroluje, či je stránka prepnutá do maďarčiny (podľa premennej currentLang alebo jazyka dokumentu)
-    const isHu = (typeof currentLang !== 'undefined' && currentLang === 'hu') || 
-                 (typeof lang !== 'undefined' && lang === 'hu') || 
-                 document.documentElement.lang === 'hu';
-
-    if (isHu) {
-      btn.innerHTML = '💬 Beszélgess Redivel';
-      btn.href = 'chat.html?lang=hu';
-    } else {
-      btn.innerHTML = '💬 Porozprávaj sa s Redim';
-      btn.href = 'chat.html?lang=sk';
-    }
+  if (nr < 0 || nr > 4 || nc < 0 || nc > 4 || MAZE_MAP[nr][nc] === 1) {
+    playSound('err');
+    return;
   }
 
-  // Zareaguje aj vtedy, keď niekto klikne na vlajočku SK / HU na stránke
-  document.addEventListener('click', (e) => {
-    const clickedText = (e.target.textContent || '').toUpperCase();
-    if (clickedText.includes('HU') || clickedText.includes('MAGYAR') || clickedText.includes('🇭🇺')) {
-      setTimeout(() => {
-        const btn = document.getElementById('rediChatBtn');
-        if (btn) {
-          btn.innerHTML = '💬 Beszélgess Redivel';
-          btn.href = 'chat.html?lang=hu';
-        }
-      }, 50);
-    } else if (clickedText.includes('SK') || clickedText.includes('SLOVEN') || clickedText.includes('🇸🇰')) {
-      setTimeout(() => {
-        const btn = document.getElementById('rediChatBtn');
-        if (btn) {
-          btn.innerHTML = '💬 Porozprávaj sa s Redim';
-          btn.href = 'chat.html?lang=sk';
-        }
-      }, 50);
-    }
-  });
+  carRow = nr;
+  carCol = nc;
+  playSound('ok');
+  renderMaze();
 
-  updateRediBtnLang();
+  if (MAZE_MAP[carRow][carCol] === 2) {
+    mazeWon = true;
+    playSound('win');
+    showMsg(
+      lang === "hu" ? "Sikeres bevetés!" : "Zásah úspešný!",
+      lang === "hu" ? "A tűzoltóautó időben megérkezett a helyszínre!" : "Hasičské auto dorazilo na zásah včas!",
+      "🚒",
+      "ok-theme"
+    );
+  }
+}
+
+/* ŠTART APLIKÁCIE */
+switchLang(lang);
 </script>
 
 </body>
